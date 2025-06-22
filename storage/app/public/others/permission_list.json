@@ -1,0 +1,556 @@
+[
+    {
+        "root": "Dashboard",
+        "children": [
+            {
+                "value": "dashboard",
+                "name": "Show Dashboard"
+            },
+            {
+                "value": "dashboard.member-counting.card",
+                "name": "Show VDP Member Counting Card"
+            },
+            {
+                "value": "dashboard.graph",
+                "name": "Show Graph"
+            },
+
+            {
+                "value": "dashboard.chart",
+                "name": "Show Chart"
+            },
+            {
+                "value": "dashboard.card",
+                "name": "Show Admin Configurable Card"
+            },
+            {
+                "value": "change_password_self.view,change_password_self.update",
+                "name": "View and Update Own Password"
+            },
+            {
+                "value": "user_self_profile.view",
+                "name": "View Own Profile"
+            },
+            {
+                "value": "user_self_profile.edit,user_self_profile.update",
+                "name": "Update Own Profile"
+            }
+        ]
+    },
+    {
+        "root": "User Management",
+        "children": [
+            {
+                "text": "User Group Type",
+                "actions": [
+                    {
+                        "value": "userGroupType.index",
+                        "name": "User Group Type List"
+                    },
+                    {
+                        "value": "userGroupType.create,userGroupType.createModal,userGroupType.store",
+                        "name": "Create New User Group Type"
+                    },
+                    {
+                        "value": "userGroupType.edit,userGroupType.update",
+                        "name": "Edit User Group Type"
+                    },
+                    {
+                        "value": "userGroupType.destroy",
+                        "name": "Delete User Group Type"
+                    }
+                ]
+            },
+            {
+                "text": "User Group",
+                "actions": [
+                    {
+                        "value": "userGroup.index",
+                        "name": "User Group List"
+                    },
+                    {
+                        "value": "userGroup.create,userGroup.store",
+                        "name": "Create New User Group"
+                    },
+                    {
+                        "value": "userGroup.edit,userGroup.update",
+                        "name": "Edit User Group"
+                    },
+                    {
+                        "value": "userGroup.destroy",
+                        "name": "Delete User Group"
+                    }
+                ]
+            },
+            {
+                "text": "Rank",
+                "actions": [
+                    {
+                        "value": "rank.index",
+                        "name": "Rank List"
+                    },
+                    {
+                        "value": "rank.create,rank.store",
+                        "name": "Create New Rank"
+                    },
+                    {
+                        "value": "rank.edit,rank.update",
+                        "name": "Edit Rank"
+                    },
+                    {
+                        "value": "rank.destroy",
+                        "name": "Delete Rank"
+                    }
+                ]
+            },
+            {
+                "text": "Designation",
+                "actions": [
+                    {
+                        "value": "designation.index",
+                        "name": "Designation List"
+                    },
+                    {
+                        "value": "designation.create,designation.store",
+                        "name": "Create New Designation"
+                    },
+                    {
+                        "value": "designation.edit,designation.update",
+                        "name": "Edit Designation"
+                    },
+                    {
+                        "value": "designation.destroy",
+                        "name": "Delete Designation"
+                    }
+                ]
+            },
+            {
+                "text": "Appointment",
+                "actions": [
+                    {
+                        "value": "appointment.index",
+                        "name": "Appointment List"
+                    },
+                    {
+                        "value": "appointment.create,appointment.store",
+                        "name": "Create New Appointment"
+                    },
+                    {
+                        "value": "appointment.edit,appointment.update",
+                        "name": "Edit Appointment"
+                    },
+                    {
+                        "value": "appointment.destroy",
+                        "name": "Delete Appointment"
+                    }
+                ]
+            },
+            {
+                "text": "Branch",
+                "actions": [
+                    {
+                        "value": "branch.index",
+                        "name": "Branch List"
+                    },
+                    {
+                        "value": "branch.create,branch.store",
+                        "name": "Create New Branch"
+                    },
+                    {
+                        "value": "branch.edit,branch.update",
+                        "name": "Edit Branch"
+                    },
+                    {
+                        "value": "branch.destroy",
+                        "name": "Delete Branch"
+                    }
+                ]
+            },
+            {
+                "text": "Directorate",
+                "actions": [
+                    {
+                        "value": "directorate.index",
+                        "name": "Directorate List"
+                    },
+                    {
+                        "value": "directorate.create,directorate.store",
+                        "name": "Create New Directorate"
+                    },
+                    {
+                        "value": "directorate.edit,directorate.update",
+                        "name": "Edit Directorate"
+                    },
+                    {
+                        "value": "directorate.destroy",
+                        "name": "Delete Directorate"
+                    }
+                ]
+            },
+            {
+                "text": "Grade",
+                "actions": [
+                    {
+                        "value": "grade.index",
+                        "name": "Grade List"
+                    },
+                    {
+                        "value": "grade.create,grade.store",
+                        "name": "Create New Grade"
+                    },
+                    {
+                        "value": "grade.edit,grade.update",
+                        "name": "Edit Grade"
+                    },
+                    {
+                        "value": "grade.destroy",
+                        "name": "Delete Grade"
+                    }
+                ]
+            },
+            {
+                "text": "User",
+                "actions": [
+                    {
+                        "value": "users.index,users.getUserGroupDependentData,users.getRange,users.getDistrict,users.getCityCorporation,users.getUpazila,users.getThana,users.getPourashava",
+                        "name": "User List"
+                    },
+                    {
+                        "value": "users.create,users.store",
+                        "name": "Create New User"
+                    },
+                    {
+                        "value": "users.edit,users.updateUser,users.update",
+                        "name": "Edit User"
+                    },
+                    {
+                        "value": "users.destroy",
+                        "name": "Delete User"
+                    },
+                    {
+                        "value": "users.statusChange",
+                        "name": "User Status Change"
+                    },
+                    {
+                        "value": "users.change_pass,users.passwordUpdate",
+                        "name": "User Password Change"
+                    },
+                    {
+                        "value": "users.getUserInfo",
+                        "name": "User Details"
+                    },
+                    {
+                        "value": "users.otpMobileNumberSetup,users.otpSend,users.otpReSend,users.otpVerifyAndSetupMobile",
+                        "name": "User OTP mobile number setup"
+                    }
+                ]
+            },
+            {
+                "text": "User Role Permission",
+                "actions": [
+                    {
+                        "value": "user-permission.index",
+                        "name": "Role Permission User List"
+                    },
+                    {
+                        "value": "user-permission.show",
+                        "name": "User Role Permission Info"
+                    },
+                    {
+                        "value": "user-permission.save",
+                        "name": "User Role Permission Save"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "root": "Project Management",
+        "children": [
+            {
+                "text": "Project",
+                "actions": [
+                    {
+                        "value": "project.index",
+                        "name": "Project List"
+                    },
+                    {
+                        "value": "project.getProjectInfo",
+                        "name": "Project Details"
+                    },
+                    {
+                        "value": "project.create,project.createModal,project.store",
+                        "name": "Create New Project"
+                    },
+                    {
+                        "value": "project.edit,project.update",
+                        "name": "Edit Project"
+                    },
+                    {
+                        "value": "project.destroy",
+                        "name": "Delete Project"
+                    }
+                ]
+            },
+            {
+                "text": "Member",
+                "actions": [
+                    {
+                        "value": "member.index",
+                        "name": "Member List"
+                    },
+                    {
+                        "value": "member.create,member.store",
+                        "name": "Create New Member"
+                    },
+                    {
+                        "value": "member.edit,member.updateMember,member.update",
+                        "name": "Edit Member"
+                    },
+                    {
+                        "value": "member.destroy",
+                        "name": "Delete Member"
+                    },
+                    {
+                        "value": "member.statusChange",
+                        "name": "Member Status Change"
+                    },
+                    {
+                        "value": "member.change_pass,member.passwordUpdate",
+                        "name": "Member Password Change"
+                    },
+                    {
+                        "value": "member.getUserInfo",
+                        "name": "Member Details"
+                    },
+                    {
+                        "value": "member.otpMobileNumberSetup,member.otpSend,member.otpReSend,member.otpVerifyAndSetupMobile",
+                        "name": "Member OTP mobile number setup"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "root": "Mass Upload",
+        "children": [
+            {
+                "value": "mass-upload-member.index,mass-upload-member.importAllMembers,mass-upload-member.show-imported-member,mass-upload-member.save-imported-member,mass-upload-member.show-error-member",
+                "name": "Import Member Data"
+            }
+        ]
+    },
+    {
+        "root": "Website",
+        "children": [
+            {
+                "text": "Menu",
+                "actions": [
+                    {
+                        "value": "menu.index,menu.filter,menu.getContentName,menu.getContentNameEdit,menu.getTypeWiseField,menu.getParentWiseOrder",
+                        "name": "Menu List"
+                    },
+                    {
+                        "value": "menu.create,menu.createModal,menu.store",
+                        "name": "Create New Menu"
+                    },
+                    {
+                        "value": "menu.edit,menu.update",
+                        "name": "Edit Menu"
+                    },
+                    {
+                        "value": "menu.destroy",
+                        "name": "Delete Menu"
+                    }
+                ]
+            },
+            {
+                "text": "Content Category",
+                "actions": [
+                    {
+                        "value": "contentCategory.index,contentCategory.filter",
+                        "name": "Content Category List"
+                    },
+                    {
+                        "value": "contentCategory.create,contentCategory.createModal,contentCategory.store",
+                        "name": "Create New Content Category"
+                    },
+                    {
+                        "value": "contentCategory.edit,contentCategory.update",
+                        "name": "Edit Content Category"
+                    },
+                    {
+                        "value": "contentCategory.destroy",
+                        "name": "Delete Content Category"
+                    }
+                ]
+            },
+            {
+                "text": "Content",
+                "actions": [
+                    {
+                        "value": "content.index,content.filter",
+                        "name": "Content List"
+                    },
+                    {
+                        "value": "content.create,content.createModal,content.store",
+                        "name": "Create New Content"
+                    },
+                    {
+                        "value": "content.edit,content.update",
+                        "name": "Edit Content"
+                    },
+                    {
+                        "value": "content.destroy",
+                        "name": "Delete Content"
+                    }
+                ]
+            },
+            {
+                "text": "Scroll Message",
+                "actions": [
+                    {
+                        "value": "scrollmessage.index,scrollmessage.filter",
+                        "name": "Scroll Message List"
+                    },
+                    {
+                        "value": "scrollmessage.create,scrollmessage.createModal,scrollmessage.store",
+                        "name": "Create New Scroll Message"
+                    },
+                    {
+                        "value": "scrollmessage.edit,scrollmessage.update",
+                        "name": "Edit Scroll Message"
+                    },
+                    {
+                        "value": "scrollmessage.destroy",
+                        "name": "Delete Scroll Message"
+                    }
+                ]
+            },
+            {
+                "text": "Banner",
+                "actions": [
+                    {
+                        "value": "slider.index,slider.filter",
+                        "name": "Banner List"
+                    },
+                    {
+                        "value": "slider.create,slider.createModal,slider.store",
+                        "name": "Create New Banner"
+                    },
+                    {
+                        "value": "slider.edit,slider.update",
+                        "name": "Edit Banner"
+                    },
+                    {
+                        "value": "slider.destroy",
+                        "name": "Delete Banner"
+                    }
+                ]
+            },
+            {
+                "text": "Welcome Info",
+                "actions": [
+                    {
+                        "value": "welcomeInfo.index",
+                        "name": "Welcome Info View"
+                    },
+                    {
+                        "value": "welcomeInfo.update",
+                        "name": "Update Welcome Info"
+                    }
+                ]
+            },
+            {
+                "text": "Contact Info",
+                "actions": [
+                    {
+                        "value": "contact-info.index",
+                        "name": "Contact Info View"
+                    },
+                    {
+                        "value": "contact-info.edit,contact-info.update",
+                        "name": "Edit Contact Info"
+                    }
+                ]
+            },
+            {
+                "text": "Important Links",
+                "actions": [
+                    {
+                        "value": "important-links.index,important-links.filter",
+                        "name": "Important Links List"
+                    },
+                    {
+                        "value": "important-links.create,important-links.createModal,important-links.store",
+                        "name": "Create New Important Links"
+                    },
+                    {
+                        "value": "important-links.edit,important-links.update",
+                        "name": "Edit Important Links"
+                    },
+                    {
+                        "value": "important-links.destroy",
+                        "name": "Delete Important Links"
+                    }
+                ]
+            },
+            {
+                "text": "Otp Limit Setup",
+                "actions": [
+                    {
+                        "value": "otpLimit.index",
+                        "name": "Otp Limit View"
+                    },
+                    {
+                        "value": "otpLimit.update",
+                        "name": "Update Otp Limit"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "root": "Report",
+        "children": [
+            {
+                "text": "Log Report",
+                "actions": [
+                    {
+                        "value": "login-logout-report.index,login-logout-report.generate",
+                        "name": "Login / Logout Report"
+                    },
+                    {
+                        "value": "log-report.index,log-report.generate",
+                        "name": "All Management Log Report"
+                    },
+                    {
+                        "value": "sms-log-report.index,sms-log-report.generate",
+                        "name": "SMS Log Report"
+                    },
+                    {
+                        "value": "nid-verify-log-report.index,nid-verify-log-report.generate",
+                        "name": "NID Verify Log Report"
+                    }
+                ]
+            },
+            {
+                "text": "Traffic Analysis Report",
+                "actions": [
+                    {
+                        "value": "traffic-dashboard.index",
+                        "name": "Traffic Dashboard"
+                    },
+                    {
+                        "value": "page-wise-traffic-report.index,page-wise-traffic-report.filter",
+                        "name": "Page Wise Traffic"
+                    },
+                    {
+                        "value": "date-wise-traffic-report.index,date-wise-traffic-report.filter,date-wise-traffic-report.getUniqueVisitDetails,date-wise-traffic-report.getMorePage",
+                        "name": "Date Wise Traffic"
+                    }
+                ]
+            }
+        ]
+    }
+]

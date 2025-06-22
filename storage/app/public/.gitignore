@@ -1,0 +1,7 @@
+*
+!demoMemberFormat/
+!demoMemberFormat/**
+!others/
+!others/**
+!uploads/
+!.gitignore
