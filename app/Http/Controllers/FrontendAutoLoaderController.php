@@ -20,22 +20,22 @@ class FrontendAutoLoaderController extends Controller
 
         // Parent Menus Part
         $parentsMenu = Cache::remember('parents_menu', 3600, function () {
-            return Menu::join('ks_menu_type', 'ks_menu.type_id', '=', 'ks_menu_type.id')
-                ->where('ks_menu.status_id', '1')
-                ->where('ks_menu.parent_id', '0')
+            return Menu::join('menu_type', 'menu.type_id', '=', 'menu_type.id')
+                ->where('menu.status_id', '1')
+                ->where('menu.parent_id', '0')
                 ->select(
-                    'ks_menu.id',
-                    'ks_menu_type.route',
-                    'ks_menu.title',
-                    'ks_menu.icon',
-                    'ks_menu.parent_id',
-                    'ks_menu.type_id',
-                    'ks_menu.url',
-                    'ks_menu.status_id',
-                    'ks_menu.top_bar',
-                    'ks_menu.menu_bar',
-                    'ks_menu.center_menu',
-                    'ks_menu.icon_image'
+                    'menu.id',
+                    'menu_type.route',
+                    'menu.title',
+                    'menu.icon',
+                    'menu.parent_id',
+                    'menu.type_id',
+                    'menu.url',
+                    'menu.status_id',
+                    'menu.top_bar',
+                    'menu.menu_bar',
+                    'menu.center_menu',
+                    'menu.icon_image'
                 )
                 ->get();
         });
@@ -43,7 +43,7 @@ class FrontendAutoLoaderController extends Controller
         $parentMenuIds = $parentsMenu->pluck('id')->toArray();
 
         $childMenuIds = Cache::remember('child_menu_ids', 3600, function () use ($parentMenuIds) {
-            return DB::table('ks_menu')
+            return DB::table('menu')
                 ->whereIn('parent_id', $parentMenuIds)
                 ->where('status_id', 1)
                 ->pluck('parent_id')
@@ -64,26 +64,26 @@ class FrontendAutoLoaderController extends Controller
     public static function getChildren($parent)
     {
         $menusArr = Cache::remember("menus_parent_{$parent}", 3600, function () use ($parent) {
-            $query = Menu::join('ks_menu_type', 'ks_menu.type_id', '=', 'ks_menu_type.id', 'inner')
-                ->where('ks_menu.status_id', '1')
+            $query = Menu::join('menu_type', 'menu.type_id', '=', 'menu_type.id', 'inner')
+                ->where('menu.status_id', '1')
                 ->select(
-                    'ks_menu.id',
-                    'ks_menu.type_id',
-                    'ks_menu.content_id',
-                    'ks_menu.title',
-                    'ks_menu.icon',
-                    'ks_menu.url',
-                    'ks_menu.parent_id',
-                    'ks_menu_type.route',
-                    'ks_menu.open_new_tab',
-                    'ks_menu.top_bar',
-                    'ks_menu.menu_bar',
-                    'ks_menu.center_menu',
-                    'ks_menu.icon_image'
+                    'menu.id',
+                    'menu.type_id',
+                    'menu.content_id',
+                    'menu.title',
+                    'menu.icon',
+                    'menu.url',
+                    'menu.parent_id',
+                    'menu_type.route',
+                    'menu.open_new_tab',
+                    'menu.top_bar',
+                    'menu.menu_bar',
+                    'menu.center_menu',
+                    'menu.icon_image'
                 )
-                ->orderByRaw('ks_menu.order = 0')
-                ->orderBy('ks_menu.order', 'asc')
-                ->orderBy('ks_menu.title', 'asc');
+                ->orderByRaw('menu.order = 0')
+                ->orderBy('menu.order', 'asc')
+                ->orderBy('menu.title', 'asc');
 
             if (!Auth::check()) {
                 $query->where('login_status', 0);

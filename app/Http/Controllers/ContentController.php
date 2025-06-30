@@ -9,9 +9,6 @@ use Session;
 use Redirect;
 use Auth;
 use File;
-use Input;
-use PDF;
-use URL;
 use Helper;
 use Illuminate\Http\Request;
 
@@ -38,8 +35,8 @@ class ContentController extends Controller
 
         if (!empty($searchText)) {
             $targetArr->where(function ($query) use ($searchText) {
-                $query->where('ks_content.title', 'LIKE', '%' . $searchText . '%')
-                    ->orwhere('ks_content.description', 'LIKE', '%' . $searchText . '%');
+                $query->where('content.title', 'LIKE', '%' . $searchText . '%')
+                    ->orwhere('content.description', 'LIKE', '%' . $searchText . '%');
             });
         }
 

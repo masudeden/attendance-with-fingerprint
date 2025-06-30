@@ -71,7 +71,8 @@ class Member extends Authenticatable
     {
         return $this->belongsToMany(Project::class, 'member_to_projects');
     }
-    public function memberGroup() {
+    public function memberGroup()
+    {
         return $this->belongsTo('App\Models\MemberGroup', 'member_group_id');
     }
 
@@ -82,5 +83,10 @@ class Member extends Authenticatable
     public function attendanceType()
     {
         return $this->belongsTo('App\Models\AttendanceType', 'attendance_type_id');
+    }
+
+    public function attendance()
+    {
+        return $this->hasOne(Attendance::class, 'member_id');
     }
 }

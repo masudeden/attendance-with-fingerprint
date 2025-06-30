@@ -24,7 +24,8 @@
                                 <div class="col-md-6">
 
                                     <div class="form-group">
-                                        <label class="col-md-4 control-label">{{ trans('english.FULL_NAME') }}
+                                        <label
+                                            class="col-md-4 control-label">{{ trans('english.FULL_NAME') }}
                                             :<span class="required"> *</span></label>
                                         <div class="col-md-8">
                                             {{ Form::text('name', old('name'), ['id' => 'fullName', 'class' => 'form-control', 'placeholder' => 'Enter Full Name']) }}
@@ -34,7 +35,8 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="col-md-4 control-label">{{ trans('english.USERNAME') }}
+                                        <label
+                                            class="col-md-4 control-label">{{ trans('english.USERNAME') }}
                                             :<span class="required"> *</span></label>
                                         <div class="col-md-8">
                                             <div class="input-group">
@@ -48,7 +50,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="form-group">
+                                    {{-- <div class="form-group">
                                         <label class="col-md-4 control-label">{{ trans('english.PHONE_NUMBER') }}
                                             :</label>
                                         <div class="col-md-8">
@@ -59,26 +61,28 @@
                                             <span class="help-block text-danger">
                                                 {{ $errors->first('phone_no') }}</span>
                                         </div>
-                                    </div>
-
+                                    </div> --}}
 
                                     <div class="form-group">
-                                        <label class="col-md-4 control-label">{{ trans('english.STATUS') }}
+                                        <label
+                                            class="col-md-4 control-label">{{ trans('english.STATUS') }}
                                             :<span class="required"> *</span></label>
                                         <div class="col-md-8">
                                             {{ Form::select('status', $status, old('status'), ['class' => 'form-control dopdownselect-hidden-search', 'id' => 'userStatus']) }}
-                                            <span class="help-block text-danger">{{ $errors->first('status') }}</span>
+                                            <span
+                                                class="help-block text-danger">{{ $errors->first('status') }}</span>
                                         </div>
                                     </div>
 
-
                                     <div class="form-group">
-
-                                        <label class="col-md-4 control-label">{{ trans('english.PHOTO') }}
+                                        <label
+                                            class="col-md-4 control-label">{{ trans('english.PHOTO') }}
                                             :</label>
                                         <div class="col-md-8">
-                                            <div class="fileinput fileinput-new" data-provides="fileinput">
-                                                <div class="fileinput-preview thumbnail" data-trigger="fileinput"
+                                            <div class="fileinput fileinput-new"
+                                                data-provides="fileinput">
+                                                <div class="fileinput-preview thumbnail"
+                                                    data-trigger="fileinput"
                                                     style="width: 100px; height: 80px;">
                                                     @if (!empty($member->photo))
                                                         <img width="100px" height="80px"
@@ -105,18 +109,21 @@
                                                         class="help-block text-danger">{{ $errors->first('photo') }}</span>
                                                     @if (!empty($member->photo))
                                                         <!-- Remove Button -->
-                                                        <a href="javascript:;" class="btn red" data-dismiss="fileinput">
+                                                        <a href="javascript:;" class="btn red"
+                                                            data-dismiss="fileinput">
                                                             {{ trans('english.REMOVE') }}
                                                         </a>
                                                     @else
-                                                        <a href="javascript:;" class="btn red fileinput-exists"
+                                                        <a href="javascript:;"
+                                                            class="btn red fileinput-exists"
                                                             data-dismiss="fileinput">
                                                             {{ trans('english.REMOVE') }} </a>
                                                     @endif
                                                 </div>
                                             </div>
                                             <div class="clearfix margin-top-10">
-                                                <span class="label label-danger">{{ trans('english.NOTE') }}</span>
+                                                <span
+                                                    class="label label-danger">{{ trans('english.NOTE') }}</span>
                                                 {{ trans('english.IMAGE_DESCRIPTION') }}
                                             </div>
                                         </div>
@@ -125,35 +132,38 @@
                                 </div>
 
                                 <div class="col-md-6">
-
-
                                     <div class="form-group">
-                                        <label class="control-label col-md-3" for="memberGroupId">@lang('english.GROUP') :<span
+                                        <label class="control-label col-md-3"
+                                            for="memberGroupId">@lang('english.GROUP') :<span
                                                 class="text-danger"> *</span></label>
                                         <div class="col-md-8">
                                             {!! Form::select('member_group_id', $groupList, null, [
                                                 'class' => 'form-control dopdownselect',
                                                 'id' => 'memberGroupId',
                                             ]) !!}
-                                            <span class="text-danger">{{ $errors->first('member_group_id') }}</span>
+                                            <span
+                                                class="text-danger">{{ $errors->first('member_group_id') }}</span>
                                         </div>
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label col-md-3" for="memberTypeId">@lang('english.TYPE') :<span
+                                        <label class="control-label col-md-3"
+                                            for="memberTypeId">@lang('english.TYPE') :<span
                                                 class="text-danger"> *</span></label>
                                         <div class="col-md-8">
                                             {!! Form::select('member_type_id', $typeList, null, [
                                                 'class' => 'form-control dopdownselect',
                                                 'id' => 'memberTypeId',
                                             ]) !!}
-                                            <span class="text-danger">{{ $errors->first('member_type_id') }}</span>
+                                            <span
+                                                class="text-danger">{{ $errors->first('member_type_id') }}</span>
                                         </div>
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label col-md-3" for="projectId">@lang('english.PROJECT') :<span
-                                                class="text-danger"> </span></label>
+                                        <label class="control-label col-md-3"
+                                            for="projectId">@lang('english.PROJECT') :<span
+                                                class="text-danger">* </span></label>
                                         <div class="col-md-8">
                                             <span class="multiselect-native-select">
                                                 {!! Form::select('project_id[]', $projectList, $selectedProjects ?? null, [
@@ -162,60 +172,65 @@
                                                     'multiple',
                                                 ]) !!}
                                             </span>
-                                            <span class="text-danger">{{ $errors->first('project_id') }}</span>
+                                            <span
+                                                class="text-danger">{{ $errors->first('project_id') }}</span>
                                         </div>
                                     </div>
 
-
-                                    <div class="form-group">
-                                        <label class="control-label col-md-4" for="availableForAttendance">@lang('english.AVAILABLE_FOR_ATTENDANCE')
-                                            :</label>
-                                        <div class="col-md-4">
-                                            <div class="md-checkbox has-success" style="margin: 0 15px">
-                                                <input type="hidden" name="available_for_attendance" value="2">
-                                                {!! Form::checkbox('available_for_attendance', '1', $member->available_for_attendance == '1' ? true : false, [
-                                                    'id' => 'availableForAttendance',
-                                                    'class' => 'md-check',
-                                                ]) !!}
-                                                <label for="availableForAttendance">
-                                                    <span class="inc"></span>
-                                                    <span class="check mark-caheck"></span>
-                                                    <span class="box mark-caheck"></span>
-                                                </label>
-
-                                                <span class="text-bold">(Uncheck for No)</span>
-
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div id="attendanceTypeDisplay">
+                                    <div class="publice-user">
                                         <div class="form-group">
-                                            <label class="control-label col-md-3"
-                                                for="attendanceTypeId',">@lang('english.ATTENDANCE_TYPE')
-                                                :<span class="text-danger"> *</span></label>
-                                            <div class="col-md-8">
-                                                {!! Form::select('attendance_type_id', $attendanceTypeList, null, [
-                                                    'class' => 'form-control dopdownselect',
-                                                    'id' => 'attendanceTypeId',
-                                                ]) !!}
-                                                <span
-                                                    class="text-danger">{{ $errors->first('attendance_type_id') }}</span>
+                                            <label class="control-label col-md-4"
+                                                for="availableForAttendance">@lang('english.AVAILABLE_FOR_ATTENDANCE')
+                                                :<span class="text-danger">* </span></label>
+                                            <div class="col-md-4">
+                                                <div class="md-checkbox has-success"
+                                                    style="margin: 0 15px">
+                                                    <input type="hidden"
+                                                        name="available_for_attendance" value="2">
+                                                    {!! Form::checkbox(
+                                                        'available_for_attendance',
+                                                        '1',
+                                                        $member->available_for_attendance == '1' ? true : false,
+                                                        [
+                                                            'id' => 'availableForAttendance',
+                                                            'class' => 'md-check',
+                                                        ],
+                                                    ) !!}
+                                                    <label for="availableForAttendance">
+                                                        <span class="inc"></span>
+                                                        <span class="check mark-caheck"></span>
+                                                        <span class="box mark-caheck"></span>
+                                                    </label>
+                                                    <span class="text-bold">(Uncheck for No)</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div id="attendanceTypeDisplay">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3"
+                                                    for="attendanceTypeId',">@lang('english.ATTENDANCE_TYPE')
+                                                    :<span class="text-danger"> *</span></label>
+                                                <div class="col-md-8">
+                                                    {!! Form::select('attendance_type_id', $attendanceTypeList, null, [
+                                                        'class' => 'form-control dopdownselect',
+                                                        'id' => 'attendanceTypeId',
+                                                    ]) !!}
+                                                    <span
+                                                        class="text-danger">{{ $errors->first('attendance_type_id') }}</span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-
-
-
-
                                 </div>
                             </div>
                         </div>
                         <div class="form-actions">
                             <div class="row">
                                 <div class="col-md-offset-5 col-md-6 col-xs-offset-3 col-xs-9">
-                                    <button type="button" class="btn btn-circle green" id="updateMember"><i
-                                            class='fa fa-check'></i> {{ trans('english.UPDATE') }}</button>
+                                    <button type="button" class="btn btn-circle green"
+                                        id="updateMember"><i class='fa fa-check'></i>
+                                        {{ trans('english.UPDATE') }}</button>
                                     <a href="{{ URL::to('member' . Helper::queryPageStr($qpArr)) }}">
                                         <button type="button"
                                             class="btn btn-circle grey-salsa btn-outline">{{ trans('english.CANCEL') }}</button>
@@ -236,9 +251,44 @@
         var options = {
             closeButton: true,
             debug: false,
-            positionClass: "toast-top-right",
+            positionClass: "toast-bottom-right",
             onclick: null
         };
+
+        function toggleProjectBlocks() {
+            var memberTypeId = $('#memberTypeId').val();
+
+            // Toggle based on selected type
+            if (memberTypeId == '1') {
+                $('.publice-user').show();
+            } else if (memberTypeId == '2') {
+                $('.publice-user').hide();
+            } else {
+                // If none match, hide both (optional)
+                $('.publice-user').hide();
+            }
+        }
+
+        // Run on page load
+        $(document).ready(function() {
+            toggleProjectBlocks();
+
+            // Bind change event
+            $('#memberTypeId').on('change', toggleProjectBlocks);
+        });
+
+        $('#projectId').on('change', function() {
+            var selectedCount = $(this).val().length;
+            var memberTypeId = $('#memberTypeId').val();
+
+            if (memberTypeId == 1 && selectedCount > 1) {
+                toastr.error('You can select only one project for this member type', 'Error',
+                    options);
+
+                // Automatically deselect all except the first
+                $('#projectId').val([selected[0]]).multiselect('refresh');
+            }
+        });
 
         $(document).ready(function() {
 

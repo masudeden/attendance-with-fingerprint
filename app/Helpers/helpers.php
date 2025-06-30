@@ -1086,4 +1086,9 @@ class Helper
             return $pourashavaTypeList;
         }
     }
+
+    public static function convertTo12HourFormat($time)
+    {
+        return date("h:i A", strtotime($time));
+    }
 }

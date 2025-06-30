@@ -2,13 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Auth;
 
 class MenuType extends Authenticatable {
 
-    protected $table = 'ks_menu_type';
+    protected $table = 'menu_type';
     public $timestamps = true;
 
 }

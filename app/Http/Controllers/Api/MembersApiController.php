@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Attendance;
 use Illuminate\Http\Request;
 use App\Models\Member;
 use App\Models\OtpLimit;
 use App\Models\OtpSendLog;
 use Carbon\Carbon;
 use Exception;
+use GrahamCampbell\ResultType\Success;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Response;
@@ -113,7 +115,7 @@ class MembersApiController extends Controller
                     ]);
                 }
 
-                return response()->json(['status' => true, 'message' => __('bangla.OTP_SEND_SUCCESSFULLY_CHECK_YOUR_PROVIDED_CONTACT_NUMBER'), 'is_first_time' => true, 'data' => ['otp' => $savedOtp, 'mobile_no' => $mobileNumber]], 200);
+                return response()->json(['status' => true, 'message' => __('bangla.OTP_SEND_SUCCESSFULLY_CHECK_YOUR_PROVIDED_CONTACT_NUMBER'), 'data' => ['otp' => $savedOtp, 'mobile_no' => $mobileNumber]], 200);
             } else {
                 return Response::json([
                     'success' => false,
@@ -159,16 +161,14 @@ class MembersApiController extends Controller
 
         if ($serverOtp == $otp) {
 
-            Member::where('user_name', $request->user_name)
+            Member::where('username', $request->user_name)
                 ->update(['device_id' => $request->device_id]);
 
-            $loginRequest = new Request([
-                'user_name' => $request->user_name,
-                'password' => $request->password,
-                'device_id' => $request->device_id,
-            ]);
-
-            return $this->signin($loginRequest);
+            return response()->json([
+                'status' => true,
+                'message' => 'আপনার ডিভাইস আইডি সেট করা সফল হয়েছে',
+                'data' => $request->all()
+            ], 200);
         } else {
             return Response::json(array('heading' => 'Error', 'message' => __('bangla.YOUR_OTP_IS_NOT_MATCHED')), 401);
         }
@@ -186,8 +186,8 @@ class MembersApiController extends Controller
             if ($validator->fails()) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'Validation error',
-                    'errors' => $validator->errors()
+                    'heading' => 'Validation error',
+                    'message' => $validator->errors()
                 ], 422);
             }
 
@@ -200,31 +200,12 @@ class MembersApiController extends Controller
                 ], 401);
             }
 
-            if ($member->device_id) {
-                $deviceMatch = Member::where('device_id', $request->device_id)->first();
-
-                if (!$deviceMatch) {
-                    return response()->json(['status' => false, 'message' => 'Device Id not Match'], 401);
-                }
-            }
-
-            if (!$member->device_id) {
-                $mobileNumber = $member->otp_mobile_number;
-
-                if (!$mobileNumber) {
-                    return response()->json(['status' => false, 'message' => 'Mobile number not found'], 404);
-                }
-
-                return $this->sendOtp($request, $mobileNumber);
-            }
-
             $token = $member->createToken('member_token')->plainTextToken;
 
             return response()->json([
                 'status' => true,
                 'message' => 'সাইন ইন সফলভাবে সম্পন্ন হয়েছে',
                 'token' => $token,
-                'is_first_time' => false,
                 'data' => [
                     'name' => $member->name,
                     'user_name' => $member->username,
@@ -259,10 +240,72 @@ class MembersApiController extends Controller
         }
     }
 
+    public function savedAttendance(Request $request)
+    {
+        $member = auth()->user();
+
+        if (!$member) {
+            return response()->json(['status' => false, 'message' => 'মেম্বার খুঁজে পাওয়া যায়নি'], 404);
+        }
+
+        $deviceIdMatch = Member::where('device_id', $request->device_id)->first();
+
+        if (!$deviceIdMatch) {
+            return response()->json(['status' => false, 'message' => 'ডিভাইস আইডি মেলেনি'], 401);
+        }
+
+        if ($request->in_time) {
+            $status = 'present';
+        } else {
+            $status = 'absent';
+        }
+
+        Attendance::insert([
+            'member_id' => $member->id,
+            'attendance_date' => Helper::dateFormatConvert($request->attendance_date),
+            'in_time' => $request->in_time,
+            'status' => $status,
+            'device_type' => $request->type,
+        ]);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'আপনার উপস্থিতি সফলভাবে গ্রহণ করা হয়েছে',
+        ], 200);
+    }
+
+    public function setDeviceId(Request $request)
+    {
+        $userName = $request->user_name;
+        $member = Member::where('username', $userName)->first();
+
+        if ($member->device_id) {
+
+            $deviceMatch = Member::where('device_id', $request->device_id)->first();
+
+            if ($deviceMatch) {
+                return response()->json(['status' => false, 'message' => 'ডিভাইস আইডি ইতিমধ্যে সেট করা হয়েছে'], 401);
+            } else {
+                return response()->json(['status' => false, 'message' => 'ডিভাইস আইডি মেলেনি'], 401);
+            }
+        }
+
+        if (!$member->device_id) {
+            $mobileNumber = $member->otp_mobile_number;
+
+            if (!$mobileNumber) {
+                return response()->json(['status' => false, 'message' => 'মোবাইল নম্বর খুঁজে পাওয়া যায়নি'], 404);
+            }
+
+            return $this->sendOtp($request, $mobileNumber);
+        }
+    }
+
     public function otpSendForgotPassword(Request $request)
     {
         $rules = [
             'mobile_no' => 'required|regex:/^\d{11}$/',
+            'device_id' => 'required',
         ];
 
         $messages = [
@@ -272,6 +315,7 @@ class MembersApiController extends Controller
 
         $attributes = [
             'mobile_no' => 'Mobile Number',
+            'device_id' => 'Device Id',
         ];
 
         $validator = Validator::make($request->all(), $rules, $messages, $attributes);
@@ -287,7 +331,7 @@ class MembersApiController extends Controller
         // Store the validated data
         $validatedData = $validator->validated(); // Get the validated data
 
-        $member = Member::where('mobile_no', $validatedData['mobile_no'])->first();
+        $member = Member::where('otp_mobile_number', $validatedData['mobile_no'])->first();
         if (empty($member)) {
             return Response::json([
                 'success' => false,
@@ -298,7 +342,7 @@ class MembersApiController extends Controller
         //otp send process start
         $otp = rand(123456, 999999);
 
-        $mobileNumber = $member->mobile_no;
+        $mobileNumber = $member->otp_mobile_number;
 
         // Get OTP limit configuration
         $otpLimitConfig = OtpLimit::first();
@@ -338,7 +382,6 @@ class MembersApiController extends Controller
         $smsData = [
             'mobile_no' => $mobileNumber,
             'message' => $otpMessage,
-            'bn' => 'yes',
         ];
 
         $otpResponse = Helper::sendSms($smsData);
@@ -347,16 +390,16 @@ class MembersApiController extends Controller
 
             DB::table('saved_otps')->upsert([
                 [
+                    'device_id'    => $request->device_id,
                     'mobile' => $mobileNumber,
                     'otp'    => $otp,
-                    'nid'    => $request->ip(),
                     'created_at' => now(),
                 ]
-            ], ['nid', 'mobile'], ['otp', 'created_at']);
+            ], ['device_id', 'mobile'], ['otp', 'created_at']);
 
             $savedOtp = DB::table('saved_otps')->where([
                 'mobile' => $mobileNumber,
-                'nid' => $request->ip(),
+                'device_id' => $request->device_id,
             ])->value('otp');
 
             // Update or create OTP send log
@@ -502,8 +545,50 @@ class MembersApiController extends Controller
         }
     }
 
-    public function normalizeText($text)
+    public function home(Request $request)
     {
-        return preg_replace('/\s+/', ' ', trim(mb_strtolower($text, 'UTF-8')));
+
+        $memberId = $request->user()->id;
+
+        $member = Member::where('id', $memberId)->select('id', 'photo', 'name', 'device_id', 'username', 'otp_mobile_number')->first();
+
+        if (empty($member)) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Member not found'
+            ], 404);
+        }
+
+        $workingHour = null;
+
+        if (!empty($member->attendance->in_time) && !empty($member->attendance->out_time)) {
+            $inTime = Helper::convertTo12HourFormat($member?->attendance->in_time);
+            $outTime = Helper::convertTo12HourFormat($member?->attendance->out_time);
+            // $workingHour = $inTime->diff($outTime)->format('%H:%I:%S');
+        }
+
+        // You should return JSON data here, not views
+        return response()->json([
+            'status' => true,
+            'message' => 'সাইন ইন করেছেন। আপনার ড্যাশবোর্ডের ডেটা এখানে',
+            'data' => [
+                'user_name' => $member['username'],
+                'name' => $member['name'],
+                'mobile_no' => $member['otp_mobile_number'],
+                'device_id' => $member['device_id'],
+                'image' => $member['photo'],
+                'attendance_date' => $attendance->attendance_date ?? null,
+                'in_time' => $inTime ?? null,
+                'out_time' => $outTime ?? null,
+                'working_hour' => $workingHour ?? null, // You may want to calculate this properly
+                'status' => $attendance->status ?? null,
+            ],
+        ], 200);
+    }
+
+    public function removeDeviceId(Request $request)
+    {
+        Member::where('username', 'admin')->update(['device_id' => null]);
+        return response()->json(['status' => true, 'message' => 'Device Id Removed'], 200);
     }
 }

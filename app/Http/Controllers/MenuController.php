@@ -11,8 +11,6 @@ use Session;
 use Auth;
 use Redirect;
 use File;
-use Input;
-use PDF;
 use URL;
 use Helper;
 use Illuminate\Http\Request;
@@ -24,7 +22,6 @@ class MenuController extends Controller
 
     public function index(Request $request)
     {
-
         //get array for searching datalist option
         $nameArr = Menu::select('title')->orderBy('id', 'asc')->get();
 
@@ -34,44 +31,41 @@ class MenuController extends Controller
         //passing param for custom function
         $qpArr = $request->all();
 
-
-
         //get data
-
-        $targetList = Menu::join('ks_menu_type', 'ks_menu.type_id', '=', 'ks_menu_type.id')
-            ->leftjoin('ks_content', 'ks_menu.content_id', '=', 'ks_content.id')
+        $targetList = Menu::join('menu_type', 'menu.type_id', '=', 'menu_type.id')
+            ->leftjoin('content', 'menu.content_id', '=', 'content.id')
             ->select(
-                'ks_menu.id',
-                'ks_menu_type.name as type_name',
-                'ks_menu_type.id as type_id',
-                'ks_content.title as content_name',
-                'ks_content.id as content_id',
-                'ks_menu.title',
-                'ks_menu.icon',
-                'ks_menu_type.route',
-                'ks_menu.type_id',
-                'ks_menu.content_id',
-                'ks_menu.icon_image',
-                'ks_menu.order',
-                'ks_menu.open_new_tab',
-                'ks_menu.status_id',
-                'ks_menu.url',
-                'ks_menu.parent_id'
+                'menu.id',
+                'menu_type.name as type_name',
+                'menu_type.id as type_id',
+                'content.title as content_name',
+                'content.id as content_id',
+                'menu.title',
+                'menu.icon',
+                'menu_type.route',
+                'menu.type_id',
+                'menu.content_id',
+                'menu.icon_image',
+                'menu.order',
+                'menu.open_new_tab',
+                'menu.status_id',
+                'menu.url',
+                'menu.parent_id'
             )
-            ->orderByRaw('ks_menu.order = 0')
-            ->orderBy('ks_menu.order', 'asc')
-            ->orderBy('ks_menu.title', 'asc');
+            ->orderByRaw('menu.order = 0')
+            ->orderBy('menu.order', 'asc')
+            ->orderBy('menu.title', 'asc');
 
         //begin filter
         $searchText = $request->fil_search;
 
         if (!empty($searchText)) {
             $targetList->where(function ($query) use ($searchText) {
-                $query->where('ks_menu.title', 'LIKE', '%' . $searchText . '%');
+                $query->where('menu.title', 'LIKE', '%' . $searchText . '%');
             });
         }
         if (!empty($request->fil_type_id)) {
-            $targetList = $targetList->where('ks_menu.type_id', '=', $request->fil_type_id);
+            $targetList = $targetList->where('menu.type_id', '=', $request->fil_type_id);
         }
 
         //end filter
