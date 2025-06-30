@@ -276,7 +276,8 @@ p.social-links i {
 }
 .print-logo {
     text-align: center;
-    margin: 0px auto;
+    margin: 0px auto !important;
+    width: 40%;
 }
 .print-logo svg {
     width: 50%;
