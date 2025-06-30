@@ -1,13 +1,11 @@
 <?php
 namespace App\Models;
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Auth;
-use UserGroup;
 
 class Menu extends Authenticatable
 {
-    protected $table = 'ks_menu';
+    protected $table = 'menu';
 
     public $timestamps = true;
 

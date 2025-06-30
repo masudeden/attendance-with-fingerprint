@@ -18,15 +18,12 @@ class ApiVerify
     {
         $secretKeyFromApi = $request->header('Secret-Key');
         $expectedKey = env('APP_SECRET_KEY_FOR_API');
-    
         if (!$secretKeyFromApi || $secretKeyFromApi !== $expectedKey) {
             return response()->json([
                 'status' => false,
                 'message' => "You are not authorized.",
             ], 401);
         }
-    
         return $next($request);
     }
-    
 }

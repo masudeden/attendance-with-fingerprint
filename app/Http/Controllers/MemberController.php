@@ -120,6 +120,14 @@ class MemberController extends Controller
             'member_group_id' => 'required',
             'member_type_id' => 'required',
             'project_id' => 'required|array',
+            'available_for_attendance' => [
+                'nullable',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->member_type_id == 1 && $value != 1) {
+                        $fail('Available for attendance must be selected.');
+                    }
+                },
+            ],
             'attendance_type_id' => 'required_if:available_for_attendance,1',
         ];
 
@@ -127,7 +135,6 @@ class MemberController extends Controller
         if ($request->file('photo')) {
             $rules['photo'] = 'max:2048|mimes:jpeg,png,gif,jpg';
         }
-
 
         $attributes = [
             'project_id' => 'Project',
@@ -244,6 +251,14 @@ class MemberController extends Controller
             'member_group_id' => 'required',
             'member_type_id' => 'required',
             'project_id' => 'required|array',
+            'available_for_attendance' => [
+                'nullable',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->member_type_id == 1 && $value != 1) {
+                        $fail('Available for attendance must be selected.');
+                    }
+                },
+            ],
             'attendance_type_id' => 'required_if:available_for_attendance,1',
         ];
 

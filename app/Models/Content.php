@@ -2,14 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Auth;
-use Mews\Purifier\Casts\CleanHtml;
 
 class Content extends Authenticatable {
 
-    protected $table = 'ks_content';
+    protected $table = 'content';
     public $timestamps = true;
 
     public static function boot() {

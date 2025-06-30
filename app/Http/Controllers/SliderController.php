@@ -5,11 +5,7 @@ namespace App\Http\Controllers;
 use Validator;
 use App\Models\Slide;
 use Session;
-use Redirect;
-use Auth;
 use File;
-use Input;
-use PDF;
 use URL;
 use Helper;
 use Illuminate\Http\Request;
@@ -21,7 +17,7 @@ class SliderController extends Controller {
     public function index(Request $request) {
         $qpArr = $request->all();
         $targetArr = Slide::select('*')
-                ->orderBy('ks_slider.order', 'asc');
+                ->orderBy('slider.order', 'asc');
 
         $targetArr = $targetArr->paginate(Session::get('paginatorCount'));
         if ($targetArr->isEmpty() && isset($qpArr['page']) && ($qpArr['page'] > 1)) {

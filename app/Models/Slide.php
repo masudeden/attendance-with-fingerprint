@@ -1,11 +1,10 @@
 <?php
 namespace App\Models;
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Auth;
 class Slide extends Authenticatable
 {
-        protected $table = 'ks_slider';
+        protected $table = 'slider';
         public $timestamps = true;
 
 
@@ -16,15 +15,11 @@ class Slide extends Authenticatable
             {
                 $post->created_by = isset(Auth::user()->id) ? Auth::user()->id : null;
                 $post->updated_by = isset(Auth::user()->id) ? Auth::user()->id : null;
-
-
             });
 
             static::updating(function($post)
             {
                 $post->updated_by = isset(Auth::user()->id) ? Auth::user()->id : null;
             });
-
-
         }
 }
