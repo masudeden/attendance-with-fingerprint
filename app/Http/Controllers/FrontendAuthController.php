@@ -64,7 +64,7 @@ class FrontendAuthController extends Controller
                 return response()->json(array('heading' => 'Error', 'message' => __('bangla.MEMBER_NOT_FOUND_OR_INACTIVE')), 401);
             }
 
-            $mobileNumber = $user->otp_mobile_number;
+            $mobileNumber = $user->mobile_no;
 
             if (empty($mobileNumber)) {
                 return response()->json(array('heading' => 'Error', 'message' => __('bangla.OTP_MOBILE_NUMBER_NOT_FOUND')), 401);

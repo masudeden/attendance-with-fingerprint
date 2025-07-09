@@ -52,7 +52,7 @@ class MemberController extends Controller
         $status = $request->status;
         $searchText = $request->search_text;;
 
-        $memberArr = Member::orderBy('created_at', 'desc')
+        $memberArr = Member::where('member_type_id', '2')->orderBy('created_at', 'desc')
             ->when($searchText, function ($query, $searchText) {
                 return $query->search($searchText); // Use the search scope
             })

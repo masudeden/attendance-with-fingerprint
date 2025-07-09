@@ -5802,3 +5802,8 @@ svg#admin-logo {
     width: 55%;
 }
 
+button#commanderAssign {
+    background: #008000 !important;
+    border-radius: 10px !important;
+    padding: 6px 15px;
+}

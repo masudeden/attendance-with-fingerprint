@@ -12,7 +12,7 @@ Route::middleware(['api.verifySSO'])->group(function () {
 });
 
 
-Route::middleware(['api.verify'])->group(function () {
+// Route::middleware(['api.verify'])->group(function () {
     Route::post('sign-in', [MembersApiController::class, 'signin'])->name('members.signed-in');
     Route::post('otp-verification', [MembersApiController::class, 'otpVerification'])->name('members.otpVerification');
     Route::post('otp-send-forgot-password', [MembersApiController::class, 'otpSendForgotPassword'])->name('members.otpSendForgotPassword');
@@ -29,4 +29,5 @@ Route::middleware(['api.verify'])->group(function () {
         Route::get('home', [MembersApiController::class, 'home'])->name('home');
         Route::get('members-profile', [MembersApiController::class, 'memberProfile'])->name('members.profile');
     });
-});
+    Route::post('verify-ansar', [MembersApiController::class, 'verifyAnsar'])->name('members.verifyansar');
+// });

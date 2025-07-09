@@ -14,9 +14,14 @@ use App\Http\Controllers\SliderController;
 use App\Http\Controllers\ContentCategoryController;
 use App\Http\Controllers\DateWiseTrafficReportController;
 use App\Http\Controllers\DesignationController;
+use App\Http\Controllers\DeviceBindingController;
 use App\Http\Controllers\DirectorateController;
+use App\Http\Controllers\DistrictController;
+use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\FrontendAuthController;
 use App\Http\Controllers\GradeController;
+use App\Http\Controllers\GuardToCommanderController;
+use App\Http\Controllers\GuardWiseMemberController;
 use App\Http\Controllers\ImportantLinksController;
 use App\Http\Controllers\LoginReportController;
 use App\Http\Controllers\LogReportController;
@@ -24,13 +29,16 @@ use App\Http\Controllers\MemberController;
 use App\Http\Controllers\OtpLimitController;
 use App\Http\Controllers\PageWiseTrafficReportController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\RangeController;
 use App\Http\Controllers\RankController;
 use App\Http\Controllers\ScrollMessageController;
 use App\Http\Controllers\SSOHandleController;
 use App\Http\Controllers\TrafficDashboardController;
+use App\Http\Controllers\UpazilaController;
 use App\Http\Controllers\UserGroupTypeController;
 use App\Http\Controllers\UserPermissionController;
 use App\Http\Controllers\WelcomeInfoController;
+use App\Models\Range;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
@@ -183,6 +191,32 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
     //Grade
     Route::resource('grade', GradeController::class);
 
+    // Division
+    Route::resource('division', DivisionController::class);
+
+    // Range
+    Route::resource('range', RangeController::class);
+
+    // District
+    Route::resource('district', DistrictController::class);
+
+    // Upazila
+    Route::resource('upazila', UpazilaController::class);
+
+    // Device Binding
+    Route::resource('device-binding', DeviceBindingController::class);
+    Route::post('device-bind/send-otp', [DeviceBindingController::class, 'sendOtp'])->name('device-bind.sendOtp');
+    Route::post('device-bind/otp-verify', [DeviceBindingController::class, 'otpVerify'])->name('device-bind.otpVerify');
+    Route::post('device-bind/assign-commander', [DeviceBindingController::class, 'assignCommander'])->name('device-bind.assignCommander');
+
+    // Assign Commandar
+    Route::resource('guard-to-commander', GuardToCommanderController::class);
+    Route::post('guard-to-commander/send-password', [GuardToCommanderController::class, 'sendPassword'])->name('guard-to-commander.sendPassword');
+    Route::post('guard-to-commander/verify-ansar', [GuardToCommanderController::class, 'verifyAnsar'])->name('guard-to-commander.verifyAnsar');
+
+    // Guard Wise member
+    Route::get('guard-wise-member', [GuardWiseMemberController::class, 'index'])->name('guard-wise-member.index');
+    Route::post('guard-wise-member/get-member', [GuardWiseMemberController::class, 'getMember'])->name('guard-wise-member.getMember');
 
     //**** Website Start
     Route::resource('menu', MenuController::class);
