@@ -1699,4 +1699,5 @@ return array(
     '' => '',
     '' => '',
     '' => '',
+    'THE_PROVIDED_CREDENTIALS_DO_NOT_MATCH_OUR_RECORDS' => 'The provided credentials do not match our records.',
 );

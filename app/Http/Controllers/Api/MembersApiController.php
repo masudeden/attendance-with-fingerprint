@@ -202,7 +202,7 @@ class MembersApiController extends Controller
             if (!$member || !Hash::check($request->password, $member->password)) {
                 return response()->json([
                     'status' => false,
-                    'message' => __('bangla.THE_PROVIDED_CREDENTIALS_DO_NOT_MATCH_OUR_RECORDS')
+                    'message' => __('english.THE_PROVIDED_CREDENTIALS_DO_NOT_MATCH_OUR_RECORDS')
                 ], 401);
             }
 
@@ -210,7 +210,7 @@ class MembersApiController extends Controller
 
             return response()->json([
                 'status' => true,
-                'message' => 'সাইন ইন সফলভাবে সম্পন্ন হয়েছে',
+                'message' => 'Signed in successfully.',
                 'token' => $token,
                 'data' => [
                     'name' => $member->name,
@@ -224,7 +224,7 @@ class MembersApiController extends Controller
         } catch (Exception $e) {
             return response()->json([
                 'status' => false,
-                'message' => __('bangla.SOMETHING_WENT_WRONG')
+                'message' => __('english.SOMETHING_WENT_WRONG')
             ], 500);
         }
     }
@@ -236,12 +236,12 @@ class MembersApiController extends Controller
 
             return response()->json([
                 'status' => true,
-                'message' => 'সফলভাবে লগ আউট হয়েছে'
+                'message' => 'Logged out successfully.',
             ], 200);
         } catch (Exception $e) {
             return response()->json([
                 'status' => false,
-                'message' => __('bangla.SOMETHING_WENT_WRONG')
+                'message' => __('english.SOMETHING_WENT_WRONG')
             ], 500);
         }
     }
@@ -251,13 +251,13 @@ class MembersApiController extends Controller
         $member = auth()->user();
 
         if (!$member) {
-            return response()->json(['status' => false, 'message' => 'মেম্বার খুঁজে পাওয়া যায়নি'], 404);
+            return response()->json(['status' => false, 'message' => 'Member not found.'], 404);
         }
 
         $deviceIdMatch = Member::where('device_id', $request->device_id)->first();
 
         if (!$deviceIdMatch) {
-            return response()->json(['status' => false, 'message' => 'ডিভাইস আইডি মেলেনি'], 401);
+            return response()->json(['status' => false, 'message' => 'Device ID not found.'], 401);
         }
 
         if ($request->in_time) {
@@ -276,7 +276,7 @@ class MembersApiController extends Controller
 
         return response()->json([
             'status' => true,
-            'message' => 'আপনার উপস্থিতি সফলভাবে গ্রহণ করা হয়েছে',
+            'message' => 'Your attendance has been recorded successfully.',
         ], 200);
     }
 
@@ -570,13 +570,6 @@ class MembersApiController extends Controller
 
         $address = trim("{$upazila}, {$district}, {$division}", ', ');
 
-        // return response()->json([
-        //     'status' => false,
-        //     'message' => 'Member not found',
-        //     'data' => $member->memberGuard?->guards ?? ''
-        // ], 404);
-
-
         $workingHour = null;
 
         if (!empty($member->attendance->in_time) && !empty($member->attendance->out_time)) {
@@ -588,7 +581,7 @@ class MembersApiController extends Controller
         // return JSON data here
         return response()->json([
             'status' => true,
-            'message' => 'সাইন ইন করেছেন। আপনার ড্যাশবোর্ডের ডেটা এখানে',
+            'message' => 'Signed in successfully. Here is your dashboard data.',
             'data' => [
                 'commander_id' => $member['id'],
                 'commander_name' => $member['name_en'],
@@ -626,17 +619,28 @@ class MembersApiController extends Controller
         $assignedDeviceId = $guard->assignedDevice?->device_id;
 
         if ($assignedDeviceId == $deviceId) {
-            $commandar = GuardToCommander::where('member_id', $request->ansar_id)->first();
-            if ($commandar) {
+            $commander = GuardToCommander::where('member_id', $request->ansar_id)->first();
+            $member = $commander->member;
+            $memberDetails = [
+                'ansar_vdp_id'       => $member?->ansar_id ?? $member?->vdp_id ?? null,
+                'attendance_type_id' => $member?->attendance_type_id ?? null,
+                'user_id'            => $member?->username ?? null,
+                'name_en'            => $member?->name_en ?? null,
+                'name_bn'            => $member?->name_bn ?? null,
+                'nid'                => $member?->nid_no ?? null,
+                'mobile'             => $member?->mobile_no ?? null,
+            ];
+
+            if ($commander) {
                 return response()->json([
                     'status' => true,
-                    'message' => 'Ansar verified',
-                    'data' => []
+                    'message' => 'Ansar verification successful.',
+                    'data' => $memberDetails
                 ], 200);
             } else {
                 return response()->json([
                     'status' => false,
-                    'message' => 'Ansar Not verified',
+                    'message' => 'Ansar verification failed.',
                     'data' => []
                 ], 403);
             }

@@ -423,6 +423,27 @@
         "root": "Attendance Management",
         "children": [
             {
+                "text": "Guard",
+                "actions": [
+                    {
+                        "value": "guard.index",
+                        "name": "Guard List"
+                    },
+                    {
+                        "value": "guard.create,guard.store",
+                        "name": "Save Guard"
+                    },
+                    {
+                        "value": "guard.edit,guard.update",
+                        "name": "Edit Guard"
+                    },
+                    {
+                        "value": "guard.destroy",
+                        "name": "Delete Guard"
+                    }
+                ]
+            },
+            {
                 "text": "Device Binding",
                 "actions": [
                     {

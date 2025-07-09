@@ -20,6 +20,7 @@ use App\Http\Controllers\DistrictController;
 use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\FrontendAuthController;
 use App\Http\Controllers\GradeController;
+use App\Http\Controllers\GuardController;
 use App\Http\Controllers\GuardToCommanderController;
 use App\Http\Controllers\GuardWiseMemberController;
 use App\Http\Controllers\ImportantLinksController;
@@ -195,6 +196,9 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
 
     // Upazila
     Route::resource('upazila', UpazilaController::class);
+
+    // Guard
+    Route::resource('guard', GuardController::class);
 
     // Device Binding
     Route::resource('device-binding', DeviceBindingController::class);
