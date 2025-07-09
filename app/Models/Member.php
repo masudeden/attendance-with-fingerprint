@@ -19,10 +19,10 @@ class Member extends Authenticatable
     public static function boot()
     {
         parent::boot();
-        static::creating(function ($post) {
-            $post->created_by = isset(Auth::user()->id) ? Auth::user()->id : null;
-            $post->updated_by = isset(Auth::user()->id) ? Auth::user()->id : null;
-        });
+        // static::creating(function ($post) {
+        //     $post->created_by = isset(Auth::user()->id) ? Auth::user()->id : null;
+        //     $post->updated_by = isset(Auth::user()->id) ? Auth::user()->id : null;
+        // });
 
         static::updating(function ($post) {
             $post->updated_by = isset(Auth::user()->id) ? Auth::user()->id : null;
@@ -66,11 +66,6 @@ class Member extends Authenticatable
     {
         return $query->where('status', $status);
     }
-
-    public function project()
-    {
-        return $this->belongsTo(Project::class, 'project_id');
-    }
     public function memberGroup()
     {
         return $this->belongsTo('App\Models\MemberGroup', 'member_group_id');
@@ -93,5 +88,15 @@ class Member extends Authenticatable
     public function memberGuard()
     {
         return $this->hasOne(GuardWiseMember::class, 'ansar_id');
+    }
+
+    public function projects()
+    {
+        return $this->belongsToMany(Project::class, 'member_to_projects');
+    }
+
+    public function commander()
+    {
+        return $this->hasOne(GuardToCommander::class);
     }
 }

@@ -104,11 +104,7 @@
                                         <td class="vcenter text-center">{{ $target->member->name_bn }}
                                         </td>
                                         <td class="vcenter text-center">
-                                            @if ($target->member->project_id == 1)
-                                                {{ $target->member->ansar_id }}
-                                            @else
-                                                {{ $target->member->vdp_id }}
-                                            @endif
+                                            {{ $target->member?->ansar_id ?? ($target->member?->vdp_id ?? '') }}
                                         </td>
                                         <td class="vcenter text-center" width='20%'>
                                             {{ $target->mobile_no }}

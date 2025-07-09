@@ -52,7 +52,7 @@ class MemberController extends Controller
         $status = $request->status;
         $searchText = $request->search_text;;
 
-        $memberArr = Member::where('member_type_id', '2')->orderBy('created_at', 'desc')
+        $memberArr = Member::orderBy('created_at', 'desc')
             ->when($searchText, function ($query, $searchText) {
                 return $query->search($searchText); // Use the search scope
             })
@@ -105,7 +105,7 @@ class MemberController extends Controller
     public function store(Request $request)
     {
         $rules = [
-            'name' => 'required',
+            'name_en' => 'required',
             'username' => [
                 'required',
                 'min:4',
@@ -141,7 +141,7 @@ class MemberController extends Controller
         ];
 
         $message = [
-            'name.required' => 'Please give the full name',
+            'name_en.required' => 'Please give the full name',
             'username.required' => 'Please give the username',
             'username.unique' => 'That username is already taken',
             'password.complex_password' => trans('english.WEAK_PASSWORD_FOLLOW_PASSWORD_INSTRUCTION'),
@@ -208,7 +208,7 @@ class MemberController extends Controller
 
             DB::commit();
             Session::flash('success', trans('english.MEMBER') . trans('english.HAS_BEEN_CREATED_SUCCESSFULLY'));
-            return Response::json(array('success' => true, 'heading' => 'Success', 'message' => trans('english.member') . trans('english.HAS_BEEN_CREATED_SUCCESSFULLY')), 201);
+            return Response::json(array('success' => true, 'heading' => 'Success', 'message' => trans('english.MEMBER') . trans('english.HAS_BEEN_CREATED_SUCCESSFULLY')), 201);
         } catch (\Exception $e) {
             DB::rollback();
             dd($e->getMessage());
@@ -245,7 +245,7 @@ class MemberController extends Controller
 
         // Define base rules
         $rules = [
-            'name' => 'required',
+            'name_en' => 'required',
             'username' => 'required|min:2|max:45|unique:members,username,' . $user->id,
             'phone_no' => 'nullable',
             'member_group_id' => 'required',

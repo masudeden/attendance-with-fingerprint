@@ -19,3 +19,16 @@ CREATE TABLE `attendance` (
 	CONSTRAINT `FK_attendance_members` FOREIGN KEY (`member_id`) REFERENCES `members` (`id`) ON UPDATE CASCADE ON DELETE CASCADE
 )
 COLLATE='utf8mb4_unicode_ci' ENGINE=InnoDB AUTO_INCREMENT=4;
+
+
+ALTER TABLE `members`
+	CHANGE COLUMN `ansar_id` `ansar_id` INT NULL AFTER `id`,
+	CHANGE COLUMN `vdp_id` `vdp_id` INT NULL DEFAULT NULL AFTER `ansar_id`,
+	ADD COLUMN `created_at` DATETIME NULL DEFAULT NULL AFTER `status`,
+	ADD COLUMN `created_by` INT NULL DEFAULT NULL AFTER `created_at`,
+	ADD COLUMN `updated_at` DATETIME NULL DEFAULT NULL AFTER `created_by`,
+	ADD COLUMN `updated_by` INT NULL DEFAULT NULL AFTER `updated_at`,
+	DROP COLUMN `created_at`,
+	DROP COLUMN `updated_at`;
+ALTER TABLE `members`
+	DROP COLUMN `project_id`;

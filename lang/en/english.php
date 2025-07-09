@@ -1694,10 +1694,5 @@ return array(
     'LOGOUT_FROM_CA_SYSTEM' => 'Logout from CA system',
     'LOGOUT_FROM_ALL_ASSIGNED_PROJECTS' => 'Logout from all assigned projects',
     'LOGOUT_FROM_ALL_ASSIGNED_PROJECTS_ALL_DEVICE' => 'Logout form all device',
-    '' => '',
-    '' => '',
-    '' => '',
-    '' => '',
-    '' => '',
     'THE_PROVIDED_CREDENTIALS_DO_NOT_MATCH_OUR_RECORDS' => 'The provided credentials do not match our records.',
 );

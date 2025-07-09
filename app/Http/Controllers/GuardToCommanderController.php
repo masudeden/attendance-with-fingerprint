@@ -292,7 +292,12 @@ class GuardToCommanderController extends Controller
 
     public function verifyAnsar(Request $request)
     {
-        $member = Member::where('ansar_id', $request->ansar_id)->first();
+        $member = Member::with('memberGuard')
+            ->where('ansar_id', $request->ansar_id)
+            ->whereHas('memberGuard', function ($q) use ($request) {
+                $q->where('guard_id', $request->guard_id);
+            })
+            ->first();
 
         if (!$member) {
             return response()->json(['status' => false, 'message' => 'Ansar ID not found.']);

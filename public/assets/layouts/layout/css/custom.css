@@ -2807,12 +2807,15 @@ ul.demo-question-format {
     .clearfix.second-header-top {
         background: #143f4c url(../../../../img/dashboard/header.jpg) center center no-repeat;
     }
+
     .range-wise-confirm-member {
         margin-bottom: 20px !important;
     }
+
     .page-sidebar {
         border-radius: 5px !important;
     }
+
     .page-header.navbar .top-menu .navbar-nav>li.dropdown-user .dropdown-toggle {
         background-color: transparent !important;
     }
@@ -3042,7 +3045,8 @@ ul.demo-question-format {
         height: 38px !important;
     }
 
-    #reloadBtn, #backBtn {
+    #reloadBtn,
+    #backBtn {
         text-align: center;
         background: none;
         border: none;
@@ -3050,7 +3054,8 @@ ul.demo-question-format {
         padding: 17px 6px 10px;
     }
 
-    #reloadBtn:hover, #backBtn:hover {
+    #reloadBtn:hover,
+    #backBtn:hover {
         color: #c51818;
     }
 
@@ -3149,12 +3154,14 @@ ul.demo-question-format {
         overflow: hidden;
     }
 
-    .sms-log-user-status, .nid-verify-log-user-status{
+    .sms-log-user-status,
+    .nid-verify-log-user-status {
         margin-top: 10px !important;
         margin-bottom: 15px !important;
     }
 
-    .sms-log-user-generate, .nid-verify-log-user-generate{
+    .sms-log-user-generate,
+    .nid-verify-log-user-generate {
         margin-left: 30%;
     }
 
@@ -3244,12 +3251,12 @@ ul.demo-question-format {
         margin: 0 auto;
     }
 
-    .sms-log-user-status{
+    .sms-log-user-status {
         margin-top: 10px !important;
         margin-bottom: 15px !important;
     }
 
-    .sms-log-user-generate{
+    .sms-log-user-generate {
         margin-left: 40%;
     }
 
@@ -5699,6 +5706,7 @@ button#submitBtn,
     background-color: #0B850C !important;
     border-radius: 3px !important;
 }
+
 .label-warning {
     background-color: #DD3C44 !important;
     border-radius: 3px !important;
@@ -5786,18 +5794,26 @@ button.disabled {
 .permanent-address-label {
     padding-left: 6px;
 }
+
 .btn-success {
     border-radius: 3px !important;
 }
-.get-permission-info .btn-success, .get-user-info .btn-success {
+
+.get-permission-info .btn-success,
+.get-user-info .btn-success {
     width: 24px;
 }
-.page-header.navbar .menu-toggler>span, .page-header.navbar .menu-toggler>span:after, .page-header.navbar .menu-toggler>span:before {
+
+.page-header.navbar .menu-toggler>span,
+.page-header.navbar .menu-toggler>span:after,
+.page-header.navbar .menu-toggler>span:before {
     height: 2px;
 }
-.border-right-radius-3{
+
+.border-right-radius-3 {
     border-radius: 0px 3px 3px 0px !important;
 }
+
 svg#admin-logo {
     width: 55%;
 }
@@ -5807,6 +5823,60 @@ button#commanderAssign {
     border-radius: 10px !important;
     padding: 6px 15px;
 }
+
 .page-header.navbar .top-menu .navbar-nav>li.dropdown-user>.dropdown-menu {
     width: 300px;
+}
+
+.attendance-block {
+    background: #fff !important;
+    height: 65px;
+    border-radius: 6px !important;
+    margin-bottom: 20px;
+    padding: 10px 0;
+
+    & span {
+        color: #74777F;
+        margin-top: 5px !important;
+    }
+
+    & label {
+        color: #030D27;
+        font-weight: 600;
+    }
+
+    & .icon img {
+        height: 30px !important;
+    }
+}
+
+.total-member-attendance {
+    display: flex;
+    gap: 25px;
+
+    & .member-card {
+        background: #fff;
+        padding: 20px 30px;
+        border-radius: 10px !important;
+        width: 25%;
+        height: 200px;
+    }
+}
+
+.portlet.light {
+    padding: 0 !important;
+
+    & .title {
+        border-radius: 10px 10px 0 0 !important;
+        background: #991CAF;
+        padding: 12px;
+        color: #fff;
+        text-align: center;
+
+        & span {
+            font-size: 16px;
+            font-weight: 600;
+        }
+    }
+
 }

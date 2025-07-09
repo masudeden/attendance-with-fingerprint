@@ -112,7 +112,17 @@ class GuardController extends Controller
             Session::flash('error', trans('english.INVALID_DATA_ID'));
             return redirect('guard');
         }
-        return view('guard.edit')->with(compact('qpArr', 'guard'));
+
+        $upazilaList =    Upazila::status('1')
+            ->orderBy('order', 'asc')
+            ->get()
+            ->mapWithKeys(function ($upazila) {
+                return [$upazila->id => $upazila->name . ' > ' . ($upazila->district->name ?? null) . ' > ' . ($upazila->district->range->name ?? null) . ' > ' . ($upazila->district->range->division->name ?? null)];
+            })
+            ->prepend(__('english.SELECT_UPAZILA_OPT'), '')
+            ->toArray();
+
+        return view('guard.edit')->with(compact('qpArr', 'guard', 'upazilaList'));
     }
 
     public function update(Request $request, Guard $guard)

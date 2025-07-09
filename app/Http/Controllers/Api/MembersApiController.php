@@ -12,6 +12,7 @@ use App\Models\GuardToCommander;
 use App\Models\Gurad;
 use Illuminate\Http\Request;
 use App\Models\Member;
+use App\Models\MemberFingerPrint;
 use App\Models\OtpLimit;
 use App\Models\OtpSendLog;
 use Carbon\Carbon;
@@ -34,150 +35,6 @@ class MembersApiController extends Controller
             // Regex for at least one uppercase, one lowercase, one number, and one special character
             return preg_match('/^\S*(?=\S{8,})(?=\S*[A-Z])(?=\S*[a-z])(?=\S*[0-9])(?=\S*[`~!?@#$%^&*()\-_=+{}|;:,<.>])(?=\S*[\d])\S*$/', $value);
         });
-    }
-
-    public function sendOtp(Request $request, $mobileNumber)
-    {
-        try {
-            $deviceId = $request->device_id;
-
-            if (!preg_match('/^\d{11}$/', $mobileNumber)) {
-                return response()->json([
-                    'status' => false,
-                    'message' => __('bangla.YOUR_MOBILE_NO_MUST_BE_ELEVEN_DIGITS'),
-                ], 422);
-            }
-
-            //otp send process start
-            $otp = rand(123456, 999999);
-
-            // Get OTP limit configuration
-            $otpLimitConfig = OtpLimit::first();
-
-            if (!$otpLimitConfig) {
-                return Response::json([
-                    'success' => false,
-                    'heading' => 'Error',
-                    'message' => __('bangla.OTP_LIMIT_CONFIG_NOT_FOUND')
-                ], 401);
-            }
-
-            // OTP send log
-            $otpSendLog = OtpSendLog::where('ip', $request->ip())
-                ->where('mobile_no', $mobileNumber)
-                ->where('category', $request->category == "resend" ? 2 : 1)
-                ->orderBy('send_time', 'desc')
-                ->first();
-
-            $attemptCount = $otpSendLog->attempt ?? 0;
-
-            // Current datetime
-            $currentDateTime = Carbon::now();
-            $lastOtpTime = Carbon::parse($otpSendLog->send_time ?? $currentDateTime);
-            $diffInMinutes = $currentDateTime->diffInMinutes($lastOtpTime);
-
-            // Check OTP attempt limit
-            if ($otpSendLog && $diffInMinutes <= $otpLimitConfig->time_limit && $attemptCount >= $otpLimitConfig->otp_limit) {
-                return Response::json([
-                    'success' => false,
-                    'heading' => 'Error',
-                    'message' => __('bangla.YOU_TRIED_MANY_TIMES_PLEASE_TRY_AGAIN_AFTER_SOME_TIMES')
-                ], 401);
-            }
-
-            $otpMessage = __('bangla.OTP_MESSAGE', ['otp' => $otp]);
-            $smsData = [
-                'mobile_no' => $mobileNumber,
-                'message' => $otpMessage,
-            ];
-
-            $otpResponse = Helper::sendSms($smsData);
-
-            if (!empty($otpResponse) && $otpResponse['status'] === 'success') {
-                Log::info($otpMessage ? $mobileNumber . ':->>' . $otpMessage : 'Not Found');
-                DB::table('saved_otps')->upsert([
-                    [
-                        'device_id' => $deviceId,
-                        'mobile' => $mobileNumber,
-                        'otp'    => $otp,
-                        'created_at' => now(),
-                    ]
-                ], ['device_id', 'mobile'], ['otp', 'created_at']);
-
-                $savedOtp = DB::table('saved_otps')->where(['mobile' => $mobileNumber, 'device_id' => $deviceId])->value('otp');
-
-                // Update or create OTP send log
-                if ($otpSendLog) {
-                    $otpSendLog->attempt = ($diffInMinutes > $otpLimitConfig->time_limit) ? 1 : $otpSendLog->attempt + 1;
-                    $otpSendLog->send_time = $currentDateTime;
-                    $otpSendLog->save();
-                } else {
-                    OtpSendLog::create([
-                        'ip'        => $request->ip(),
-                        'mobile_no' => $mobileNumber,
-                        'attempt'   => 1,
-                        'category'  => $request->category == "resend" ? 2 : 1,
-                        'send_time' => $currentDateTime,
-                    ]);
-                }
-
-                return response()->json(['status' => true, 'message' => __('bangla.OTP_SEND_SUCCESSFULLY_CHECK_YOUR_PROVIDED_CONTACT_NUMBER'), 'data' => ['otp' => $savedOtp, 'mobile_no' => $mobileNumber]], 200);
-            } else {
-                return Response::json([
-                    'success' => false,
-                    'heading' => 'Error',
-                    'message' => __('bangla.OTP_NOT_SEND') . ', ' . ($responseArr['message'] ?? '')
-                ], 401);
-            }
-        } catch (Exception $e) {
-            return response()->json([
-                'status' => false,
-                'message' => __('bangla.SOMETHING_WENT_WRONG')
-            ], 500);
-        }
-    }
-
-    public function otpVerification(Request $request)
-    {
-        $rules = $message = [];
-        $otp = $request->otp;
-
-        $rules = [
-            'otp' => 'required',
-        ];
-
-        $message = [
-            'otp.required' => __('bangla.PLEASE_ENTER_VALID_OTP'),
-        ];
-
-        $validator = Validator::make($request->all(), $rules, $message);
-
-        if ($validator->fails()) {
-            return Response::json(array('success' => false, 'heading' => 'Validation Error', 'message' => $validator->errors()), 422);
-        }
-
-        $savedOtp = DB::table('saved_otps')->where(['device_id' => $request->device_id, 'mobile' => $request->mobile_no,])->first();
-
-        $serverOtp = $savedOtp->otp ?? null;
-        // Check if otp_created_at exists and is older than 5 minutes
-        if (isset($savedOtp->created_at) && now()->diffInMinutes($savedOtp->created_at) > 5) {
-            $otp = null; // Nullify the OTP
-            DB::table('saved_otps')->where(['device_id' => $request->device_id, 'mobile' => $request->mobile_no,])->delete();
-        }
-
-        if ($serverOtp == $otp) {
-
-            Member::where('username', $request->user_name)
-                ->update(['device_id' => $request->device_id]);
-
-            return response()->json([
-                'status' => true,
-                'message' => 'আপনার ডিভাইস আইডি সেট করা সফল হয়েছে',
-                'data' => $request->all()
-            ], 200);
-        } else {
-            return Response::json(array('heading' => 'Error', 'message' => __('bangla.YOUR_OTP_IS_NOT_MATCHED')), 401);
-        }
     }
 
     public function signin(Request $request)
@@ -280,277 +137,6 @@ class MembersApiController extends Controller
         ], 200);
     }
 
-    public function setDeviceId(Request $request)
-    {
-        $userName = $request->user_name;
-        $member = Member::where('username', $userName)->first();
-
-        if ($member->device_id) {
-
-            $deviceMatch = Member::where('device_id', $request->device_id)->first();
-
-            if ($deviceMatch) {
-                return response()->json(['status' => false, 'message' => 'ডিভাইস আইডি ইতিমধ্যে সেট করা হয়েছে'], 401);
-            } else {
-                return response()->json(['status' => false, 'message' => 'ডিভাইস আইডি মেলেনি'], 401);
-            }
-        }
-
-        if (!$member->device_id) {
-            $mobileNumber = $member->otp_mobile_number;
-
-            if (!$mobileNumber) {
-                return response()->json(['status' => false, 'message' => 'মোবাইল নম্বর খুঁজে পাওয়া যায়নি'], 404);
-            }
-
-            return $this->sendOtp($request, $mobileNumber);
-        }
-    }
-
-    public function otpSendForgotPassword(Request $request)
-    {
-        $rules = [
-            'mobile_no' => 'required|regex:/^\d{11}$/',
-            'device_id' => 'required',
-        ];
-
-        $messages = [
-            'mobile_no.required' => __('bangla.PLEASE_ENTER_A_VALID_MOBILE_NO'),
-            'mobile_no.regex' => __('bangla.YOUR_MOBILE_NO_MUST_BE_ELEVEN_DIGITS'),
-        ];
-
-        $attributes = [
-            'mobile_no' => 'Mobile Number',
-            'device_id' => 'Device Id',
-        ];
-
-        $validator = Validator::make($request->all(), $rules, $messages, $attributes);
-
-        if ($validator->fails()) {
-            return Response::json([
-                'success' => false,
-                'heading' => 'Validation Error',
-                'message' => $validator->errors()->first('mobile_no'),
-            ], 422);
-        }
-
-        // Store the validated data
-        $validatedData = $validator->validated(); // Get the validated data
-
-        $member = Member::where('otp_mobile_number', $validatedData['mobile_no'])->first();
-        if (empty($member)) {
-            return Response::json([
-                'success' => false,
-                'message' => __('bangla.MOBILE_NO_NOT_FOUND'),
-            ], 401);
-        }
-
-        //otp send process start
-        $otp = rand(123456, 999999);
-
-        $mobileNumber = $member->otp_mobile_number;
-
-        // Get OTP limit configuration
-        $otpLimitConfig = OtpLimit::first();
-
-        if (!$otpLimitConfig) {
-            return Response::json([
-                'success' => false,
-                'heading' => 'Error',
-                'message' => __('bangla.OTP_LIMIT_CONFIG_NOT_FOUND')
-            ], 401);
-        }
-
-        // OTP send log
-        $otpSendLog = OtpSendLog::where('ip', $request->ip())
-            ->where('mobile_no', $mobileNumber)
-            ->where('category', $request->category == "resend" ? 2 : 1)
-            ->orderBy('send_time', 'desc')
-            ->first();
-
-        $attemptCount = $otpSendLog->attempt ?? 0;
-
-        // Current datetime
-        $currentDateTime = Carbon::now();
-        $lastOtpTime = Carbon::parse($otpSendLog->send_time ?? $currentDateTime);
-        $diffInMinutes = $currentDateTime->diffInMinutes($lastOtpTime);
-
-        // Check OTP attempt limit
-        if ($otpSendLog && $diffInMinutes <= $otpLimitConfig->time_limit && $attemptCount >= $otpLimitConfig->otp_limit) {
-            return Response::json([
-                'success' => false,
-                'heading' => 'Error',
-                'message' => __('bangla.YOU_TRIED_MANY_TIMES_PLEASE_TRY_AGAIN_AFTER_SOME_TIMES')
-            ], 401);
-        }
-
-        $otpMessage = __('bangla.OTP_MESSAGE', ['otp' => $otp]);
-        $smsData = [
-            'mobile_no' => $mobileNumber,
-            'message' => $otpMessage,
-        ];
-
-        $otpResponse = Helper::sendSms($smsData);
-
-        if (!empty($otpResponse) && $otpResponse['status'] === 'success') {
-
-            DB::table('saved_otps')->upsert([
-                [
-                    'device_id'    => $request->device_id,
-                    'mobile' => $mobileNumber,
-                    'otp'    => $otp,
-                    'created_at' => now(),
-                ]
-            ], ['device_id', 'mobile'], ['otp', 'created_at']);
-
-            $savedOtp = DB::table('saved_otps')->where([
-                'mobile' => $mobileNumber,
-                'device_id' => $request->device_id,
-            ])->value('otp');
-
-            // Update or create OTP send log
-            if ($otpSendLog) {
-                $otpSendLog->attempt = ($diffInMinutes > $otpLimitConfig->time_limit) ? 1 : $otpSendLog->attempt + 1;
-                $otpSendLog->send_time = $currentDateTime;
-                $otpSendLog->save();
-            } else {
-                OtpSendLog::create([
-                    'ip'        => $request->ip(),
-                    'mobile_no' => $mobileNumber,
-                    'attempt'   => 1,
-                    'category'  => $request->category == "resend" ? 2 : 1,
-                    'send_time' => $currentDateTime,
-                ]);
-            }
-
-            return response()->json(['status' => true, 'message' => __('bangla.OTP_SEND_SUCCESSFULLY_CHECK_YOUR_PROVIDED_CONTACT_NUMBER'), 'data' => ['otp' => $savedOtp]], 200);
-        } else {
-            return Response::json([
-                'success' => false,
-                'heading' => 'Error',
-                'message' => __('bangla.OTP_NOT_SEND') . ', ' . ($responseArr['message'] ?? '')
-            ], 401);
-        }
-    }
-
-    public function resetPasswordOtpVerify(Request $request)
-    {
-        $otp = $request->otp;
-
-        $rules = [
-            'otp' => 'required',
-            'mobile_no' => 'required|regex:/^\d{11}$/',
-        ];
-
-        $messages = [
-            'otp.required' => __('bangla.PLEASE_ENTER_VALID_OTP'),
-            'mobile_no.required' => __('bangla.PLEASE_ENTER_A_VALID_MOBILE_NO'),
-            'mobile_no.regex' => __('bangla.YOUR_MOBILE_NO_MUST_BE_ELEVEN_DIGITS'),
-        ];
-
-        $attributes = [
-            'mobile_no' => 'Mobile Number',
-        ];
-
-        $validator = Validator::make($request->all(), $rules, $messages, $attributes);
-
-        if ($validator->fails()) {
-            return Response::json(array('success' => false, 'heading' => 'Validation Error', 'message' => $validator->errors()), 422);
-        }
-
-        $savedOtp = DB::table('saved_otps')->where(['mobile' => $request->mobile_no])->first();
-
-        $serverOtp = $savedOtp->otp ?? null;
-        // Check if otp_created_at exists and is older than 5 minutes
-        if (isset($savedOtp->created_at) && now()->diffInMinutes($savedOtp->created_at) > 5) {
-            $otp = null; // Nullify the OTP
-            DB::table('saved_otps')->where(['mobile' => $request->mobile_no])->delete();
-        }
-
-        if ($serverOtp == $otp) {
-            return response()->json([
-                'status' => true,
-                'message' => 'আপনার ওটিপি ভেরিফিকেশন সফল হয়েছে',
-            ], 200);
-        } else {
-            return response()->json([
-                'status' => false,
-                'message' => 'আপনার ওটিপি ভেরিফিকেশন সফল হয়নি',
-            ], 401);
-        }
-    }
-
-    public function resetPassword(Request $request)
-    {
-        $rules = [
-            'password' => 'required|min:8|confirmed|complex_password|required_with:password_confirmation', // Use complex password rule
-            'password_confirmation' => 'required|required_with:password',
-            'mobile_no' => 'required|regex:/^\d{11}$/',
-        ];
-
-        $messages = [
-            'mobile_no.required' => __('bangla.PLEASE_ENTER_A_VALID_MOBILE_NO'),
-            'mobile_no.regex' => __('bangla.YOUR_MOBILE_NO_MUST_BE_ELEVEN_DIGITS'),
-            'password.required' => __('bangla.PASSWORD_FIELD_IS_REQUIRED'),
-            'password.complex_password' => __('bangla.COMPLEX_PASSWORD_INSTRUCTION'),
-            'password.required_with' => __('bangla.THE_CONFIRMATION_PASSWORD_IS_REQUIRED_WHEN_PASSWORD_IS_PROVIDED'),
-            'password_confirmation.required_with' => __('bangla.THE_PASSWORD_IS_REQUIRED_WHEN_CONFIRMATION_PASSWORD_IS_PROVIDED'),
-            'password_confirmation.required' => __('bangla.PAASWORD_CONFIRMATION_IS_REQUIRED'),
-            'password.confirmed' => __('bangla.THE_PASSWORD_AND_CONFIRMATION_PASSWORD_DO_NOT_MATCH'),
-            'password.min' => __('bangla.THE_PASSWORD_MUST_BE_AT_LEAST_EIGHT_DIGITS'),
-        ];
-
-        $attributes = [
-            'password' => 'Password',
-            'password_confirmation' => 'Confirm Password',
-        ];
-
-        $validator = Validator::make($request->all(), $rules, $messages, $attributes);
-
-        if ($validator->fails()) {
-            return Response::json([
-                'success' => false,
-                'heading' => 'Validation Error',
-                'message' => $validator->errors()
-            ], 422);
-        }
-
-        // Store the validated data
-        $validatedData = $validator->validated(); // Get the validated data
-
-        $otpExists = DB::table('saved_otps')
-            ->where('mobile', $validatedData['mobile_no'])
-            ->exists();
-
-        if ($otpExists) {
-            $member = Member::where('mobile_no', $validatedData['mobile_no'])->first();
-
-            if ($member) {
-                // Update password
-                $member->update([
-                    'password' => bcrypt($validatedData['password']),
-                ]);
-
-                DB::table('saved_otps')->where('mobile', $validatedData['mobile_no'])->delete();
-
-                return response()->json([
-                    'status' => true,
-                    'message' => 'পাসওয়ার্ড সফলভাবে হালনাগাদ হয়েছে !!',
-                ], 200);
-            } else {
-                return response()->json([
-                    'status' => false,
-                    'message' => 'সদস্য পাওয়া যায়নি!',
-                ], 404); // Not Found
-            }
-        } else {
-            return response()->json([
-                'status' => false,
-                'message' => 'ওটিপি পাওয়া যায়নি!',
-            ], 401); // Unauthorized
-        }
-    }
-
     public function home(Request $request)
     {
         $memberId = $request->user()->id;
@@ -601,12 +187,6 @@ class MembersApiController extends Controller
         ], 200);
     }
 
-    public function removeDeviceId(Request $request)
-    {
-        Member::where('username', 'admin')->update(['device_id' => null]);
-        return response()->json(['status' => true, 'message' => 'Device Id Removed'], 200);
-    }
-
     public function verifyAnsar(Request $request)
     {
         $deviceId = $request->device_id;
@@ -647,5 +227,43 @@ class MembersApiController extends Controller
         } else {
             return response()->json(['status' => false, 'message' => 'Device mismatch.'], 400);
         }
+    }
+
+    public function registration(Request $request)
+    {
+
+        $validator = Validator::make($request->all(), [
+            'ansar_or_vdp_id' => 'required',
+            'guard_id' => 'required',
+            'date' => 'required',
+            'created_by' => 'required',
+            'device_id' => 'required',
+            'finger_code' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => false,
+                'heading' => 'Validation error',
+                'message' => $validator->errors()
+            ], 422);
+        }
+
+        $validatedData = $validator->validated();
+        $memberId = Member::where('ansar_id', $validatedData['ansar_or_vdp_id'])->orWhere('vdp_id', $validatedData['ansar_or_vdp_id'])->value('id');
+
+        MemberFingerPrint::insert([
+            'member_id' => $memberId,
+            'guard_id' => $validatedData['guard_id'],
+            'created_by' => $validatedData['created_by'],
+            'finger_code' => $validatedData['finger_code'],
+            'device_id' => $validatedData['device_id'],
+            'date' => $validatedData['date'],
+        ]);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Registration completed successfully.'
+        ], 200);
     }
 }

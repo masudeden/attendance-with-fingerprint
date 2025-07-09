@@ -4,7 +4,7 @@
             <thead>
                 <tr>
                     <th class="text-center">@lang('english.SL')</th>
-                    <th class="text-center">@lang('english.PROJECT')</th>
+                    {{-- <th class="text-center">@lang('english.PROJECT')</th> --}}
                     <th class="text-center">@lang('english.ANSAR_VDP_ID')</th>
                     <th class="text-center">@lang('english.NAME')</th>
                     <th class="text-center">@lang('english.MOBILE_NO')</th>
@@ -19,15 +19,15 @@
                     @foreach ($memberList as $member)
                         <tr>
                             <td class="vcenter"> {{ $loop->iteration }} </td>
-                            <td class="vcenter"> {{ $member->member->project->title ?? null }} </td>
+                            {{-- <td class="vcenter"> {{ $member->member->project->title ?? null }} </td> --}}
                             <td class="vcenter">
-                                @if ($member->member->project_id == 1)
-                                    {{ $member->member->ansar_id ?? null }}
-                                @elseif($member->member->project_id == 2)
-                                    {{ $member->member->ansar_id ?? null }}
+                                {{ $member->member?->ansar_id ?? ($member->member?->vdp_id ?? '') }}
+                            </td>
+                            <td class="vcenter">{!! $member->member->name_bn ?? null !!}
+                                @if ($member->member?->commander)
+                                    <span class="badge bg-success">Commander</span>
                                 @endif
                             </td>
-                            <td class="vcenter">{!! $member->member->name_bn ?? null !!}</td>
                             <td class="vcenter">{!! $member->member->mobile_no ?? null !!}</td>
                             <td class="vcenter">{!! $member->member->nid_no ?? null !!}</td>
                             <td class="vcenter">{!! $member->member->father_name ?? null !!}</td>

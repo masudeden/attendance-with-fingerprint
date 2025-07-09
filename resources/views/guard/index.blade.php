@@ -29,7 +29,8 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label class="control-label col-md-3" for="search">@lang('english.SEARCH')</label>
+                                        <label class="control-label col-md-3"
+                                            for="search">@lang('english.SEARCH')</label>
                                         <div class="col-md-9">
                                             {!! Form::text('fil_search', Request::get('fil_search'), [
                                                 'class' => 'form-control tooltips',
@@ -43,7 +44,8 @@
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label class="control-label col-md-3" for="status">@lang('english.STATUS')</label>
+                                        <label class="control-label col-md-3"
+                                            for="status">@lang('english.STATUS')</label>
                                         <div class="col-md-9">
                                             {!! Form::select(
                                                 'status',
@@ -105,9 +107,11 @@
                                                 <td>{{ $value->contact_no ?? null }}</td>
                                                 <td class="text-center">
                                                     @if ($value->status == '1')
-                                                        <span class="label label-success">@lang('english.ACTIVE')</span>
+                                                        <span
+                                                            class="label label-success">@lang('english.ACTIVE')</span>
                                                     @else
-                                                        <span class="label label-warning">@lang('english.INACTIVE')</span>
+                                                        <span
+                                                            class="label label-warning">@lang('english.INACTIVE')</span>
                                                     @endif
                                                 </td>
                                                 @if (Helper::isPermissionExists('guard.edit') || Helper::isPermissionExists('guard.destroy'))
@@ -116,14 +120,17 @@
                                                             {{ Form::open(['route' => ['guard.destroy', $value->id], 'method' => 'DELETE', 'id' => 'delete']) }}
                                                             {!! Form::hidden('filter', Helper::queryPageStr($qpArr)) !!}
                                                             @if (Helper::isPermissionExists('guard.edit'))
-                                                                <a class='btn btn-primary btn-xs'
+                                                                <a class='btn btn-primary btn-xs tooltips'
+                                                                    data-placement="top"
+                                                                    data-original-title="Edit"
                                                                     href="{{ URL::to('guard/' . $value->id . '/edit' . Helper::queryPageStr($qpArr)) }}">
                                                                     <i class='fa fa-edit'></i>
                                                                 </a>
                                                             @endif
                                                             @if (Helper::isPermissionExists('guard.destroy'))
-                                                                <button class="btn btn-danger btn-xs" type="submit"
-                                                                    data-placement="top" data-rel="tooltip"
+                                                                <button
+                                                                    class="btn btn-danger btn-xs tooltips"
+                                                                    type="submit" data-placement="top"
                                                                     data-original-title="Delete">
                                                                     <i class='fa fa-trash'></i>
                                                                 </button>
@@ -156,6 +163,7 @@
     <!-- END CONTENT BODY -->
 
     <script type="text/javascript">
+        $('.tooltips').tooltip();
         $(document).on("submit", '#delete', function(e) {
             //This function use for sweetalert confirm message
             e.preventDefault();

@@ -29,9 +29,9 @@
                                             class="col-md-4 control-label">{{ trans('english.NAME') }}
                                             :<span class="required"> *</span></label>
                                         <div class="col-md-8">
-                                            {{ Form::text('name', old('name'), ['id' => 'fullName', 'class' => 'form-control', 'placeholder' => 'Enter Full Name']) }}
+                                            {{ Form::text('name_en', old('name_en'), ['id' => 'nameEn', 'class' => 'form-control', 'placeholder' => 'Enter Full Name']) }}
                                             <span class="help-block text-danger">
-                                                {{ $errors->first('name') }}</span>
+                                                {{ $errors->first('name_en') }}</span>
                                         </div>
                                     </div>
 

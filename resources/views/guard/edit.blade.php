@@ -11,76 +11,76 @@
                 <div class="portlet box green">
                     <div class="portlet-title">
                         <div class="caption">
-                            <i class="icon-badge"></i>{{ trans('english.UPDATE') }} @lang('english.RANGE')
+                            <i class="icon-badge"></i>{{ trans('english.UPDATE') }} @lang('english.GUARD')
                         </div>
                     </div>
                     <div class="portlet-body form">
                         <!-- BEGIN FORM-->
-                        {{ Form::model($range, ['route' => ['range.update', $range->id], 'method' => 'PUT', 'class' => 'form-horizontal', 'files' => true, 'id' => 'update']) }}
+                        {{ Form::model($guard, ['route' => ['guard.update', $guard->id], 'method' => 'PUT', 'class' => 'form-horizontal', 'files' => true, 'id' => 'update']) }}
                         {!! Form::hidden('filter', Helper::queryPageStr($qpArr)) !!}
                         <div class="form-body">
                             <div class="row">
-                                <div class="col-md-8">
-                                    <div class="form-group">
-                                        <label
-                                            class="col-md-4 control-label">{{ trans('english.DIVISION') }}
-                                            :<span class="required"> *</span></label>
-                                        <div class="col-md-8">
-                                            {{ Form::select('division_id', $divisionList, old('division_id'), ['class' => 'form-control dopdownselect', 'id' => 'divisionId']) }}
-                                            <span class="help-block text-danger">
-                                                {{ $errors->first('division_id') }}</span>
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label
+                                                class="col-md-4 control-label">{{ trans('english.UPAZILA') }}
+                                                :<span class="required"> *</span></label>
+                                            <div class="col-md-8">
+                                                {{ Form::select('upazila_id', $upazilaList, Request::get('upazila_id'), ['class' => 'form-control dopdownselect', 'id' => 'upazilaId']) }}
+                                                <span class="help-block text-danger">
+                                                    {{ $errors->first('upazila_id') }}</span>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label
-                                            class="col-md-4 control-label">{{ trans('english.NAME') }}
-                                            :<span class="required"> *</span></label>
-                                        <div class="col-md-8">
-                                            {{ Form::text('name', old('name'), ['id' => 'name', 'class' => 'form-control', 'placeholder' => '']) }}
-                                            <span class="help-block text-danger">
-                                                {{ $errors->first('name') }}</span>
+                                        <div class="form-group">
+                                            <label
+                                                class="col-md-4 control-label">{{ trans('english.NAME') }}
+                                                :<span class="required"> *</span></label>
+                                            <div class="col-md-8">
+                                                {{ Form::text('name', $guard->guard_name ?? null, ['id' => 'name', 'class' => 'form-control', 'placeholder' => '']) }}
+                                                <span class="help-block text-danger">
+                                                    {{ $errors->first('name') }}</span>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label
-                                            class="col-md-4 control-label">{{ trans('english.NAME_BN') }}
-                                            :</label>
-                                        <div class="col-md-8">
-                                            {{ Form::text('name_bn', old('name_bn'), ['id' => 'nameBn', 'class' => 'form-control', 'placeholder' => '']) }}
-                                            <span class="help-block text-danger">
-                                                {{ $errors->first('name_bn') }}</span>
+                                        <div class="form-group">
+                                            <label
+                                                class="col-md-4 control-label">{{ trans('english.ADDRESS') }}
+                                                :</label>
+                                            <div class="col-md-8">
+                                                {{ Form::text('address', Request::get('address'), ['id' => 'address', 'class' => 'form-control', 'placeholder' => '']) }}
+                                                <span class="help-block text-danger">
+                                                    {{ $errors->first('address') }}</span>
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    <div class="form-group">
-                                        <label
-                                            class="col-md-4 control-label">{{ trans('english.ORDER') }}
-                                            :<span class="required"> *</span></label>
-                                        <div class="col-md-8">
-                                            {!! Form::select('order', $orderList, null, [
-                                                'class' => 'form-control js-source-states',
-                                                'id' => 'order',
-                                            ]) !!}
-                                            <span class="help-block text-danger">
-                                                {{ $errors->first('order') }}</span>
+                                        <div class="form-group">
+                                            <label
+                                                class="col-md-4 control-label">{{ trans('english.CONTACT_NO') }}
+                                                :</label>
+                                            <div class="col-md-8">
+                                                {{ Form::text('contact_no', Request::get('contact_no'), ['id' => 'contactNo', 'class' => 'form-control', 'placeholder' => '']) }}
+                                                <span class="help-block text-danger">
+                                                    {{ $errors->first('contact_no') }}</span>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label
-                                            class="col-md-4 control-label">{{ trans('english.STATUS') }}
-                                            : </label>
-                                        <div class="col-md-8">
-                                            {!! Form::select(
-                                                'status',
-                                                ['1' => __('english.ACTIVE'), '2' => __('english.INACTIVE')],
-                                                null,
-                                                [
-                                                    'class' => 'form-control',
-                                                    'id' => 'status',
-                                                ],
-                                            ) !!}
-                                            <span
-                                                class="help-block text-danger">{{ $errors->first('status') }}</span>
+
+                                        <div class="form-group">
+                                            <label
+                                                class="col-md-4 control-label">{{ trans('english.STATUS') }}
+                                                :</label>
+                                            <div class="col-md-8">
+                                                {!! Form::select(
+                                                    'status',
+                                                    ['1' => __('english.ACTIVE'), '2' => __('english.INACTIVE')],
+                                                    '1',
+                                                    [
+                                                        'class' => 'form-control js-source-states',
+                                                        'id' => 'statusId',
+                                                    ],
+                                                ) !!}
+                                                <span
+                                                    class="help-block text-danger">{{ $errors->first('status') }}</span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -91,7 +91,7 @@
                                 <div class="col-md-offset-4 col-md-8">
                                     <button type="submit"
                                         class="btn btn-circle green">{{ trans('english.SUBMIT') }}</button>
-                                    <a href="{{ URL::to('range' . Helper::queryPageStr($qpArr)) }}">
+                                    <a href="{{ URL::to('guard' . Helper::queryPageStr($qpArr)) }}">
                                         <button type="button"
                                             class="btn btn-circle grey-salsa btn-outline">{{ trans('english.CANCEL') }}</button>
                                     </a>

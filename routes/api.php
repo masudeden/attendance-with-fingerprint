@@ -16,10 +16,7 @@ Route::middleware(['api.verifySSO'])->group(function () {
 
 // Route::middleware(['api.verify'])->group(function () {
     Route::post('sign-in', [MembersApiController::class, 'signin'])->name('members.signed-in');
-    Route::post('otp-verification', [MembersApiController::class, 'otpVerification'])->name('members.otpVerification');
-    Route::post('otp-send-forgot-password', [MembersApiController::class, 'otpSendForgotPassword'])->name('members.otpSendForgotPassword');
-    Route::post('remove-device-id', [MembersApiController::class, 'removeDeviceId'])->name('members.removeDeviceId');
-    Route::post('set-device-id', [MembersApiController::class, 'setDeviceId'])->name('members.setDeviceId');
+    Route::post('registration', [MembersApiController::class, 'registration'])->name('members.registration');
 
 
     Route::middleware('auth:sanctum')->group(function () {

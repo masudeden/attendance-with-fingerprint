@@ -82,7 +82,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                         <div class="form-actions">
@@ -135,119 +134,6 @@
 
                     }
                 });
-        });
-
-        $(document).on("change", "#divisionId", function() {
-            var divisionId = $("#divisionId").val();
-
-            $.ajax({
-                url: "{{ URL::to('guard/get-district') }}",
-                type: "POST",
-                dataType: "json",
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
-                        'content')
-                },
-                data: {
-                    division_id: divisionId,
-                },
-                beforeSend: function() {
-                    App.blockUI({
-                        boxed: true
-                    });
-                },
-                success: function(res) {
-                    $('#districtId').html(res.html);
-                    $('.tooltips').tooltip();
-                    $(".js-source-states").select2();
-                    App.unblockUI();
-                },
-                error: function(jqXhr, ajaxOptions, thrownError) {
-                    if (jqXhr.status == 400) {
-                        var errorsHtml = '';
-                        var errors = jqXhr.responseJSON.message;
-                        $.each(errors, function(key, value) {
-                            errorsHtml += '<li>' + value[0] +
-                                '</li>';
-                        });
-                        toastr.error(errorsHtml, jqXhr.responseJSON
-                            .heading,
-                            options);
-                    } else if (jqXhr.status == 401) {
-                        toastr.error(jqXhr.responseJSON.message, '',
-                            options);
-                    } else {
-                        toastr.error('Error', 'Something went wrong',
-                            options);
-                    }
-                    App.unblockUI();
-                }
-            });
-        });
-
-        $(document).on("change", "#districtId", function() {
-
-            var districtId = $("#districtId").val();
-            var permanentAddressType = $('#permanentAddressType').val();
-            var url = "{{ URL::to('members/get-upazila') }}";
-            if (permanentAddressType == 2) {
-                var url = "{{ URL::to('members/get-city-corporation') }}";
-            } else if (permanentAddressType == 3) {
-                var url = "{{ URL::to('members/get-pourashava') }}";
-            }
-
-            $.ajax({
-                url: url,
-                type: "POST",
-                dataType: "json",
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
-                        'content')
-                },
-                data: {
-                    district_id: districtId,
-                    pourashava_type: 1,
-                    address_type: permanentAddressType,
-                },
-                beforeSend: function() {
-                    App.blockUI({
-                        boxed: true
-                    });
-                },
-                success: function(res) {
-                    if (permanentAddressType == 2) {
-                        $('#cityCorporationId').html(res.html);
-                    } else if (permanentAddressType == 3) {
-                        $('#pourashavaId').html(res.html);
-                        $('#pourashavaUpazilaId').html(res.upazilaView);
-                    } else {
-                        $('#upazilaId').html(res.html);
-                    }
-                    $('.tooltips').tooltip();
-                    $(".js-source-states").select2();
-                    App.unblockUI();
-                },
-                error: function(jqXhr, ajaxOptions, thrownError) {
-                    if (jqXhr.status == 400) {
-                        var errorsHtml = '';
-                        var errors = jqXhr.responseJSON.message;
-                        $.each(errors, function(key, value) {
-                            errorsHtml += '<li>' + value[0] +
-                                '</li>';
-                        });
-                        toastr.error(errorsHtml, jqXhr.responseJSON
-                            .heading,
-                            options);
-                    } else if (jqXhr.status == 401) {
-                        toastr.error(jqXhr.responseJSON.message, '',
-                            options);
-                    } else {
-                        toastr.error('Error', 'Something went wrong',
-                            options);
-                    }
-                    App.unblockUI();
-                }
-            });
         });
     </script>
 @stop

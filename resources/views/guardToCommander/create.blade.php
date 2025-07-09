@@ -135,6 +135,7 @@
 
     $(document).on('blur', '#ansarId', function() {
         var ansarId = $(this).val();
+        var guardId = $('#guardId').val();
 
         if (ansarId !== '') {
             $.ajax({
@@ -143,6 +144,7 @@
                 dataType: "json",
                 data: {
                     ansar_id: ansarId,
+                    guard_id: guardId,
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
