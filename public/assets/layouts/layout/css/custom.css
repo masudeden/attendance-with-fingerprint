@@ -5807,3 +5807,6 @@ button#commanderAssign {
     border-radius: 10px !important;
     padding: 6px 15px;
 }
+.page-header.navbar .top-menu .navbar-nav>li.dropdown-user>.dropdown-menu {
+    width: 300px;
+}

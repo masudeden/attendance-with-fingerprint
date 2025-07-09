@@ -29,10 +29,21 @@ class FrontendAuthController extends Controller
 
     public function showSigninForm()
     {
+        $userAgent = $_SERVER['HTTP_USER_AGENT'];
+        $device =  null;
+        if (strpos($userAgent, 'Android') !== false || strpos($userAgent, 'iPhone') !== false) {
+            $device =  "Mobile device";
+        } elseif (strpos($userAgent, 'AVMIS Admin') !== false) {
+            $device =  "Mobile App";
+        } else {
+            $device =  "Web browser";
+        }
+
+
         if (Auth::guard('members')->check()) {
             return redirect()->route('members.dashboard');
         } else {
-            return view('auth.members-signin');
+            return view('auth.members-signin', compact('device'));
         }
     }
 
@@ -45,8 +56,8 @@ class FrontendAuthController extends Controller
         ];
 
         $message = [
-            'username.required' => __('bangla.ENTER_YOUR_VALID_USERNAMEOR_EMAIL'),
-            'password.required' => __('bangla.ENTER_YOUR_PASSWORD'),
+            'username.required' => __('english.ENTER_YOUR_VALID_USERNAMEOR_EMAIL'),
+            'password.required' => __('english.ENTER_YOUR_PASSWORD'),
         ];
 
         $validator = Validator::make($request->all(), $rules, $message);
@@ -61,13 +72,13 @@ class FrontendAuthController extends Controller
             $user = Member::where('username', $request->username)->where('status', '1')->first();
 
             if (empty($user)) {
-                return response()->json(array('heading' => 'Error', 'message' => __('bangla.MEMBER_NOT_FOUND_OR_INACTIVE')), 401);
+                return response()->json(array('heading' => 'Error', 'message' => __('english.MEMBER_NOT_FOUND_OR_INACTIVE')), 401);
             }
 
             $mobileNumber = $user->mobile_no;
 
             if (empty($mobileNumber)) {
-                return response()->json(array('heading' => 'Error', 'message' => __('bangla.OTP_MOBILE_NUMBER_NOT_FOUND')), 401);
+                return response()->json(array('heading' => 'Error', 'message' => __('english.OTP_MOBILE_NUMBER_NOT_FOUND')), 401);
             }
 
             //otp send process start
@@ -82,11 +93,10 @@ class FrontendAuthController extends Controller
                 'otp_user_id' => $user->id
             ];
 
-            $otpMessage = __('bangla.OTP_MESSAGE', ['otp' => $otp]);
+            $otpMessage = __('english.OTP_MESSAGE', ['otp' => $otp]);
             $smsData = [
                 'mobile_no' => $mobileNumber,
                 'message' => $otpMessage,
-                'bn' => 'yes',
             ];
 
             // Clear the existing step_one_info
@@ -95,10 +105,17 @@ class FrontendAuthController extends Controller
             // Save all step 1 info in the session
             $request->session()->put('step_one_info', $stepOneInfo);
 
+            // Save all step 1 info in the session
+            $request->session()->put('step_one_info', $stepOneInfo);
+
+            if (!$request->login_panel_otp_mob_m) {
+                $request->merge(['login_panel_otp' => 'yes']);
+            }
+
             return OtpService::sendOtp($request, $smsData);
         }
 
-        return response()->json(array('heading' => 'Error', 'message' => __('bangla.THE_PROVIDED_CREDENTIALS_DO_NOT_MATCH_OUR_RECORDS')), 401);
+        return response()->json(array('heading' => 'Error', 'message' => __('english.THE_PROVIDED_CREDENTIALS_DO_NOT_MATCH_OUR_RECORDS')), 401);
     }
 
     public function signinOtpReSend(Request $request)
@@ -121,7 +138,6 @@ class FrontendAuthController extends Controller
         $smsData = [
             'mobile_no' => $mobileNumber,
             'message' => $otpMessage,
-            'bn' => 'yes',
         ];
 
         // Update only the 'otp' and 'otp_created_at' field
@@ -130,6 +146,10 @@ class FrontendAuthController extends Controller
 
         // Save the updated array back to the session
         $request->session()->put('step_one_info', $stepOneInfo);
+
+        if (!$request->login_panel_otp_mob_m) {
+            $request->merge(['login_panel_otp' => 'yes']);
+        }
 
         return OtpService::resendOtp($request, $smsData);
     }
@@ -143,7 +163,7 @@ class FrontendAuthController extends Controller
         ];
 
         $message = [
-            'otp.required' => __('bangla.PLEASE_ENTER_VALID_OTP'),
+            'otp.required' => __('english.PLEASE_ENTER_VALID_OTP'),
         ];
 
         $validator = Validator::make($request->all(), $rules, $message);
@@ -160,9 +180,9 @@ class FrontendAuthController extends Controller
             $request->session()->put('step_one_info', $stepOneInfo); // Save back to session
         }
 
+        // dd($request->session()->get('step_one_info'));
         $sessionOtp = $request->session()->get('step_one_info')['otp'];
         $otp = $request->otp;
-
         if ($sessionOtp == $otp) {
 
             $userId = $request->session()->get('step_one_info')['otp_user_id'];
@@ -195,12 +215,12 @@ class FrontendAuthController extends Controller
                     ]);
 
 
-                return response()->json(array('heading' => 'Success', 'message' => __('bangla.LOGGED_IN_SUCCESSFULLY')), 200);
+                return response()->json(array('heading' => 'Success', 'message' => __('english.LOGGED_IN_SUCCESSFULLY')), 200);
             } else {
-                return Response::json(array('heading' => 'Error', 'message' => __('bangla.THE_PROVIDED_CREDENTIALS_DO_NOT_MATCH_OUR_RECORDS')), 401);
+                return Response::json(array('heading' => 'Error', 'message' => __('english.THE_PROVIDED_CREDENTIALS_DO_NOT_MATCH_OUR_RECORDS')), 401);
             }
         } else {
-            return Response::json(array('heading' => 'Error', 'message' => __('bangla.YOUR_OTP_IS_NOT_MATCHED')), 401);
+            return Response::json(array('heading' => 'Error', 'message' => __('english.YOUR_OTP_IS_NOT_MATCHED')), 401);
         }
     }
 
