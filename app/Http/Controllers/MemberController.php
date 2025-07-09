@@ -644,7 +644,7 @@ class MemberController extends Controller
 
             DB::beginTransaction();
             try {
-                $updated = Member::where('id', $request->user_id)->update(['otp_mobile_number' => $request->otp_mobile_number]);
+                $updated = Member::where('id', $request->user_id)->update(['mobile_no' => $request->otp_mobile_number]);
 
                 if ($updated) {
                     // Log Report
@@ -661,6 +661,7 @@ class MemberController extends Controller
                 return Response::json(array('success' => true, 'heading' => 'Success', 'message' => __('english.OTP_MOBILE_NO_HAS_BEEN_UPDATED_SUCCESSFULLY')), 201);
             } catch (\Exception $e) {
                 DB::rollBack();
+                dd($e->getMessage());
                 return Response::json(array('heading' => 'Error', 'message' => __('english.OTP_MOBILE_NO_HAS_NOT_BEEN_UPDATED')), 401);
             }
         } else {

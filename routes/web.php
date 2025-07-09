@@ -91,21 +91,14 @@ Route::post('/sso-logout', [SSOHandleController::class, 'handleSSOLogout'])->nam
 // Frontend Signin Apply route end
 
 
-Route::get('/', [HomeController::class, 'home'])->name('home');
+// Route::get('/', [HomeController::class, 'home'])->name('home');
+Route::get('/', function () {
+    return redirect('/sign-in');
+});
+
 Route::get('/home', function () {
     return redirect('/ctrlpanel-dashboard');
 });
-
-
-Route::get('content-details/{id}/{param}', [WebsiteController::class, 'contentDetail']);
-Route::post('content-details/downloadFile', [WebsiteController::class, 'contentDownloadFile']);
-
-Route::get('welcome', [WebsiteController::class, 'welcomeInfo']);
-
-Route::get('contact-us', [WebsiteController::class, 'contactUs']);
-Route::post('contact-us', [WebsiteController::class, 'contact']);
-
-Route::post('contact-form-submit', [WebsiteController::class, 'contactFormSubmit']);
 
 
 Route::get('javacriptEnable', [HomeController::class, 'javacriptEnable']);
