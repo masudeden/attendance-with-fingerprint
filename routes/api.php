@@ -8,7 +8,9 @@ Route::middleware(['api.verifySSO'])->group(function () {
 
     Route::middleware('auth:sanctum')->group(function () {});
 
-    Route::post('/sso-parent-and-sibling-logout', [SSOHandleController::class, 'handleSSOParentAndSiblingLogoutApi'])->name('handleSSOParentAndSiblingLogoutApi');
+    Route::middleware('throttle:3,1')->group(function () {
+        Route::post('/sso-parent-and-sibling-logout', [SSOHandleController::class, 'handleSSOParentAndSiblingLogoutApi'])->name('handleSSOParentAndSiblingLogoutApi');
+    });
 });
 
 

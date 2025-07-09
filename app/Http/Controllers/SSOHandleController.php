@@ -67,16 +67,12 @@ class SSOHandleController extends Controller
 
             // Additional payload data
             'action' => 'login',
-            'table_name' => $project->table_name,
-            'username_column' => $project->username_column,
-            'username' => $member->username,
-            'status_check' => $project->status_check ?? 'no',
-            'status_column' => $project->status_column ?? 'status',
-            'status_value' => $project->status_value ?? '1',
+            'sub' => $member->username,
             'guard' => $project->login_guard ?? 'web',
             'success_redirect_url' => $project->success_redirect_url,
             'error_redirect_url' => URL::to('/members-dashboard'),
             'project_slug' => $project->slug,
+            'device_token' => (!empty($session) ? $session->device_token : null),
         ];
 
         try {
@@ -84,7 +80,7 @@ class SSOHandleController extends Controller
             $jwtSecret = env('SSO_SECRET');
             $token = JWT::encode($payload, $jwtSecret, 'HS256');
             // redirect URL with token
-            $redirectUrl = $project->login_url . '?token=' . urlencode($token) . '&device_token=' . (!empty($session) ? $session->device_token : null);
+            $redirectUrl = $project->login_url . '?token=' . urlencode($token);
 
             return redirect()->away($redirectUrl);
         } catch (\Exception $e) {
@@ -129,21 +125,17 @@ class SSOHandleController extends Controller
                 'exp' => now()->addMinutes(10)->timestamp,
                 'jti' => bin2hex(random_bytes(16)),
                 'action' => 'logout',
-                'username' => $member->username,
+                'sub' => $member->username,
 
-                'table_name' => $project->table_name,
-                'username_column' => $project->username_column,
-                'username' => $member->username,
-                'status_check' => $project->status_check ?? 'no',
-                'status_column' => $project->status_column ?? 'status',
-                'status_value' => $project->status_value ?? '1',
                 'guard' => $project->login_guard ?? 'web',
                 'logout_param' => $request->logout_mode ?? '',
                 'ip' => $request->ip(),
+                'device_token' => $deviceToken,
+
             ];
 
             $token = JWT::encode($payload, $jwtSecret, 'HS256');
-            $logoutUrls[] = $project->project_url . '/sso-logout' . '?token=' . urlencode($token) . '&device_token='.$deviceToken;
+            $logoutUrls[] = $project->project_url . '/sso-logout' . '?token=' . urlencode($token);
         }
 
 
@@ -161,7 +153,7 @@ class SSOHandleController extends Controller
                 ->where('device_token', $deviceToken)
                 ->delete();
         }
-
+        Log::info('logoutUrls:', $logoutUrls);
         // Return a view that logs out from child projects via JS
         return view('website.frontend.template.members.logout-silent', [
             'logoutUrls' => $logoutUrls,
@@ -228,21 +220,23 @@ class SSOHandleController extends Controller
                 'exp' => now()->addMinutes(10)->timestamp,
                 'jti' => bin2hex(random_bytes(16)),
                 'action' => 'logout',
-                'username' => $member->username,
+                'sub' => $member->username,
 
-                'table_name' => $project->table_name,
-                'username_column' => $project->username_column,
-                'username' => $member->username,
-                'status_check' => $project->status_check ?? 'no',
-                'status_column' => $project->status_column ?? 'status',
-                'status_value' => $project->status_value ?? '1',
+                // 'table_name' => $project->table_name,
+                // 'username_column' => $project->username_column,
+                // 'username' => $member->username,
+                // 'status_check' => $project->status_check ?? 'no',
+                // 'status_column' => $project->status_column ?? 'status',
+                // 'status_value' => $project->status_value ?? '1',
+
                 'guard' => $project->login_guard ?? 'web',
                 'logout_param' => $request->logout_mode ?? '',
                 'ip' => $request->ip(),
+                'device_token' => $deviceToken,
             ];
 
             $token = JWT::encode($payload, $jwtSecret, 'HS256');
-            $logoutUrls[] = $project->project_url . '/sso-logout' . '?token=' . urlencode($token) . '&device_token='.$deviceToken;
+            $logoutUrls[] = $project->project_url . '/sso-logout' . '?token=' . urlencode($token);
         }
         Log::info('Current session id:' . session()->getId());
         // Logout from parent project
