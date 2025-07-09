@@ -2,6 +2,7 @@
 
 use App\Models\Content;
 use App\Models\LogHistory;
+use App\Models\MemberGroupPermission;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
@@ -688,6 +689,46 @@ class Helper
 
         if ($routeName && $user->userPermission) {
             $permissionList = $user->userPermission->permission_list;
+
+            // Ensure the permission list is decoded and processed correctly
+            $permissions = json_decode($permissionList, true); // Assuming it's stored as a JSON string in the database
+
+            if (!empty($permissions)) {
+                foreach ($permissions as $permission) {
+                    // Check for direct matches or comma-separated matches
+                    $permissionArray = is_array($permission) ? $permission : explode(",", $permission);
+                    if (in_array($routeName, $permissionArray)) {
+                        $permissionExists = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        return $permissionExists;
+    }
+
+
+    public static function getMemberGroupPermissionList()
+    {
+        $permissionFile = '';
+        if (Storage::disk('public')->exists('others/member_group_permission_list.json')) {
+            $permissionFile = Storage::disk('public')->get('others/member_group_permission_list.json');
+        }
+
+        $permissionArr = json_decode($permissionFile, true); // Decode as an associative array for easier handling.
+
+        return $permissionArr;
+    }
+
+    public static function isMemberGroupPermissionExists($routeName)
+    {
+        //routeName should be single. not accepted with comma.
+        $memberGroupId = Auth::guard('members')->user()->member_group_id;
+        $permissionList = MemberGroupPermission::where('id', $memberGroupId)->value('permission_list');
+        $permissionExists = false;
+
+        if ($routeName && $permissionList) {
 
             // Ensure the permission list is decoded and processed correctly
             $permissions = json_decode($permissionList, true); // Assuming it's stored as a JSON string in the database

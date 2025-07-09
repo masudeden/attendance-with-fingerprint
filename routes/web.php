@@ -27,6 +27,7 @@ use App\Http\Controllers\ImportantLinksController;
 use App\Http\Controllers\LoginReportController;
 use App\Http\Controllers\LogReportController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\MemberGroupPermissionController;
 use App\Http\Controllers\OtpLimitController;
 use App\Http\Controllers\PageWiseTrafficReportController;
 use App\Http\Controllers\ProjectController;
@@ -66,8 +67,8 @@ Route::post('member-otp-resend-fp', [FrontendAuthController::class, 'otpResendFP
 Route::post('member-otp-verification-and-reset-pass', [FrontendAuthController::class, 'otpVerificationAndResetPass'])->name('members.otpVerificationAndResetPass');
 Route::post('member-reset-password', [FrontendAuthController::class, 'resetPassword'])->name('members.resetPassword');
 
-
-Route::middleware('auth:members')->group(function () {
+Route::group(['middleware' => ['auth:members', 'memberGroupPermissionCheck']], function () {
+// Route::middleware('auth:members')->group(function () {
     // Logout
     // Route::get('members-logout', [FrontendAuthController::class, 'logout'])->name('members.logout');
     Route::get('members-logout-self', [FrontendAuthController::class, 'logoutSelf'])->name('members.logoutSelf');
@@ -169,6 +170,11 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
     Route::get('user-permission', [UserPermissionController::class, 'index'])->name('user-permission.index');
     Route::get('user-permission/{userId}', [UserPermissionController::class, 'showPermission'])->name('user-permission.show');
     Route::post('user-permission/save', [UserPermissionController::class, 'savePermission'])->name('user-permission.save');
+
+    // Member Group Role Permission
+    Route::get('member-group-permission', [MemberGroupPermissionController::class, 'index'])->name('member-group-permission.index');
+    Route::get('member-group-permission/{memberGroupId}', [MemberGroupPermissionController::class, 'showPermission'])->name('member-group-permission.show');
+    Route::post('member-group-permission/save', [MemberGroupPermissionController::class, 'savePermission'])->name('member-group-permission.save');
 
     //Designation
     Route::resource('designation', DesignationController::class);

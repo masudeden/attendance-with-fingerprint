@@ -15,9 +15,12 @@
                         </div>
                         <div class="actions">
                             @if (Helper::isPermissionExists('user-permission.save'))
-                                <a href="{{ URL::to('user-permission?type=multi-user-role') }}" class="btn btn-default btn-sm"
+                                <a href="{{ URL::to('user-permission?type=group-wise-user-role') }}" class="btn btn-default btn-sm"
+                                    title="Create Group Wise User Role Permission">
+                                    <i class='fa fa-lock'></i> @lang('english.GROUP_WISE_USER_ROLE_PERMISSION')</a>
+                                {{-- <a href="{{ URL::to('user-permission?type=multi-user-role') }}" class="btn btn-default btn-sm"
                                     title="Create Multi User Role Permission">
-                                    <i class='fa fa-lock'></i> @lang('english.MULTI_USER_ROLE_PERMISSION')</a>
+                                    <i class='fa fa-lock'></i> @lang('english.MULTI_USER_ROLE_PERMISSION')</a> --}}
                             @endif
                         </div>
                     </div>
