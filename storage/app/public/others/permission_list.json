@@ -8,7 +8,7 @@
             },
             {
                 "value": "dashboard.member-counting.card",
-                "name": "Show VDP Member Counting Card"
+                "name": "Show Member Counting Card"
             },
             {
                 "value": "dashboard.graph",
@@ -381,6 +381,44 @@
                 ]
             },
             {
+                "text": "Member Group",
+                "actions": [
+                    {
+                        "value": "memberGroup.index",
+                        "name": "Member Group List"
+                    },
+                    {
+                        "value": "memberGroup.create,memberGroup.store",
+                        "name": "Create New Member Group"
+                    },
+                    {
+                        "value": "memberGroup.edit,memberGroup.update",
+                        "name": "Edit Member Group"
+                    },
+                    {
+                        "value": "memberGroup.destroy",
+                        "name": "Delete Member Group"
+                    }
+                ]
+            },
+            {
+                "text": "Member Group Role Permission",
+                "actions": [
+                    {
+                        "value": "member-group-permission.index",
+                        "name": "Role Permission Member Group List"
+                    },
+                    {
+                        "value": "member-group-permission.show",
+                        "name": "Member Group Role Permission Info"
+                    },
+                    {
+                        "value": "member-group-permission.save",
+                        "name": "Member Group Role Permission Save"
+                    }
+                ]
+            },
+            {
                 "text": "Member",
                 "actions": [
                     {
@@ -410,6 +448,10 @@
                     {
                         "value": "member.getUserInfo",
                         "name": "Member Details"
+                    },
+                    {
+                        "value": "member-permission.show",
+                        "name": "Member Permission"
                     },
                     {
                         "value": "member.otpMobileNumberSetup,member.otpSend,member.otpReSend,member.otpVerifyAndSetupMobile",
@@ -501,135 +543,8 @@
         ]
     },
     {
-        "root": "Mass Upload",
-        "children": [
-            {
-                "value": "mass-upload-member.index,mass-upload-member.importAllMembers,mass-upload-member.show-imported-member,mass-upload-member.save-imported-member,mass-upload-member.show-error-member",
-                "name": "Import Member Data"
-            }
-        ]
-    },
-    {
         "root": "Website",
         "children": [
-            {
-                "text": "Menu",
-                "actions": [
-                    {
-                        "value": "menu.index,menu.filter,menu.getContentName,menu.getContentNameEdit,menu.getTypeWiseField,menu.getParentWiseOrder",
-                        "name": "Menu List"
-                    },
-                    {
-                        "value": "menu.create,menu.createModal,menu.store",
-                        "name": "Create New Menu"
-                    },
-                    {
-                        "value": "menu.edit,menu.update",
-                        "name": "Edit Menu"
-                    },
-                    {
-                        "value": "menu.destroy",
-                        "name": "Delete Menu"
-                    }
-                ]
-            },
-            {
-                "text": "Content Category",
-                "actions": [
-                    {
-                        "value": "contentCategory.index,contentCategory.filter",
-                        "name": "Content Category List"
-                    },
-                    {
-                        "value": "contentCategory.create,contentCategory.createModal,contentCategory.store",
-                        "name": "Create New Content Category"
-                    },
-                    {
-                        "value": "contentCategory.edit,contentCategory.update",
-                        "name": "Edit Content Category"
-                    },
-                    {
-                        "value": "contentCategory.destroy",
-                        "name": "Delete Content Category"
-                    }
-                ]
-            },
-            {
-                "text": "Content",
-                "actions": [
-                    {
-                        "value": "content.index,content.filter",
-                        "name": "Content List"
-                    },
-                    {
-                        "value": "content.create,content.createModal,content.store",
-                        "name": "Create New Content"
-                    },
-                    {
-                        "value": "content.edit,content.update",
-                        "name": "Edit Content"
-                    },
-                    {
-                        "value": "content.destroy",
-                        "name": "Delete Content"
-                    }
-                ]
-            },
-            {
-                "text": "Scroll Message",
-                "actions": [
-                    {
-                        "value": "scrollmessage.index,scrollmessage.filter",
-                        "name": "Scroll Message List"
-                    },
-                    {
-                        "value": "scrollmessage.create,scrollmessage.createModal,scrollmessage.store",
-                        "name": "Create New Scroll Message"
-                    },
-                    {
-                        "value": "scrollmessage.edit,scrollmessage.update",
-                        "name": "Edit Scroll Message"
-                    },
-                    {
-                        "value": "scrollmessage.destroy",
-                        "name": "Delete Scroll Message"
-                    }
-                ]
-            },
-            {
-                "text": "Banner",
-                "actions": [
-                    {
-                        "value": "slider.index,slider.filter",
-                        "name": "Banner List"
-                    },
-                    {
-                        "value": "slider.create,slider.createModal,slider.store",
-                        "name": "Create New Banner"
-                    },
-                    {
-                        "value": "slider.edit,slider.update",
-                        "name": "Edit Banner"
-                    },
-                    {
-                        "value": "slider.destroy",
-                        "name": "Delete Banner"
-                    }
-                ]
-            },
-            {
-                "text": "Welcome Info",
-                "actions": [
-                    {
-                        "value": "welcomeInfo.index",
-                        "name": "Welcome Info View"
-                    },
-                    {
-                        "value": "welcomeInfo.update",
-                        "name": "Update Welcome Info"
-                    }
-                ]
-            },
             {
                 "text": "Contact Info",
                 "actions": [
@@ -640,27 +555,6 @@
                     {
                         "value": "contact-info.edit,contact-info.update",
                         "name": "Edit Contact Info"
-                    }
-                ]
-            },
-            {
-                "text": "Important Links",
-                "actions": [
-                    {
-                        "value": "important-links.index,important-links.filter",
-                        "name": "Important Links List"
-                    },
-                    {
-                        "value": "important-links.create,important-links.createModal,important-links.store",
-                        "name": "Create New Important Links"
-                    },
-                    {
-                        "value": "important-links.edit,important-links.update",
-                        "name": "Edit Important Links"
-                    },
-                    {
-                        "value": "important-links.destroy",
-                        "name": "Delete Important Links"
                     }
                 ]
             },
@@ -692,14 +586,6 @@
                     {
                         "value": "log-report.index,log-report.generate",
                         "name": "All Management Log Report"
-                    },
-                    {
-                        "value": "sms-log-report.index,sms-log-report.generate",
-                        "name": "SMS Log Report"
-                    },
-                    {
-                        "value": "nid-verify-log-report.index,nid-verify-log-report.generate",
-                        "name": "NID Verify Log Report"
                     }
                 ]
             },

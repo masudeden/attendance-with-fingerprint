@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Helper;
 use App\Models\User;
+use App\Models\UserGroup;
 use App\Models\UserPermission;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -135,7 +136,7 @@ class UserPermissionController extends Controller
             $data['userList'] = User::with(['userGroupType', 'userGroup', 'rank'])
                 // ->whereNotIn('users.user_group_id', [1])
                 ->where('users.status', '1')
-                ->where('users.id', '!=', Auth::id())
+                // ->where('users.id', '!=', Auth::id())
                 ->select(
                     'users.user_group_id',
                     'users.id as user_id',
@@ -160,6 +161,40 @@ class UserPermissionController extends Controller
                 ->toArray();
 
             return view('userPermission.createMultiUserPermission', $data);
+        }
+
+        if ($request->type == "group-wise-user-role") {
+            $data['userGroupList'] = UserGroup::orderBy('order', 'asc')
+                ->status('1')
+                ->pluck('name', 'id')
+                // ->prepend(__('english.SELECT_USER_GROUP_OPT'), '')
+                ->toArray();
+            return view('userPermission.createGroupWiseUserPermission', $data);
+        }
+
+        if ($request->user_group_id) {
+            $user = User::where('user_group_id', $request->user_group_id)->first();
+            if (empty($user)) {
+                Session::flash('error', trans('english.USER_NOT_FOUND_FOR_THIS_GROUP'));
+                return redirect('user-permission?type=group-wise-user-role&user_group_id='.$request->user_group_id);
+            }
+            $userId = $user->id;
+            $userInfo = User::with('userPermission')->findOrFail($userId);
+            $rawPermissions = json_decode($userInfo->userPermission->permission_list, true);
+
+            // Flatten permissions
+            $data['assignedPermissions'] = collect($rawPermissions)
+                ->flatten()
+                ->map(fn($permission) => trim($permission)) // Trim whitespace
+                ->toArray();
+
+            $data['permissionList'] = Helper::getPermissionList();
+            $data['userGroupList'] = UserGroup::orderBy('order', 'asc')
+                ->status('1')
+                ->pluck('name', 'id')
+                // ->prepend(__('english.SELECT_USER_GROUP_OPT'), '')
+                ->toArray();
+            return view('userPermission.showPermissionGroupWise', $data);
         }
 
         return view('userPermission.index', $data);
@@ -265,6 +300,42 @@ class UserPermissionController extends Controller
     public function savePermission(Request $request)
     {
 
+        if ($request->store_type == "user-group") {
+
+            try {
+                $users = User::where('user_group_id', $request->user_group_id)->pluck('id')->toArray();
+                if (!empty($users)) {
+                    // Break the user IDs into chunks of 100
+                    collect($users)->chunk(100)->each(function ($chunkedUserIds) use ($request) {
+                        foreach ($chunkedUserIds as $userId) {
+
+                            $userPermission = UserPermission::where('user_id', $userId);
+
+                            $updateData = [
+                                'permission_list' => $request->input('permissions') ?? null,
+                                'created_by'      => Auth::user()->id ?? null,
+                                'updated_by'      => Auth::user()->id ?? null,
+                                'updated_at'      => now(),
+                            ];
+
+                            $userPermission->update($updateData);
+
+                            // Log report
+                            Helper::getLogInfo(Auth::user()->id, $userId, 2, "Role Permission Updated");
+                        }
+                    });
+                }
+
+                Session::flash('success', trans('english.USER_GROUP') . ' ' . trans('english.ROLE_PERMISSION') . trans('english.HAS_BEEN_UPDATED_SUCCESSFULLY'));
+
+                return Response::json(array('success' => true, 'heading' => 'Success', 'message' => trans('english.USER_GROUP') . ' ' . trans('english.ROLE_PERMISSION') . trans('english.HAS_BEEN_UPDATED_SUCCESSFULLY')), 201);
+            } catch (\Exception $e) {
+                DB::rollback();
+                Session::flash('success', trans('english.USER_GROUP') . ' ' . trans('english.ROLE_PERMISSION') . trans('english.COULD_NOT_BE_UPDATED'). $e->getMessage());
+                return Response::json(array('success' => false, 'heading' => 'Error', 'message' => trans('english.USER') . ' ' . trans('english.ROLE_PERMISSION') . trans('english.COULD_NOT_BE_UPDATED')), 401);
+            }
+        }
+
         if ($request->store_type == "multi-user") {
             $rules = [
                 'users' => 'required',
@@ -321,6 +392,8 @@ class UserPermissionController extends Controller
                 return Response::json(array('success' => false, 'heading' => 'Error', 'message' => trans('english.USER') . ' ' . trans('english.ROLE_PERMISSION') . trans('english.COULD_NOT_BE_UPDATED')), 401);
             }
         }
+
+
 
         DB::beginTransaction();
         try {

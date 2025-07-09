@@ -33,8 +33,9 @@ class Member extends Authenticatable
     public function scopeSearch($query, $searchText)
     {
         if (!empty($searchText)) {
-            return $query->where('name', 'LIKE', '%' . $searchText . '%')
-                ->orWhere('username', 'LIKE', '%' . $searchText . '%');
+            return $query->where('name_en', 'LIKE', '%' . $searchText . '%')
+                ->orWhere('username', 'LIKE', '%' . $searchText . '%')
+                ->orWhere('mobile_no', 'LIKE', '%' . $searchText . '%');
         }
         return $query;
     }

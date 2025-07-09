@@ -90,19 +90,19 @@
                                 src="{{ URL::to('/') }}/public/img/unknown.png">
                         @endif
                         <span class="username username-hide-on-mobile">
-                            {{ Auth::guard('members')->user()->name_en }}</span>
+                            {{ Auth::guard('members')->user()->name_en . ' (' . Auth::guard('members')->user()->memberGroup->name . ')' }}</span>
                         <i class="fa fa-angle-down"></i>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-default">
-                        @if (Helper::isPermissionExists('user_self_profile.view'))
+                        {{-- @if (Helper::isMemberGroupPermissionExists('user_self_profile.view'))
                             <li>
                                 <a href="{{ URL::to('users/userSelfProfile') }}">
                                     <i class="fas fa-user"></i> @lang('english.MY')
                                     @lang('english.PROFILE')</a>
                             </li>
-                        @endif
+                        @endif --}}
 
-                        @if (Helper::isPermissionExists('user_self_profile.edit'))
+                        {{-- @if (Helper::isMemberGroupPermissionExists('user_self_profile.edit'))
                             <li>
                                 <a href="{{ URL::to('users/profile/') }}">
                                     <i class="fas fa-user-cog"></i> @lang('english.UPDATE')
@@ -110,42 +110,49 @@
                             </li>
                         @endif
 
-                        @if (Helper::isPermissionExists('change_password_self.view'))
+
+                        @if (Helper::isMemberGroupPermissionExists('change_password_self.view'))
                             <li>
                                 <a href="{{ URL::to('users/cpself/') }}">
                                     <i class="fa fa-lock"></i>
                                     {{ trans('english.CHANGE_PASSWORD') }} </a>
                             </li>
-                        @endif
-                        
+                        @endif --}}
 
-                        <li class="">
-                            <a href="{{ route('members.logoutSelf') }}">
-                                 <i class="fa fa-power-off"></i> @lang('english.LOGOUT_FROM_CA_SYSTEM')
-                            </a>
-                        </li>
-                        <li class="">
-                            <a href="{{ route('members.logout', ['logout_mode' => 'all-project']) }}">
-                                 <i class="fa fa-power-off"></i> @lang('english.LOGOUT_FROM_ALL_ASSIGNED_PROJECTS')
-                            </a>
-                        </li>
-                        <li class="">
-                            <a href="{{ route('members.logout', ['logout_mode' => 'all-project-all-device']) }}">
-                                 <i class="fa fa-power-off"></i> @lang('english.LOGOUT_FROM_ALL_ASSIGNED_PROJECTS_ALL_DEVICE')
-                            </a>
-                        </li>
+                        @if (Helper::isMemberGroupPermissionExists('members.logoutSelf'))
+                            <li class="">
+                                <a href="{{ route('members.logoutSelf') }}">
+                                    <i class="fa fa-power-off"></i> @lang('english.LOGOUT_FROM_CA_SYSTEM')
+                                </a>
+                            </li>
+                        @endif
+                        @if (Helper::isMemberGroupPermissionExists('members.logout'))
+                            <li class="">
+                                <a href="{{ route('members.logout', ['logout_mode' => 'all-project']) }}">
+                                    <i class="fa fa-power-off"></i> @lang('english.LOGOUT_FROM_ALL_ASSIGNED_PROJECTS')
+                                </a>
+                            </li>
+                            <li class="">
+                                <a href="{{ route('members.logout', ['logout_mode' => 'all-project-all-device']) }}">
+                                    <i class="fa fa-power-off"></i> @lang('english.LOGOUT_FROM_ALL_ASSIGNED_PROJECTS_ALL_DEVICE')
+                                </a>
+                            </li>
+                        @endif
                     </ul>
                 </li>
                 <!-- END USER LOGIN DROPDOWN -->
                 <!-- BEGIN QUICK SIDEBAR TOGGLER -->
                 <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
-                <li>
-                    <a href="{{ route('members.logoutSelf') }}" title="@lang('english.LOGOUT')" data-original-title="@lang('english.LOGOUT')"
-                        title="" data-original-title="@lang('english.LOGOUT_')" data-toggle="tooltip"
-                        data-placement="bottom" class="show-tooltip admin-logout-btn tooltips">
-                        <i class="fa fa-power-off"></i>
-                    </a>
-                </li>
+                @if (Helper::isMemberGroupPermissionExists('members.logoutSelf'))
+                    <li>
+                        <a href="{{ route('members.logoutSelf') }}" title="@lang('english.LOGOUT')"
+                            data-original-title="@lang('english.LOGOUT')" title=""
+                            data-original-title="@lang('english.LOGOUT_')" data-toggle="tooltip" data-placement="bottom"
+                            class="show-tooltip admin-logout-btn tooltips">
+                            <i class="fa fa-power-off"></i>
+                        </a>
+                    </li>
+                @endif
                 <!-- END QUICK SIDEBAR TOGGLER -->
             </ul>
         </div>

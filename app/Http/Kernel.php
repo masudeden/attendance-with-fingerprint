@@ -75,6 +75,7 @@ class Kernel extends HttpKernel
 
         'superAdmin' => \App\Http\Middleware\SuperAdmin::class,
         'userPermissionCheck' => \App\Http\Middleware\UserPermissionCheck::class,
+        'memberGroupPermissionCheck' => \App\Http\Middleware\MemberGroupPermissionCheck::class,
         'api.verify' => \App\Http\Middleware\ApiVerify::class,
         'api.verifySSO' => \App\Http\Middleware\ApiVerifySSO::class,
     ];

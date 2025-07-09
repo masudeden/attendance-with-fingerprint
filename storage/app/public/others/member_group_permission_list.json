@@ -1,0 +1,62 @@
+[
+    {
+        "root": "Dashboard",
+        "children": [
+            {
+                "value": "members.dashboard",
+                "name": "Show Members Dashboard"
+            },
+            {
+                "value": "dashboard.member-counting.card",
+                "name": "Show Member Counting Card"
+            },
+            {
+                "value": "dashboard.graph",
+                "name": "Show Graph"
+            },
+            {
+                "value": "dashboard.chart",
+                "name": "Show Chart"
+            },
+            {
+                "value": "dashboard.card",
+                "name": "Show Configurable Card"
+            },
+            {
+                "value": "members.ssoLaunch",
+                "name": "SSO Module"
+            },
+            {
+                "value": "change_password_self.view,change_password_self.update",
+                "name": "View and Update Own Password"
+            },
+            {
+                "value": "members.profile",
+                "name": "View Own Profile"
+            },
+            {
+                "value": "user_self_profile.edit,user_self_profile.update",
+                "name": "Update Own Profile"
+            },
+            {
+                "value": "members.logoutSelf,members.logout",
+                "name": "Logout"
+            }
+        ]
+    }
+    ,
+    {
+        "root": "Report",
+        "children": [
+            {
+                "text": "Attendance",
+                "actions": [
+                    {
+                        "value": "attendance.index,attendance.generate",
+                        "name": "Attendance Report"
+                    }
+                ]
+            }
+        ]
+    }
+]
