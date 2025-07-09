@@ -289,7 +289,7 @@ $action = Route::currentRouteAction();
             @endif
 
             @if ($hasAdministrativeAllPermission)
-                <li class="nav-item <?php echo in_array($routeName, ['device-binding', 'guard-to-commander', 'guard-wise-member']) ? 'start active open' : ''; ?>">
+                <li class="nav-item <?php echo in_array($routeName, ['guard', 'device-binding', 'guard-to-commander', 'guard-wise-member']) ? 'start active open' : ''; ?>">
                     <a href="javascript:;" class="nav-link nav-toggle">
                         <i class="fas fa-user-clock"></i>
                         <span class="title">{{ trans('english.ATTENDANCE_MANAGEMENT') }}</span>
@@ -297,6 +297,15 @@ $action = Route::currentRouteAction();
                     </a>
 
                     <ul class="sub-menu">
+                        @if (Helper::isPermissionExists('guard.index'))
+                            <li class="nav-item <?php echo $routeName == 'guard' ? 'start active open' : ''; ?>">
+                                <a href="{{ URL::to('guard') }}" class="nav-link ">
+                                    <i class="fas fa-users"></i>
+                                    <span
+                                        class="title">{{ trans('english.GUARD') }}</span>
+                                </a>
+                            </li>
+                        @endif
                         @if (Helper::isPermissionExists('device-binding.index'))
                             <li class="nav-item <?php echo $routeName == 'device-binding' ? 'start active open' : ''; ?>">
                                 <a href="{{ URL::to('device-binding') }}" class="nav-link ">

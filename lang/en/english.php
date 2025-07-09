@@ -1686,4 +1686,5 @@ return array(
     'USER_ID' => 'User Id',
     'SEND_OTP_AND_PROCEED' => 'Send OTP & Proceed',
     'ANSAR_VDP_ID' => 'Ansar/VDP ID',
+    'THE_PROVIDED_CREDENTIALS_DO_NOT_MATCH_OUR_RECORDS' => 'The provided credentials do not match our records.',
 );
