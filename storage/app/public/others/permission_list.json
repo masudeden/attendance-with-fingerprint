@@ -14,7 +14,6 @@
                 "value": "dashboard.graph",
                 "name": "Show Graph"
             },
-
             {
                 "value": "dashboard.chart",
                 "name": "Show Chart"
@@ -34,6 +33,95 @@
             {
                 "value": "user_self_profile.edit,user_self_profile.update",
                 "name": "Update Own Profile"
+            }
+        ]
+    },
+    {
+        "root": "Configure",
+        "children": [
+            {
+                "text": "Division",
+                "actions": [
+                    {
+                        "value": "division.index",
+                        "name": "Division List"
+                    },
+                    {
+                        "value": "division.create,division.createModal,division.store",
+                        "name": "Create New Division"
+                    },
+                    {
+                        "value": "division.edit,division.update",
+                        "name": "Edit Division"
+                    },
+                    {
+                        "value": "division.destroy",
+                        "name": "Delete Division"
+                    }
+                ]
+            },
+            {
+                "text": "Range",
+                "actions": [
+                    {
+                        "value": "range.index",
+                        "name": "Range List"
+                    },
+                    {
+                        "value": "range.create,range.createModal,range.store",
+                        "name": "Create New Range"
+                    },
+                    {
+                        "value": "range.edit,range.update",
+                        "name": "Edit Range"
+                    },
+                    {
+                        "value": "range.destroy",
+                        "name": "Delete Range"
+                    }
+                ]
+            },
+            {
+                "text": "District",
+                "actions": [
+                    {
+                        "value": "district.index,district.getRange,district.getDistrictList,",
+                        "name": "District List"
+                    },
+                    {
+                        "value": "district.create,district.createModal,district.store",
+                        "name": "Create New District"
+                    },
+                    {
+                        "value": "district.edit,district.update",
+                        "name": "Edit District"
+                    },
+                    {
+                        "value": "district.destroy",
+                        "name": "Delete District"
+                    }
+                ]
+            },
+            {
+                "text": "Upazila/Thana",
+                "actions": [
+                    {
+                        "value": "upazila.index,upazila.getUpazilaList",
+                        "name": "Upazila/Thana List"
+                    },
+                    {
+                        "value": "upazila.create,upazila.createModal,upazila.store",
+                        "name": "Create New Upazila/Thana"
+                    },
+                    {
+                        "value": "upazila.edit,upazila.update",
+                        "name": "Edit Upazila/Thana"
+                    },
+                    {
+                        "value": "upazila.destroy",
+                        "name": "Delete Upazila/Thana"
+                    }
+                ]
             }
         ]
     },
@@ -326,6 +414,66 @@
                     {
                         "value": "member.otpMobileNumberSetup,member.otpSend,member.otpReSend,member.otpVerifyAndSetupMobile",
                         "name": "Member OTP mobile number setup"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "root": "Attendance Management",
+        "children": [
+            {
+                "text": "Device Binding",
+                "actions": [
+                    {
+                        "value": "device-binding.index",
+                        "name": "Device Binding List"
+                    },
+                    {
+                        "value": "device-binding.create,device-bind.sendOtp,device-bind.otpVerify",
+                        "name": "save Bind Device"
+                    },
+                    {
+                        "value": "device-binding.edit,device-binding.update",
+                        "name": "Edit Bind Device"
+                    },
+                    {
+                        "value": "device-binding.destroy",
+                        "name": "Delete Bind Device"
+                    },
+                    {
+                        "value": "device-bind.assignCommander",
+                        "name": "Assign Commander"
+                    }
+                ]
+            },
+            {
+                "text": "Assign Commander",
+                "actions": [
+                    {
+                        "value": "guard-to-commander.index",
+                        "name": "Guard wise commander List"
+                    },
+                    {
+                        "value": "guard-to-commander.create,guard-to-commander.sendPassword,guard-to-commander.verifyAnsar",
+                        "name": "Create guard wise commander"
+                    },
+                    {
+                        "value": "guard-to-commander.edit,guard-to-commander.update",
+                        "name": "Guard wise commander"
+                    },
+                    {
+                        "value": "guard-to-commander.destroy",
+                        "name": "Delete commander"
+                    }
+                ]
+            },
+            {
+                "text": "Guard Wise Member",
+                "actions": [
+                    {
+                        "value": "guard-wise-member.index,guard-wise-member.getMember",
+                        "name": "Guard wise member List"
                     }
                 ]
             }

@@ -67,9 +67,9 @@ class Member extends Authenticatable
         return $query->where('status', $status);
     }
 
-    public function projects()
+    public function project()
     {
-        return $this->belongsToMany(Project::class, 'member_to_projects');
+        return $this->belongsTo(Project::class, 'project_id');
     }
     public function memberGroup()
     {
@@ -88,5 +88,10 @@ class Member extends Authenticatable
     public function attendance()
     {
         return $this->hasOne(Attendance::class, 'member_id');
+    }
+
+    public function memberGuard()
+    {
+        return $this->hasOne(GuardWiseMember::class, 'ansar_id');
     }
 }

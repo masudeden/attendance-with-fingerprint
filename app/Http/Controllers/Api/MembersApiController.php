@@ -3,7 +3,13 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\AssignDeviceToGuard;
 use App\Models\Attendance;
+use App\Models\Guard;
+use App\Models\GuardToAnsar;
+use App\Models\GuardToCommandar;
+use App\Models\GuardToCommander;
+use App\Models\Gurad;
 use Illuminate\Http\Request;
 use App\Models\Member;
 use App\Models\OtpLimit;
@@ -547,10 +553,8 @@ class MembersApiController extends Controller
 
     public function home(Request $request)
     {
-
         $memberId = $request->user()->id;
-
-        $member = Member::where('id', $memberId)->select('id', 'photo', 'name', 'device_id', 'username', 'otp_mobile_number')->first();
+        $member = Member::where('id', $memberId)->select('id', 'photo', 'ansar_id', 'vdp_id', 'name_en', 'name_bn',  'username', 'mobile_no')->first();
 
         if (empty($member)) {
             return response()->json([
@@ -558,6 +562,20 @@ class MembersApiController extends Controller
                 'message' => 'Member not found'
             ], 404);
         }
+
+        $guardName = $member->memberGuard?->guards?->guard_name ?? 'N/A';
+        $division = $member->memberGuard?->guards?->division?->name ?? '';
+        $district = $member->memberGuard?->guards?->district?->name ?? '';
+        $upazila  = $member->memberGuard?->guards?->upazila?->name ?? '';
+
+        $address = trim("{$upazila}, {$district}, {$division}", ', ');
+
+        // return response()->json([
+        //     'status' => false,
+        //     'message' => 'Member not found',
+        //     'data' => $member->memberGuard?->guards ?? ''
+        // ], 404);
+
 
         $workingHour = null;
 
@@ -567,21 +585,25 @@ class MembersApiController extends Controller
             // $workingHour = $inTime->diff($outTime)->format('%H:%I:%S');
         }
 
-        // You should return JSON data here, not views
+        // return JSON data here
         return response()->json([
             'status' => true,
             'message' => 'সাইন ইন করেছেন। আপনার ড্যাশবোর্ডের ডেটা এখানে',
             'data' => [
-                'user_name' => $member['username'],
-                'name' => $member['name'],
-                'mobile_no' => $member['otp_mobile_number'],
-                'device_id' => $member['device_id'],
+                'commander_id' => $member['id'],
+                'commander_name' => $member['name_en'],
+                'user_id' => $member['username'],
+                'mobile_no' => $member['mobile_no'],
+                'address' => $address,
+                'guard_id' => $member->memberGuard?->guard_id ?? '',
+                'guard_name' => $guardName,
+                'device_id' => '',
                 'image' => $member['photo'],
-                'attendance_date' => $attendance->attendance_date ?? null,
-                'in_time' => $inTime ?? null,
-                'out_time' => $outTime ?? null,
-                'working_hour' => $workingHour ?? null, // You may want to calculate this properly
-                'status' => $attendance->status ?? null,
+                // 'attendance_date' => $attendance->attendance_date ?? null,
+                // 'in_time' => $inTime ?? null,
+                // 'out_time' => $outTime ?? null,
+                // 'working_hour' => $workingHour ?? null,
+                // 'status' => $attendance->status ?? null,
             ],
         ], 200);
     }
@@ -590,5 +612,36 @@ class MembersApiController extends Controller
     {
         Member::where('username', 'admin')->update(['device_id' => null]);
         return response()->json(['status' => true, 'message' => 'Device Id Removed'], 200);
+    }
+
+    public function verifyAnsar(Request $request)
+    {
+        $deviceId = $request->device_id;
+        $guard = Guard::with('assignedDevice')->find($request->guard_id);
+
+        if (!$guard) {
+            return response()->json(['status' => false, 'message' => 'Guard not found.'], 404);
+        }
+
+        $assignedDeviceId = $guard->assignedDevice?->device_id;
+
+        if ($assignedDeviceId == $deviceId) {
+            $commandar = GuardToCommander::where('member_id', $request->ansar_id)->first();
+            if ($commandar) {
+                return response()->json([
+                    'status' => true,
+                    'message' => 'Ansar verified',
+                    'data' => []
+                ], 200);
+            } else {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'Ansar Not verified',
+                    'data' => []
+                ], 403);
+            }
+        } else {
+            return response()->json(['status' => false, 'message' => 'Device mismatch.'], 400);
+        }
     }
 }
