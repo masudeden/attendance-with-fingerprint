@@ -2804,6 +2804,14 @@ ul.demo-question-format {
 
 /* #region mobile-css */
 @media screen and (min-width: 320px) and (max-width: 767px) {
+
+    .av-all-projects,
+    .others-cart {
+        height: auto !important;
+        padding-bottom: 15px;
+        padding-top: 15px;
+    }
+
     .clearfix.second-header-top {
         background: #143f4c url(../../../../img/dashboard/header.jpg) center center no-repeat;
     }
@@ -5834,6 +5842,7 @@ button#commanderAssign {
     border-radius: 6px !important;
     margin-bottom: 20px;
     padding: 10px 0;
+    box-shadow: 0 3px 5px #c3c3c3 !important;
 
     & span {
         color: #74777F;
@@ -5879,4 +5888,153 @@ button#commanderAssign {
         }
     }
 
+}
+
+#attendanceStatisticsPieChart {
+    background: #fff;
+    border-radius: 6px !important;
+    margin-bottom: 20px;
+    padding: 10px 0;
+    box-shadow: 0 3px 5px #c3c3c3 !important;
+}
+
+#attendanceBarChart {
+    background: #fff;
+    border-radius: 0px 0px 6px 6px !important;
+    margin-bottom: 20px;
+    padding: 10px 0;
+    box-shadow: 0 3px 5px #c3c3c3 !important;
+}
+
+.checked-in-block,
+.not-checked-in-block,
+.leave-in-block,
+.total-in-block {
+    background: #fff;
+    border-radius: 6px !important;
+    margin-bottom: 20px;
+    padding: 25px 10px 10px 10px;
+    text-align: center;
+    box-shadow: 0 3px 5px #c3c3c3 !important;
+}
+
+.checked-in-block .icon img,
+.not-checked-in-block .icon img,
+.leave-in-block .icon img,
+.total-in-block .icon img {
+    border-radius: 6px !important;
+}
+
+.checked-in-block .title,
+.not-checked-in-block .title,
+.leave-in-block .title,
+.total-in-block .title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 12px;
+    color: #000;
+}
+
+.checked-in-block .count,
+.not-checked-in-block .count,
+.leave-in-block .count,
+.total-in-block .count {
+    font-weight: 700;
+    font-size: 30px;
+    margin: 10px;
+}
+
+.checked-in-block .count {
+    color: #4B92E3;
+}
+
+.not-checked-in-block .count {
+    color: #FF666D;
+}
+
+.leave-in-block .count {
+    color: #40C568;
+}
+
+.total-in-block .count {
+    color: #FFC414;
+}
+
+.attendance-bar-chart-div .title {
+    border-radius: 10px 10px 0 0 !important;
+    background: #34a59a;
+    padding: 12px;
+    color: #fff;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.av-all-project-div .title {
+    border-radius: 10px 10px 0 0 !important;
+    background: #991CAF;
+    padding: 12px;
+    color: #fff;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.others-cart-div .title {
+    border-radius: 10px 10px 0 0 !important;
+    background: #40C568;
+    padding: 12px;
+    color: #fff;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.others-cart .others-content.guard_devices_check_in {
+    margin: 10px;
+    background: #50D3D3 !important;
+    border-radius: 6px !important;
+}
+
+.others-cart .others-content.individual_devices {
+    margin: 10px;
+    background: #529DD1 !important;
+    border-radius: 6px !important;
+}
+
+.others-cart .others-content.active_devices {
+    margin: 10px;
+    background: #52D18F !important;
+    border-radius: 6px !important;
+}
+
+.others-cart .others-content.inactive_devices {
+    margin: 10px;
+    background: #A9D152 !important;
+    border-radius: 6px !important;
+}
+
+.others-cart .others-content .title {
+    color: #fff !important;
+    background: transparent !important;
+    text-align: left !important;
+    font-size: 14px !important;
+    font-weight: 400;
+    margin: 0px;
+}
+
+.av-all-projects,
+.others-cart {
+    height: 300px;
+    background: #fff;
+    border-radius: 0px 0px 6px 6px !important;
+    box-shadow: 0 3px 5px #c3c3c3 !important;
+    margin-bottom: 50px;
+}
+
+#attendanceStatisticsPieChart .title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #000;
+    margin-left: 10px !important;
 }

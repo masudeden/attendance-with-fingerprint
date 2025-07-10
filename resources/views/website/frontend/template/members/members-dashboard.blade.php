@@ -23,15 +23,72 @@
         </div>
 
         <div class="row">
-            <div class="col-md-12">
-
-                @if (Helper::isMemberGroupPermissionExists('members.ssoLaunch'))
-                    <div class="portlet light dashboard-light ">
+            @if (Helper::isMemberGroupPermissionExists('dashboard.member-attendance-statistics-chart'))
+                <div class="col-md-4">
+                    <div id="attendanceStatisticsPieChart">
+                        <span class="title">@lang('english.STATISTICS')</span>
+                    </div>
+                </div>
+            @endif
+            @if (Helper::isMemberGroupPermissionExists('dashboard.member-attendance-counting.card'))
+                <div class="col-md-8">
+                    <div class="col-md-3">
+                        <div class="checked-in-block">
+                            <span class="icon"><img src="{{ asset('public/img/dashboard/checked_in.jpg') }}"
+                                    alt=""></span>
+                            <p class="title">@lang('english.CHECKED_IN')</p>
+                            <p class="count">{{ Helper::numberFormatCount(4200) }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="not-checked-in-block">
+                            <span class="icon"><img src="{{ asset('public/img/dashboard/not_checked_in.jpg') }}"
+                                    alt=""></span>
+                            <p class="title">@lang('english.NOT_CHECKED_IN')</p>
+                            <p class="count">{{ Helper::numberFormatCount(2250) }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="leave-in-block">
+                            <span class="icon"><img src="{{ asset('public/img/dashboard/on_leave.jpg') }}"
+                                    alt=""></span>
+                            <p class="title">@lang('english.ON_LEAVE')</p>
+                            <p class="count">{{ Helper::numberFormatCount(300) }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="total-in-block">
+                            <span class="icon"><img src="{{ asset('public/img/dashboard/total_member.jpg') }}"
+                                    alt=""></span>
+                            <p class="title">@lang('english.TOTAL_MEMBER')</p>
+                            <p class="count">{{ Helper::numberFormatCount(6750) }}</p>
+                        </div>
+                    </div>
+                </div>
+            @endif
+        </div>
+        <div class="row">
+            @if (Helper::isMemberGroupPermissionExists('dashboard.member-attendance-graph'))
+                <div class="col-md-4">
+                    <div class="attendance-bar-chart-div">
                         <div class="title">
-                            <span>Ansar & VDP All Projects</span>
+                            <span>@lang('english.ALL_MEMBERS_ATTENDANCE')</span>
+                        </div>
+                        <div id="attendanceBarChart">
+
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            @if (Helper::isMemberGroupPermissionExists('members.ssoLaunch'))
+                <div class="col-md-4">
+                    <div class="av-all-project-div">
+                        <div class="title">
+                            <span>@lang('english.AV_ALL_PROJECTS')</span>
                         </div>
 
-                        <div class="text-center row justify-content-center">
+                        <div class="text-center av-all-projects">
                             @if (!$projects->isEmpty())
                                 @php
                                     $colorStyles = [
@@ -48,62 +105,100 @@
 
                                     <a href="{{ url('/projects/sso-launch/' . $project->slug) }}" target="_blank"
                                         class="btn go-to-project text-center m-2"
-                                        style="background-color: {{ $style['bg'] }};
-                       box-shadow: 0 4px 10px {{ $style['shadow'] }} !important;
-                       border-radius: 16px !important;
-                       padding: 10px;
-                       text-align: center;
-                       width: 140px;
-                       display: inline-block;
-                       margin: 15px !important;">
+                                        style="background-color: {{ $style['bg'] }}; box-shadow: 0 4px 10px {{ $style['shadow'] }} !important;
+                                                border-radius: 16px !important;
+                                                padding: 10px;
+                                                text-align: center;
+                                                width: 115px;
+                                                height: 125px;
+                                                display: inline-block;
+                                                margin: 10px 5px 5px 5px !important;">
 
                                         @if (!empty($project->photo))
-                                            <img class="sso-project-image text-center" width="60" height="60"
-                                                src="{{ asset($project->photo) }}" alt="{{ $project->title }}">
+                                            <img class="sso-project-image text-center" width="40" height="40"
+                                                style="margin-bottom: 5px;" src="{{ asset($project->photo) }}"
+                                                alt="{{ $project->title }}">
                                         @else
-                                            <img class="sso-project-image text-center" width="60" height="60"
+                                            <img class="sso-project-image text-center" width="40" height="40"
                                                 src="{{ URL::to('/') }}/public/img/no-image.png" alt="">
                                         @endif
 
-                                        <p class="text-center sso-project-name mt-2"
-                                            style="color: #000; font-weight: bold;">
+                                        <p class="text-center sso-project-name"
+                                            style="color: #000; font-weight: bold; font-size:10px; margin:0px;">
                                             {{ $project->title ?? '' }}
                                             <i class="fa fa-caret-right sso-project-icon"></i>
+                                        </p>
+
+                                        <p class="text-center sso-project-attendance-percent"
+                                            style="color: #000; font-weight: bold; font-size:18px; margin:3px;">
+                                            70%
+                                        </p>
+                                        <p class="text-center sso-project-attendance-percent"
+                                            style="color: #000; font-weight: bold; font-size:10px; margin:3px;">
+                                            @lang('english.ATTENDANCE')
                                         </p>
                                     </a>
                                 @endforeach
                             @else
-                                <span>@lang('bangla.PROJECT_NOT_AVAILABLE')</span>
+                                <span>@lang('english.PROJECT_NOT_AVAILABLE')</span>
                             @endif
                         </div>
 
                     </div>
-                @endif
-            </div>
+                </div>
+            @endif
+
+            @if (Helper::isMemberGroupPermissionExists('dashboard.card'))
+                <div class="col-md-4">
+                    <div class="others-cart-div">
+                        <div class="title">
+                            <span>@lang('english.ATTENDANCE_SOURCE')</span>
+                        </div>
+                        <div id="" class="others-cart">
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="display-flex others-content guard_devices_check_in">
+                                        <span class="icon"><img
+                                                src="{{ asset('public/img/dashboard/card/guard_devices_check_in.png') }}"
+                                                alt=""></span>
+                                        <p class="title">Guard Device Check In</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="display-flex others-content individual_devices">
+                                        <span class="icon"><img
+                                                src="{{ asset('public/img/dashboard/card/individual_devices.png') }}"
+                                                alt=""></span>
+                                        <p class="title">Individual Devices Check In</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="display-flex others-content active_devices">
+                                        <span class="icon"><img
+                                                src="{{ asset('public/img/dashboard/card/active_devices.png') }}"
+                                                alt=""></span>
+                                        <p class="title">Active Devices</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="display-flex others-content inactive_devices">
+                                        <span class="icon"><img
+                                                src="{{ asset('public/img/dashboard/card/inactive_devices.png') }}"
+                                                alt=""></span>
+                                        <p class="title">Inactive Devices</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
 
-
-        {{-- <div class="row">
-            <div class="col-md-4">
-            </div>
-            <div class="col-md-8">
-                <div class="total-member-attendance">
-                    <div class="member-card">
-                        <h3>Checked In</h3>
-                    </div>
-                    <div class="member-card">
-                        sasasa
-                    </div>
-                    <div class="member-card">
-                        sasasa
-                    </div>
-                    <div class="member-card">
-                        sasasa
-                    </div>
-
-                </div>
-            </div>
-        </div> --}}
 
     </div>
 
@@ -112,6 +207,106 @@
     <script src="{{ asset('public/js/apexchart.js') }}"></script>
     <script src="{{ asset('public/js/snap.svg-min.js') }}" type="text/javascript"></script>
 
-    <script type="text/javascript"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            var attendanceStatisticsPieChart = {
+                series: [44, 55, 13, 43],
+                chart: {
+                    width: 380,
+                    type: 'pie',
+                    events: {
+                        mounted: function(chartContext) {
+                            // Automatically select "Checked In" (index 0) after chart mounts
+                            setTimeout(function() {
+                                chartContext.toggleDataPointSelection(0);
+                            }, 300);
+                        }
+                    }
+                },
+                labels: [
+                    @json(__('english.CHECKED_IN')),
+                    @json(__('english.NOT_CHECKED_IN')),
+                    @json(__('english.ON_LEAVE')),
+                    @json(__('english.TOTAL_MEMBER'))
+                ],
+                colors: ['#4B92E3', '#FF666D', '#40C568', '#FFC414'],
+                responsive: [{
+                    breakpoint: 480,
+                    options: {
+                        chart: {
+                            width: 200
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }]
+            };
+
+            var chart = new ApexCharts(document.querySelector("#attendanceStatisticsPieChart"),
+                attendanceStatisticsPieChart);
+            chart.render();
+
+
+
+
+            var attendanceBarChart = {
+                series: [{
+                    name: @json(__('english.PRESENCE')),
+                    data: [44, 55, 57, 56, 61, 58, 63]
+                }, {
+                    name: @json(__('english.ABSENT')),
+                    data: [35, 41, 36, 26, 45, 48, 52]
+                }],
+                chart: {
+                    type: 'bar',
+                    height: 280,
+                    toolbar: {
+                        show: false
+                    }
+                },
+                colors: ['#4B92E3', '#FFC414'],
+                plotOptions: {
+                    bar: {
+                        horizontal: false,
+                        columnWidth: '70%',
+                        borderRadius: 5,
+                        borderRadiusApplication: 'end'
+                    },
+                },
+                dataLabels: {
+                    enabled: false
+                },
+                stroke: {
+                    show: true,
+                    width: 2,
+                    colors: ['transparent']
+                },
+                xaxis: {
+                    categories: ['4th July', '5th July', '6th July', '7th July', '8th July', '9th July',
+                        '10th July'
+                    ],
+                },
+                yaxis: {
+                    title: {
+                        text: ''
+                    }
+                },
+                fill: {
+                    opacity: 1
+                },
+                tooltip: {
+                    y: {
+                        formatter: function(val) {
+                            return val + "%";
+                        }
+                    }
+                }
+            };
+
+            var chart = new ApexCharts(document.querySelector("#attendanceBarChart"), attendanceBarChart);
+            chart.render();
+        });
+    </script>
 
 @stop

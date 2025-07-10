@@ -42,7 +42,21 @@ class Helper
         $formatDate = !empty($dateTime) ? date('d M Y', strtotime($dateTime)) : '';
         return $formatDate;
     }
+    public static function numberFormatCount($num = 0)
+    {
+        $num = (int) $num;
 
+        $numStr = (string)$num;
+        $lastThree = substr($numStr, -3);
+        $restUnits = substr($numStr, 0, -3);
+
+        if ($restUnits != '') {
+            $restUnits = preg_replace('/\B(?=(\d{2})+(?!\d))/', ',', $restUnits);
+            return $restUnits . ',' . $lastThree;
+        }
+        // Output: 98,76,543
+        return $lastThree;
+    }
     public static function numberFormat($num = 0)
     {
         return number_format($num, 2, '.', ',');
