@@ -493,7 +493,7 @@
                         "name": "Device Binding List"
                     },
                     {
-                        "value": "device-binding.create,device-bind.sendOtp,device-bind.otpVerify",
+                        "value": "device-binding.create,device-bind.sendOtp,device-bind.otpVerify,device-bind.otpResend",
                         "name": "save Bind Device"
                     },
                     {
@@ -518,7 +518,7 @@
                         "name": "Guard wise commander List"
                     },
                     {
-                        "value": "guard-to-commander.create,guard-to-commander.sendPassword,guard-to-commander.verifyAnsar",
+                        "value": "guard-to-commander.create,guard-to-commander.sendPassword,guard-to-commander.verifyAnsar,guard-to-commander.getMemberList",
                         "name": "Create guard wise commander"
                     },
                     {

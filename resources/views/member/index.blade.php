@@ -50,13 +50,6 @@
 
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label class="control-label">{{ trans('english.TYPE') }}</label>
-                                    {{ Form::select('member_type_id', $typeList, Request::get('member_type_id'), ['class' => 'form-control dopdownselect', 'id' => 'memberTypeId']) }}
-                                </div>
-                            </div>
-
-                            <div class="col-md-2">
-                                <div class="form-group">
                                     <label class="control-label" for="status">@lang('english.STATUS')</label>
                                     {!! Form::select(
                                         'status',

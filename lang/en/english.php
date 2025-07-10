@@ -1700,4 +1700,5 @@ return array(
     'PERMISSION' => 'Permission',
     'GROUP_WISE_MEMBER_ROLE_PERMISSION' => 'Group Wise Member Role Permission',
     'THE_PROVIDED_CREDENTIALS_DO_NOT_MATCH_OUR_RECORDS' => 'The provided credentials do not match our records.',
+    'GUARD_WISE_MEMBER_LIST' => 'Guard Wise Member List',
 );

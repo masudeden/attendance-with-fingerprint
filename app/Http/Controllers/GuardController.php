@@ -10,6 +10,7 @@ use Redirect;
 use Helper;
 use Validator;
 use App\Models\Guard;
+use App\Models\Project;
 use App\Models\Upazila;
 
 class GuardController extends Controller
@@ -24,7 +25,7 @@ class GuardController extends Controller
         $searchText = $request->fil_search;
         $status = $request->status;
 
-        $targetArr = Guard::orderBy('id', 'asc')
+        $targetArr = Guard::orderBy('id', 'desc')
             ->when($searchText, function ($query, $searchText) {
                 return $query->search($searchText); // Use the search scope
             })
@@ -49,7 +50,9 @@ class GuardController extends Controller
             ->prepend(__('english.SELECT_UPAZILA_OPT'), '')
             ->toArray();
 
-        return view('guard.create')->with(compact('qpArr', 'upazilaList'));
+        $projectList = Project::orderBy('order', 'asc')->pluck('title', 'id')->prepend(__('english.SELECT_PROJECT_OPT'), '')->toArray();
+
+        return view('guard.create')->with(compact('qpArr', 'upazilaList', 'projectList'));
     }
 
     public function store(Request $request)
@@ -60,6 +63,7 @@ class GuardController extends Controller
         $rules = array(
             'upazila_id' => 'required',
             'name' => 'required',
+            'project_id' => 'required',
             'address' => 'nullable',
             'contact_no' => 'nullable',
             'status' => 'required'
@@ -68,10 +72,12 @@ class GuardController extends Controller
         $attributes = [
             'name' => 'Name',
             'upazila_id' => 'Upazila',
+            'project_id' => 'Project',
         ];
 
         $message = [
             'upazila_id.required'  => 'Please select an upazila.',
+            'project_id.required'  => 'Please select a project.',
             'name.required'  => 'Please enter a name.'
         ];
 
@@ -93,6 +99,7 @@ class GuardController extends Controller
             'division_id' => $divisionId,
             'district_id' => $districtId,
             'upazila_id' => $validatedData['upazila_id'],
+            'project_id' => $validatedData['project_id'],
             'guard_name' => $validatedData['name'],
             'address' => $validatedData['address'],
             'contact_no' => $validatedData['contact_no'],
@@ -127,7 +134,9 @@ class GuardController extends Controller
             ->prepend(__('english.SELECT_UPAZILA_OPT'), '')
             ->toArray();
 
-        return view('guard.edit')->with(compact('qpArr', 'guard', 'upazilaList'));
+        $projectList = Project::orderBy('order', 'asc')->pluck('title', 'id')->prepend(__('english.SELECT_PROJECT_OPT'), '')->toArray();
+
+        return view('guard.edit')->with(compact('qpArr', 'guard', 'upazilaList', 'projectList'));
     }
 
     public function update(Request $request, Guard $guard)
@@ -139,6 +148,7 @@ class GuardController extends Controller
         // validate
         $rules = array(
             'upazila_id' => 'required',
+            'project_id' => 'required',
             'name' => 'required',
             'address' => 'nullable',
             'contact_no' => 'nullable',
@@ -148,10 +158,12 @@ class GuardController extends Controller
         $attributes = [
             'name' => 'Name',
             'upazila_id' => 'Upazila',
+            'project_id' => 'Project',
         ];
 
         $message = [
             'upazila_id.required'  => 'Please select an upazila.',
+            'project_id.required'  => 'Please select a project.',
             'name.required'  => 'Please enter a name.'
         ];
 

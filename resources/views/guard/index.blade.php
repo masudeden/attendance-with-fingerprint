@@ -81,6 +81,7 @@
                                         <th>{{ trans('english.DIVISION') }}</th>
                                         <th class="text-center">{{ trans('english.DISTRICT') }}</th>
                                         <th class="text-center">{{ trans('english.UPAZILA') }}</th>
+                                        <th class="text-center">{{ trans('english.PROJECT') }}</th>
                                         <th class="text-center">{{ trans('english.ADDRESS') }}</th>
                                         <th class="text-center">{{ trans('english.CONTACT_NO') }}</th>
                                         <th class="text-center">{{ trans('english.STATUS') }}</th>
@@ -103,6 +104,7 @@
                                                 <td>{{ $value->division->name ?? null }}</td>
                                                 <td>{{ $value->district->name ?? null }}</td>
                                                 <td>{{ $value->upazila->name ?? null }}</td>
+                                                <td>{{ $value->project->title ?? null }}</td>
                                                 <td>{{ $value->address ?? null }}</td>
                                                 <td>{{ $value->contact_no ?? null }}</td>
                                                 <td class="text-center">
@@ -119,14 +121,14 @@
                                                         <div class='text-center'>
                                                             {{ Form::open(['route' => ['guard.destroy', $value->id], 'method' => 'DELETE', 'id' => 'delete']) }}
                                                             {!! Form::hidden('filter', Helper::queryPageStr($qpArr)) !!}
-                                                            {{-- @if (Helper::isPermissionExists('guard.edit'))
+                                                            @if (Helper::isPermissionExists('guard.edit'))
                                                                 <a class='btn btn-primary btn-xs tooltips'
                                                                     data-placement="top"
                                                                     data-original-title="Edit"
                                                                     href="{{ URL::to('guard/' . $value->id . '/edit' . Helper::queryPageStr($qpArr)) }}">
                                                                     <i class='fa fa-edit'></i>
                                                                 </a>
-                                                            @endif --}}
+                                                            @endif
                                                             @if (Helper::isPermissionExists('guard.destroy'))
                                                                 <button
                                                                     class="btn btn-danger btn-xs tooltips"

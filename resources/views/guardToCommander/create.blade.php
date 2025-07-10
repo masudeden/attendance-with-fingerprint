@@ -18,15 +18,14 @@
                     'id' => 'assignCommander',
                 ]) !!}
                 {{ csrf_field() }}
-                
+
                 <div class="form-body">
                     <div class="row">
-                        <div class="col-md-10">
-
+                        <div class="col-md-offset-1 col-md-7">
                             <div class="form-group">
                                 <label class="control-label col-md-4" for="guardId">@lang('english.GUARD_LIST')
                                     :<span class="text-danger">* </span></label>
-                                <div class="col-md-6">
+                                <div class="col-md-8">
                                     {!! Form::select('guard_id', $guardList, null, [
                                         'id' => 'guardId',
                                         'class' => 'form-control js-source-states',
@@ -39,7 +38,7 @@
                             <div class="form-group">
                                 <label class="control-label col-md-4" for="ansarId">@lang('english.ANSAR_ID')
                                     :<span class="text-danger"> *</span></label>
-                                <div class="col-md-6">
+                                <div class="col-md-8">
                                     {!! Form::text('ansar_id', null, [
                                         'id' => 'ansarId',
                                         'class' => 'form-control',
@@ -52,13 +51,21 @@
                             <div class="form-group">
                                 <label class="control-label col-md-4" for="mobileNo">@lang('english.MOBILE_NO')
                                     :<span class="text-danger"> *</span></label>
-                                <div class="col-md-6">
+                                <div class="col-md-8">
                                     {!! Form::text('mobile_no', null, [
                                         'id' => 'mobileNo',
                                         'class' => 'form-control',
                                         'autocomplete' => 'off',
                                     ]) !!}
                                     <span class="text-danger">{{ $errors->first('mobile_no') }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 preview-list-block">
+                            <div class="configure-preview">
+                                <div id="showData">
+                                    <!-- The data list will be inserted here -->
                                 </div>
                             </div>
                         </div>
@@ -86,6 +93,53 @@
 </script>
 
 <script type="text/javascript">
+    $(document).ready(function() {
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        $(document).on("change", "#guardId", function() {
+            var guardId = $(this).val();
+
+            $.ajax({
+                url: "{{ URL::to('guard-to-commander/get-member-list') }}",
+                type: "POST",
+                dataType: "json",
+                data: {
+                    guard_id: guardId
+                },
+                success: function(res) {
+                    $('#showData').html(res
+                        .guardWiseMemberList);
+                    $('.configure-preview').css('display', 'block');
+                },
+                error: function(jqXhr, ajaxOptions, thrownError) {
+                    if (jqXhr.status == 400) {
+                        var errorsHtml = '';
+                        var errors = jqXhr.responseJSON.message;
+                        $.each(errors, function(key, value) {
+                            errorsHtml += '<li>' + value[0] +
+                                '</li>';
+                        });
+                        toastr.error(errorsHtml, jqXhr.responseJSON
+                            .heading,
+                            options);
+                    } else if (jqXhr.status == 401) {
+                        toastr.error(jqXhr.responseJSON.message, '',
+                            options);
+                    } else {
+                        toastr.error('Error', 'Something went wrong',
+                            options);
+                    }
+                    App.unblockUI();
+                }
+            });
+        });
+    });
+
     $(document).on("click", ".send-password-btn", function() {
         var formData = new FormData($('#assignCommander')[0]);
         $.ajax({
@@ -131,7 +185,6 @@
             }
         });
     });
-
 
     $(document).on('blur', '#ansarId', function() {
         var ansarId = $(this).val();

@@ -43,3 +43,7 @@ ALTER TABLE `guards`
 ALTER TABLE `guards`
 	CHANGE COLUMN `status` `status` TINYINT(1) NULL DEFAULT '0' COMMENT '\'1\' = Active, \'0\' = Inactive' AFTER `contact_no`;
 
+ALTER TABLE `guards`
+	ADD COLUMN `project_id` INT NOT NULL AFTER `upazila_id`;
+
+UPDATE guards SET project_id = 1;

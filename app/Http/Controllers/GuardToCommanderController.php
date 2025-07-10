@@ -9,6 +9,7 @@ use Helper;
 use Validator;
 use App\Models\Guard;
 use App\Models\GuardToCommander;
+use App\Models\GuardWiseMember;
 use App\Models\Member;
 use App\Models\OtpLimit;
 use App\Models\OtpSendLog;
@@ -290,7 +291,7 @@ class GuardToCommanderController extends Controller
         }
     }
 
-    public function verifyAnsar(Request $request)
+    public function verifyMember(Request $request)
     {
         $member = Member::with('memberGuard')
             ->where('ansar_id', $request->ansar_id)
@@ -304,5 +305,15 @@ class GuardToCommanderController extends Controller
         }
 
         return response()->json(['status' => true, 'mobile_no' => $member->mobile_no]);
+    }
+
+    public function getMemberList(Request $request)
+    {
+        $guardWiseMemberList = GuardWiseMember::with('member:id,ansar_id,vdp_id,name_bn')
+            ->where('guard_id', $request->guard_id)
+            ->get();
+
+        $guardWiseMemberList = view('guardToCommander.guardWiseMemberList', compact('guardWiseMemberList'))->render();
+        return response()->json(['guardWiseMemberList' => $guardWiseMemberList]);
     }
 }

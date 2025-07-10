@@ -15,10 +15,10 @@ class Guard extends Model
     public static function boot()
     {
         parent::boot();
-        // static::creating(function ($post) {
-        //     $post->created_by = isset(Auth::user()->id) ? Auth::user()->id : null;
-        //     $post->updated_by = isset(Auth::user()->id) ? Auth::user()->id : null;
-        // });
+        static::creating(function ($post) {
+            $post->created_by = isset(Auth::user()->id) ? Auth::user()->id : null;
+            $post->updated_by = isset(Auth::user()->id) ? Auth::user()->id : null;
+        });
 
         static::updating(function ($post) {
             $post->updated_by = isset(Auth::user()->id) ? Auth::user()->id : null;
@@ -59,5 +59,10 @@ class Guard extends Model
     public function upazila()
     {
         return $this->belongsTo(Upazila::class, 'upazila_id');
+    }
+
+    public function project()
+    {
+        return $this->belongsTo(Project::class, 'project_id');
     }
 }
