@@ -350,6 +350,17 @@ $action = Route::currentRouteAction();
                 </li>
             @endif
 
+
+            @if (Helper::isPermissionExists('mass-upload-member.index'))
+                <li class="nav-item <?php echo $routeName == 'mass-upload-member' ? 'start active open' : ''; ?>">
+                    <a href="{{ URL::to('mass-upload-member') }}" class="nav-link ">
+                        <i class="fas fa-user-plus"></i>
+                        <span class="title">@lang('english.MEMBER_MASS_UPLOAD')</span>
+                    </a>
+                </li>
+            @endif
+
+
             @php
                 $menuPermissions = ['menu.index', 'contentCategory.index', 'content.index'];
 

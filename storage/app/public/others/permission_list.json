@@ -543,6 +543,15 @@
         ]
     },
     {
+        "root": "Mass Upload",
+        "children": [
+            {
+                "value": "mass-upload-member.index,mass-upload-member.importAllMembers,mass-upload-member.show-imported-member,mass-upload-member.save-imported-member,mass-upload-member.show-error-member",
+                "name": "Import Member Data"
+            }
+        ]
+    },
+    {
         "root": "Website",
         "children": [
             {
