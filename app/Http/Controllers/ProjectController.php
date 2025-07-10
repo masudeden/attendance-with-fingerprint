@@ -60,8 +60,6 @@ class ProjectController extends Controller
             'login_url' => 'required',
             'login_guard' => 'required',
             'success_redirect_url' => 'required',
-            'table_name' => 'required',
-            'username_column' => 'required',
             'order_id' => 'required|not_in:0'
         );
 
@@ -75,8 +73,6 @@ class ProjectController extends Controller
             'login_url' => 'Login URL',
             'login_guard' => 'Login Guard',
             'success_redirect_url' => 'Success Redirect URL',
-            'table_name' => 'Table Name',
-            'username_column' => 'Username Column',
             'photo' => 'Photo',
             'order_id' => 'Order',
         ];
@@ -112,8 +108,6 @@ class ProjectController extends Controller
         $target->login_url = $request->login_url;
         $target->login_guard = $request->login_guard;
         $target->success_redirect_url = $request->success_redirect_url;
-        $target->table_name = $request->table_name;
-        $target->username_column = $request->username_column;
         $target->order = $request->order_id;
         $target->status = $request->status;
         $target->photo = $photoPath ?? null;
@@ -160,8 +154,6 @@ class ProjectController extends Controller
             'login_url' => 'required',
             'login_guard' => 'required',
             'success_redirect_url' => 'required',
-            'table_name' => 'required',
-            'username_column' => 'required',
             'order_id' => 'required|not_in:0'
         );
 
@@ -175,8 +167,6 @@ class ProjectController extends Controller
             'login_url' => 'Login URL',
             'login_guard' => 'Login Guard',
             'success_redirect_url' => 'Success Redirect URL',
-            'table_name' => 'Table Name',
-            'username_column' => 'Username Column',
             'photo' => 'Photo',
             'order_id' => 'Order',
         ];
@@ -221,8 +211,6 @@ class ProjectController extends Controller
         $target->login_url = $request->login_url;
         $target->login_guard = $request->login_guard;
         $target->success_redirect_url = $request->success_redirect_url;
-        $target->table_name = $request->table_name;
-        $target->username_column = $request->username_column;
         $target->status = $request->status;
 
         if (!empty($request->order_id)) {

@@ -10,10 +10,11 @@
                 <div class="attendance-block">
                     <div class="col-md-2" style="display: flex;">
                         <div class="imformation">
-                            <span>Attendance</span>
+                            <span>Attendance</span><br>
                             <label>{{ now()->format('F j, Y') }}</label>
                         </div>
-                        <div class="icon">
+                        
+                        <div class="icon" style="margin-left: 15px">
                             <img src="{{ asset('public/img/dashboard/calender.png') }}"
                                 alt="Calender Image">
                         </div>
@@ -27,7 +28,7 @@
 
                 <div class="portlet light dashboard-light ">
                     <div class="title">
-                        <span>Ansar & VDP All Project</span>
+                        <span>Ansar & VDP All Projects</span>
                     </div>
 
                     @if (Helper::isMemberGroupPermissionExists('members.ssoLaunch'))

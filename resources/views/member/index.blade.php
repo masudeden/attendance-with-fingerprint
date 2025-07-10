@@ -121,7 +121,6 @@
                                                 </th>
                                                 <th>{{ trans('english.OTP') . ' ' . trans('english.MOBILE_NO') }}</th>
                                                 <th>{{ trans('english.GROUP') }}</th>
-                                                <th>{{ trans('english.TYPE') }}</th>
                                                 <th>{{ trans('english.PROJECT') }}</th>
                                                 <th>{{ trans('english.ATTENDANCE_TYPE') }}</th>
                                                 <th>{{ trans('english.STATUS') }}</th>
@@ -146,23 +145,22 @@
                                                 @foreach ($targetArr as $value)
                                                     <tr class="contain-center">
                                                         <td>{{ ++$sl }}</td>
-                                                        <td>{{ $value->name ?? '' }}
+                                                        <td>{{ $value->name_en ?? '' }}
                                                         </td>
                                                         <td>{{ $value->username }}</td>
                                                         <td class="text-center">
                                                             @if (isset($value->photo))
                                                                 <img width="45" height="45"
                                                                     src="{{ asset($value->photo) }}"
-                                                                    alt="{{ $value->name }}">
+                                                                    alt="{{ $value->name_en }}">
                                                             @else
                                                                 <img width="45" height="45"
                                                                     src="{{ URL::to('/') }}/public/img/unknown.png"
-                                                                    alt="{{ $value->name }}">
+                                                                    alt="{{ $value->name_en }}">
                                                             @endif
                                                         </td>
-                                                        <td>{{ $value->otp_mobile_number ?? '' }}
+                                                        <td>{{ $value->mobile_no ?? '' }}
                                                         <td>{{ isset($value->memberGroup) ? $value->memberGroup->name : '' }}
-                                                        <td>{{ isset($value->memberType) ? $value->memberType->name : '' }}
                                                         <td>
                                                             @if (!empty($value->projects))
                                                                 @foreach ($value->projects as $project)

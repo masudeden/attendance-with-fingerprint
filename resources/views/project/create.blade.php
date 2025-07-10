@@ -61,46 +61,7 @@
                                     <span class="text-danger">{{ $errors->first('success_redirect_url') }}</span>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <label class="control-label col-md-3" for="tableName">@lang('english.TABLE_NAME') :<span
-                                        class="text-danger"> *</span></label>
-                                <div class="col-md-7">
-                                    {!! Form::text('table_name', null, ['id' => 'tableName', 'class' => 'form-control', 'autocomplete' => 'off']) !!}
-                                    <span class="text-danger">{{ $errors->first('table_name') }}</span>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="control-label col-md-3" for="usernameColumn">@lang('english.USERNAME_COLUMN') :<span
-                                        class="text-danger"> *</span></label>
-                                <div class="col-md-7">
-                                    {!! Form::text('username_column', null, [
-                                        'id' => 'usernameColumn',
-                                        'class' => 'form-control',
-                                        'autocomplete' => 'off',
-                                    ]) !!}
-                                    <span class="text-danger">{{ $errors->first('username_column') }}</span>
-                                </div>
-                            </div>
-
-                            <!-- START:: Embeded Type -->
-                            {{-- <div class="form-group">
-                            <label class="control-label col-md-3" for="description">@lang('english.EMBED_TYPE') :<span class="text-danger"> </span></label>
-                            <div class="col-md-7">
-                                <div class="checkbox-center md-checkbox has-success">
-                                    <input type="hidden" name="embed_type" value="0">
-                                    {!! Form::checkbox('embed_type', 1, false, ['id' => 'embedType', 'class' => 'md-check']) !!}
-                                    <label for="embedType">
-                                        <span class="inc"></span>
-                                        <span class="check mark-check"></span>
-                                        <span class="box mark-check"></span>
-                                        (@lang('english.PUT_TICK_AS_EMBED_TYPE'))
-                                    </label>
-                                </div>
-
-                            </div>
-                        </div> --}}
-                            <!-- END:: Embeded Type -->
-
+                            
 
 
                             <div class="form-group">

@@ -65,14 +65,14 @@ class GuardToCommanderController extends Controller
         $targetArr = $targetArr->paginate(Session::get('paginatorCount'));
 
         // load the view and pass the designation index
-        return view('GuardToCommander.index')->with(compact('targetArr', 'qpArr', 'guardList'));
+        return view('guardToCommander.index')->with(compact('targetArr', 'qpArr', 'guardList'));
     }
 
     public function create(Request $request)
     {
         $qpArr = $request->all();
         $guardList = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
-        return view('GuardToCommander.create')->with(compact('qpArr', 'guardList'));
+        return view('guardToCommander.create')->with(compact('qpArr', 'guardList'));
     }
 
     public function edit(Request $request, GuardToCommander $guard_to_commander)
@@ -85,7 +85,7 @@ class GuardToCommanderController extends Controller
 
         $guardList = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
 
-        return view('GuardToCommander.edit')->with(compact('qpArr', 'guardList', 'guard_to_commander'));
+        return view('guardToCommander.edit')->with(compact('qpArr', 'guardList', 'guard_to_commander'));
     }
 
     public function destroy(Request $request, GuardToCommander $guard_to_commander)
@@ -101,17 +101,17 @@ class GuardToCommanderController extends Controller
             $dependentData = $namespacedModel::where($key, $guard_to_commander->id)->first();
             if (!empty($dependentData)) {
                 Session::flash('error', __('english.COULD_NOT_DELETE_DATA_HAS_RELATION_WITH_MODEL') . $model);
-                return redirect('guard-to-commandar');
+                return redirect('guard-to-commander');
             }
         }
 
         if ($guard_to_commander->delete()) {
 
             Session::flash('error', 'Data ' . trans('english.HAS_BEEN_DELETED_SUCCESSFULLY'));
-            return Redirect::to('guard-to-commandar' . $pageNumber);
+            return Redirect::to('guard-to-commander' . $pageNumber);
         } else {
             Session::flash('error', 'Data ' . trans('english.COULD_NOT_BE_DELETED'));
-            return Redirect::to('guard-to-commandar' . $pageNumber);
+            return Redirect::to('guard-to-commander' . $pageNumber);
         }
     }
 

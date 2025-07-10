@@ -189,6 +189,7 @@ class MembersApiController extends Controller
 
     public function verifyAnsar(Request $request)
     {
+
         $deviceId = $request->device_id;
         $guard = Guard::with('assignedDevice')->find($request->guard_id);
 
@@ -199,7 +200,8 @@ class MembersApiController extends Controller
         $assignedDeviceId = $guard->assignedDevice?->device_id;
 
         if ($assignedDeviceId == $deviceId) {
-            $commander = GuardToCommander::where('member_id', $request->ansar_id)->first();
+            $commander = GuardToCommander::with('member')->where('member_id', $request->commander_id)->first();
+
             $member = $commander->member;
             $memberDetails = [
                 'ansar_vdp_id'       => $member?->ansar_id ?? $member?->vdp_id ?? null,
@@ -214,13 +216,13 @@ class MembersApiController extends Controller
             if ($commander) {
                 return response()->json([
                     'status' => true,
-                    'message' => 'Ansar verification successful.',
+                    'message' => 'Member verification successful.',
                     'data' => $memberDetails
                 ], 200);
             } else {
                 return response()->json([
                     'status' => false,
-                    'message' => 'Ansar verification failed.',
+                    'message' => 'This member not found in Guard.',
                     'data' => []
                 ], 403);
             }

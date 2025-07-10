@@ -80,7 +80,7 @@
                             <button class="btn btn-circle green send-password-btn" type="button">
                                 <i class="fa fa-check"></i> @lang('english.UPDATE')
                             </button>
-                            <a href="{{ URL::to('/guard-to-commandar' . Helper::queryPageStr($qpArr)) }}"
+                            <a href="{{ URL::to('/guard-to-commander' . Helper::queryPageStr($qpArr)) }}"
                                 class="btn btn-circle btn-outline grey-salsa">@lang('english.CANCEL')</a>
                         </div>
                     </div>
