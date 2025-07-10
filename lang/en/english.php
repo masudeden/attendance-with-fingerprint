@@ -1712,4 +1712,5 @@ return array(
     'PROJECT_NOT_AVAILABLE' =>  'Project Not Available!',
     'ALL_MEMBERS_ATTENDANCE' =>  'All Members Attendance',
     'STATISTICS' =>  'Statistics',
+    'GUARD_WISE_MEMBER_LIST' => 'Guard Wise Member List',
 );

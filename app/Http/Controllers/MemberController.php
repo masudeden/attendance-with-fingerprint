@@ -78,7 +78,6 @@ class MemberController extends Controller
         $targetArr = $memberArr->paginate(Session::get('paginatorCount'));
 
         $data['projectList'] = Project::orderBy('order', 'asc')->pluck('title', 'id')->prepend(__('english.SELECT_PROJECT_OPT'), '')->toArray();
-        $data['typeList'] = MemberType::orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.SELECT_MEMBER_TYPE_OPT'), '')->toArray();
         $data['groupList'] = MemberGroup::orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.SELECT_MEMBER_GROUP_OPT'), '')->toArray();
         $data['attendanceTypeList'] = AttendanceType::orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.SELECT_ATTENDANCE_TYPE_OPT'), '')->toArray();
 
@@ -92,7 +91,6 @@ class MemberController extends Controller
     public function create(Request $request)
     {
         $data['projectList'] = Project::status('1')->orderBy('order', 'asc')->pluck('title', 'id')->toArray();
-        $data['typeList'] = MemberType::status('1')->orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.SELECT_MEMBER_TYPE_OPT'), '')->toArray();
         $data['groupList'] = MemberGroup::status('1')->orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.SELECT_MEMBER_GROUP_OPT'), '')->toArray();
         $data['attendanceTypeList'] = AttendanceType::status('1')->orderBy('order', 'asc')->pluck('name', 'id')->toArray();
 

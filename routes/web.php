@@ -212,11 +212,13 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
     Route::post('device-bind/send-otp', [DeviceBindingController::class, 'sendOtp'])->name('device-bind.sendOtp');
     Route::post('device-bind/otp-verify', [DeviceBindingController::class, 'otpVerify'])->name('device-bind.otpVerify');
     Route::post('device-bind/assign-commander', [DeviceBindingController::class, 'assignCommander'])->name('device-bind.assignCommander');
+    Route::post('device-bind/resend-otp', [DeviceBindingController::class, 'otpResend'])->name('device-bind.otpResend');
 
     // Assign Commandar
     Route::resource('guard-to-commander', GuardToCommanderController::class);
     Route::post('guard-to-commander/send-password', [GuardToCommanderController::class, 'sendPassword'])->name('guard-to-commander.sendPassword');
-    Route::post('guard-to-commander/verify-ansar', [GuardToCommanderController::class, 'verifyAnsar'])->name('guard-to-commander.verifyAnsar');
+    Route::post('guard-to-commander/verify-ansar', [GuardToCommanderController::class, 'verifyMember'])->name('guard-to-commander.verifyAnsar');
+    Route::post('guard-to-commander/get-member-list', [GuardToCommanderController::class, 'getMemberList'])->name('guard-to-commander.getMemberList');
 
     // Guard Wise member
     Route::get('guard-wise-member', [GuardWiseMemberController::class, 'index'])->name('guard-wise-member.index');
@@ -314,4 +316,70 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
     //****  Anasar and VDP Member Mass Upload End
 
 
+
+
+
+
+
+
+
+
+
+    Route::get('user-create', function(){
+        $users = DB::table('db_amis_tbl_user')
+                    ->leftJoin('db_amis_tbl_user_details', 'db_amis_tbl_user.id', 'db_amis_tbl_user_details.user_id')
+                    ->leftJoin('db_amis_tbl_user_info_for_otp_sms', 'db_amis_tbl_user.id', 'db_amis_tbl_user_info_for_otp_sms.user_id')
+                    ->get(['db_amis_tbl_user.user_name', 'db_amis_tbl_user.password',
+                        'db_amis_tbl_user.division_id', 'db_amis_tbl_user.district_id',
+                        'db_amis_tbl_user_info_for_otp_sms.first_name', 'db_amis_tbl_user_info_for_otp_sms.last_name',
+                        'db_amis_tbl_user_info_for_otp_sms.mobile_no', 'db_amis_tbl_user_info_for_otp_sms.email']);
+
+        // dd($users);
+
+        DB::transaction(function() use($users){
+
+            foreach($users as $user){
+                $memberId = DB::table('members')->insertGetId([
+                    'username' => $user->user_name,
+                    'password' => $user->password,
+                    'name_bn' => "$user->first_name $user->last_name",
+                    'name_en' => "$user->first_name $user->last_name",
+                    'mobile_no' => $user->mobile_no,
+                    'status' => '1',
+    
+                    'created_at' => now(),
+                    'created_by' => null,
+                    'updated_at' => now(),
+                    'updated_by' => null,
+                ]);
+                DB::table('member_address_info')->insert([
+                    'member_id' => $memberId,
+                    'division_id' => $user->division_id,
+                    'district_id' => $user->district_id,
+
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+                DB::table('member_others_info')->insert([
+                    'member_id' => $memberId,
+                    'email' => $user->email,
+
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+                DB::table('member_to_projects')->insert([
+                    'member_id' => $memberId,
+                    'project_id' => 1,
+
+                    'created_at' => now(),
+                    'created_by' => null,
+                    'updated_at' => now(),
+                    'updated_by' => null,
+                ]);
+            }
+
+        });
+
+        echo 'SUCCESS';
+    });
 });

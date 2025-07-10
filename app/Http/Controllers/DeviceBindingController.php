@@ -273,6 +273,38 @@ class DeviceBindingController extends Controller
         }
     }
 
+    public function otpResend(Request $request)
+    {
+        //otp resend process start
+        $otp = rand(123456, 999999);
+
+        // Retrieve the current session data
+        $otpInfo = $request->session()->get('otp_info', []);
+
+        // Check if 'mobile_no' exists in the session data
+        $mobileNumber = $otpInfo['mobile_no'] ?? null;
+
+        if (!$mobileNumber) {
+            // Handle the case where 'mobile_no' is not set
+            return Response::json(array('heading' => 'Error', 'message' => __('english.MOBILE_NUMBER_NOT_FOUND')), 401);
+        }
+
+        $otpMessage = __('english.OTP_MESSAGE', ['otp' => $otp]);
+        $smsData = [
+            'mobile_no' => $mobileNumber,
+            'message' => $otpMessage,
+        ];
+
+        // Update only the 'otp' and 'otp_created_at' field
+        $stepOneInfo['otp'] = $otp;
+        $stepOneInfo['otp_created_at'] = now(); // Store the current timestamp
+
+        // Save the updated array back to the session
+        $request->session()->put('otp_info', $otpInfo);
+
+        return Helper::sendSms($smsData);
+    }
+
     public function edit(Request $request, AssignDeviceToGuard $deviceBinding)
     {
         $qpArr = $request->all();
