@@ -67,8 +67,6 @@
                                 <th class="vcenter">@lang('english.PROJECT_URL')</th>
                                 <th class="vcenter">@lang('english.LOGIN_URL')</th>
                                 <th class="vcenter">@lang('english.LOGIN_GUARD')</th>
-                                <th class="vcenter">@lang('english.TABLE')</th>
-                                <th class="vcenter">@lang('english.COLUMN')</th>
                                 <th class="vcenter text-center" style="width:100px">@lang('english.ORDER')</th>
                                 <th class="vcenter">@lang('english.STATUS')</th>
                                 @if (Helper::isPermissionExists('project.edit') || Helper::isPermissionExists('project.destroy'))
@@ -98,8 +96,6 @@
                                         <td class="text-center vcenter">{{ $target->project_url ?? '' }}</td>
                                         <td class="text-center vcenter">{{ $target->login_url ?? '' }}</td>
                                         <td class="text-center vcenter">{{ $target->login_guard ?? '' }}</td>
-                                        <td class="text-center vcenter">{{ $target->table_name ?? '' }}</td>
-                                        <td class="text-center vcenter">{{ $target->username_column ?? '' }}</td>
                                         <td class="text-center vcenter">{{ $target->order }}</td>
                                         <td class="text-center vcenter">
                                             @if ($target->status == '1')

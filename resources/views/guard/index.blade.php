@@ -119,14 +119,14 @@
                                                         <div class='text-center'>
                                                             {{ Form::open(['route' => ['guard.destroy', $value->id], 'method' => 'DELETE', 'id' => 'delete']) }}
                                                             {!! Form::hidden('filter', Helper::queryPageStr($qpArr)) !!}
-                                                            @if (Helper::isPermissionExists('guard.edit'))
+                                                            {{-- @if (Helper::isPermissionExists('guard.edit'))
                                                                 <a class='btn btn-primary btn-xs tooltips'
                                                                     data-placement="top"
                                                                     data-original-title="Edit"
                                                                     href="{{ URL::to('guard/' . $value->id . '/edit' . Helper::queryPageStr($qpArr)) }}">
                                                                     <i class='fa fa-edit'></i>
                                                                 </a>
-                                                            @endif
+                                                            @endif --}}
                                                             @if (Helper::isPermissionExists('guard.destroy'))
                                                                 <button
                                                                     class="btn btn-danger btn-xs tooltips"

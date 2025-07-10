@@ -33,20 +33,16 @@
         <div class="row user-details-container">
             <div class="col-md-5 modal-label-title">
                 <p><span>@lang('english.NAME')</span>:
-                    {{ !empty($data->name) ? $data->name : 'N/A' }}</p>
+                    {{ !empty($data->name_en) ? $data->name_en : 'N/A' }}</p>
 
                 <p><span>@lang('english.MEMBER_GROUP')</span>:
                     {{ isset($data->memberGroup) ? $data->memberGroup->name : 'N/A' }}
                 </p>
 
-                <p><span>@lang('english.MEMBER_TYPE')</span>:
-                    {{ isset($data->memberType) ? $data->memberType->name : 'N/A' }}
-                </p>
-
                 <p><span>@lang('english.MOBILE_NO')</span>:
-                    {{ !empty($data->phone_no) ? $data->phone_no : 'N/A' }}</p>
+                    {{ !empty($data->mobile_no) ? $data->mobile_no : 'N/A' }}</p>
                 <p><span>@lang('english.OTP') @lang('english.MOBILE_NO')</span>:
-                    {{ !empty($data->otp_mobile_number) ? $data->otp_mobile_number : 'N/A' }}</p>
+                    {{ !empty($data->mobile_no) ? $data->mobile_no : 'N/A' }}</p>
 
 
             </div>
