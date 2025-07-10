@@ -26,6 +26,7 @@ use App\Http\Controllers\GuardWiseMemberController;
 use App\Http\Controllers\ImportantLinksController;
 use App\Http\Controllers\LoginReportController;
 use App\Http\Controllers\LogReportController;
+use App\Http\Controllers\MassUploadMemberController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\MemberGroupPermissionController;
 use App\Http\Controllers\OtpLimitController;
@@ -68,7 +69,7 @@ Route::post('member-otp-verification-and-reset-pass', [FrontendAuthController::c
 Route::post('member-reset-password', [FrontendAuthController::class, 'resetPassword'])->name('members.resetPassword');
 
 Route::group(['middleware' => ['auth:members', 'memberGroupPermissionCheck']], function () {
-// Route::middleware('auth:members')->group(function () {
+    // Route::middleware('auth:members')->group(function () {
     // Logout
     // Route::get('members-logout', [FrontendAuthController::class, 'logout'])->name('members.logout');
     Route::get('members-logout-self', [FrontendAuthController::class, 'logoutSelf'])->name('members.logoutSelf');
@@ -302,4 +303,15 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
     Route::post('date-wise-traffic-report/filter', [DateWiseTrafficReportController::class, 'filter'])->name('date-wise-traffic-report.filter');
     Route::post('date-wise-traffic-report/getUniqueVisitDetails', [DateWiseTrafficReportController::class, 'getUniqueVisitDetails'])->name('date-wise-traffic-report.getUniqueVisitDetails');
     Route::post('date-wise-traffic-report/getMorePage', [DateWiseTrafficReportController::class, 'getMorePage'])->name('date-wise-traffic-report.getMorePage');
+
+
+    //****  Anasar and VDP Member Mass Upload Start
+    Route::get('mass-upload-member', [MassUploadMemberController::class, 'index'])->name('mass-upload-member.index');
+    Route::post('mass-upload-member/all', [MassUploadMemberController::class, 'importAllMembers'])->name('mass-upload-member.importAllMembers');
+    Route::get('mass-upload-member/show-imported-member', [MassUploadMemberController::class, 'showImportedMember'])->name('mass-upload-member.show-imported-member');
+    Route::post('mass-upload-member/save-imported-member', [MassUploadMemberController::class, 'saveImportedMember'])->name('mass-upload-member.save-imported-member');
+    Route::post('mass-upload-member/show-error-member', [MassUploadMemberController::class, 'showErrorMember'])->name('mass-upload-member.show-error-member');
+    //****  Anasar and VDP Member Mass Upload End
+
+
 });

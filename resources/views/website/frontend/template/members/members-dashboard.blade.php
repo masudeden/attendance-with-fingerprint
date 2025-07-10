@@ -13,10 +13,9 @@
                             <span>Attendance</span><br>
                             <label>{{ now()->format('F j, Y') }}</label>
                         </div>
-                        
+
                         <div class="icon" style="margin-left: 15px">
-                            <img src="{{ asset('public/img/dashboard/calender.png') }}"
-                                alt="Calender Image">
+                            <img src="{{ asset('public/img/dashboard/calender.png') }}" alt="Calender Image">
                         </div>
                     </div>
                 </div>
@@ -26,12 +25,12 @@
         <div class="row">
             <div class="col-md-12">
 
-                <div class="portlet light dashboard-light ">
-                    <div class="title">
-                        <span>Ansar & VDP All Projects</span>
-                    </div>
+                @if (Helper::isMemberGroupPermissionExists('members.ssoLaunch'))
+                    <div class="portlet light dashboard-light ">
+                        <div class="title">
+                            <span>Ansar & VDP All Projects</span>
+                        </div>
 
-                    @if (Helper::isMemberGroupPermissionExists('members.ssoLaunch'))
                         <div class="text-center row justify-content-center">
                             @if (!$projects->isEmpty())
                                 @php
@@ -77,9 +76,9 @@
                                 <span>@lang('bangla.PROJECT_NOT_AVAILABLE')</span>
                             @endif
                         </div>
-                    @endif
 
-                </div>
+                    </div>
+                @endif
             </div>
         </div>
 
@@ -109,8 +108,7 @@
     </div>
 
 
-    <link href="{{ asset('public/assets/pages/css/profile.min.css') }}" rel="stylesheet"
-        type="text/css" />
+    <link href="{{ asset('public/assets/pages/css/profile.min.css') }}" rel="stylesheet" type="text/css" />
     <script src="{{ asset('public/js/apexchart.js') }}"></script>
     <script src="{{ asset('public/js/snap.svg-min.js') }}" type="text/javascript"></script>
 
