@@ -44,7 +44,7 @@ class GuardController extends Controller
             ->orderBy('order', 'asc')
             ->get()
             ->mapWithKeys(function ($upazila) {
-                return [$upazila->id => $upazila->name . ' > ' . ($upazila->district->name ?? null) . ' > ' . ($upazila->district->range->name ?? null) . ' > ' . ($upazila->district->range->division->name ?? null)];
+                return [$upazila->id => $upazila->name . ' > ' . ($upazila->district->name ?? null) . ' > ' . ($upazila->district->range->division->name ?? null)];
             })
             ->prepend(__('english.SELECT_UPAZILA_OPT'), '')
             ->toArray();
@@ -69,7 +69,12 @@ class GuardController extends Controller
             'name' => 'Name',
             'upazila_id' => 'Upazila',
         ];
-        $message = [];
+
+        $message = [
+            'upazila_id.required'  => 'Please select an upazila.',
+            'name.required'  => 'Please enter a name.'
+        ];
+
         $validator = Validator::make($request->all(), $rules, $message, $attributes);
 
         if ($validator->fails()) {
@@ -130,44 +135,50 @@ class GuardController extends Controller
         $qpArr = $request->all();
         $pageNumber = $qpArr['filter'];
         $presentOrder = $guard->order;
+
         // validate
         $rules = array(
+            'upazila_id' => 'required',
             'name' => 'required',
-            'code' => 'required|unique:designations,code,' . $guard->id,
-            'order' => 'required',
+            'address' => 'nullable',
+            'contact_no' => 'nullable',
+            'status' => 'required'
         );
+
         $attributes = [
             'name' => 'Name',
-            'code' => 'Code',
-            'order' => 'Order',
+            'upazila_id' => 'Upazila',
         ];
-        $message = [];
+
+        $message = [
+            'upazila_id.required'  => 'Please select an upazila.',
+            'name.required'  => 'Please enter a name.'
+        ];
+
         $validator = Validator::make($request->all(), $rules, $message, $attributes);
 
         if ($validator->fails()) {
-            return Redirect::to('designation/' . $designation->id . '/edit')
+            return Redirect::to('guard/' . $guard->id . '/edit')
                 ->withErrors($validator)
                 ->withInput($request->all());
         }
         // Store the validated data
         $validatedData = $validator->validated(); // Get the validated data
-        $trainingDesignation = isset($request->training_designation) ? 2 : 1;
-        $validatedData['training_designation'] = $trainingDesignation;
 
         // Merge all request data (validated data + invalidated fields)
         $validatedData = array_merge($request->all(), $validatedData);
 
-        $designation->update($validatedData);
+        $guard->update($validatedData);
 
-        if ($designation) {
+        if ($guard) {
             if ($request->order != $presentOrder) {
-                Helper::updateOrder($this->controller, $request->order, $designation->id, $presentOrder);
+                Helper::updateOrder($this->controller, $request->order, $guard->id, $presentOrder);
             }
             Session::flash('success',  $request->name . trans('english.HAS_BEEN_UPDATED_SUCCESSFULLY'));
-            return Redirect::to('designation' . $pageNumber);
+            return Redirect::to('guard' . $pageNumber);
         } else {
             Session::flash('error',  $request->name . trans('english.COULD_NOT_BE_UPDATED'));
-            return Redirect::to('designation/' . $designation->id . '/edit' . $pageNumber);
+            return Redirect::to('guard/' . $guard->id . '/edit' . $pageNumber);
         }
     }
 

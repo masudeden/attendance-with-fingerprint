@@ -32,3 +32,14 @@ ALTER TABLE `members`
 	DROP COLUMN `updated_at`;
 ALTER TABLE `members`
 	DROP COLUMN `project_id`;
+
+ALTER TABLE `guards`
+	CHANGE COLUMN `created_at` `created_at` TIMESTAMP NULL DEFAULT NULL AFTER `withdrew_date`,
+	CHANGE COLUMN `updated_at` `updated_at` TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP AFTER `created_at`;
+ALTER TABLE `guards`
+	ADD COLUMN `created_by` INT NULL DEFAULT NULL AFTER `created_at`,
+	CHANGE COLUMN `updated_at` `updated_at` TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP AFTER `created_by`,
+	ADD COLUMN `updated_by` INT NULL DEFAULT NULL AFTER `updated_at`;
+ALTER TABLE `guards`
+	CHANGE COLUMN `status` `status` TINYINT(1) NULL DEFAULT '0' COMMENT '\'1\' = Active, \'0\' = Inactive' AFTER `contact_no`;
+

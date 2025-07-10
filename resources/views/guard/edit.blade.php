@@ -67,11 +67,11 @@
                                         <div class="form-group">
                                             <label
                                                 class="col-md-4 control-label">{{ trans('english.STATUS') }}
-                                                :</label>
+                                                :<span class="required"> *</span></label>
                                             <div class="col-md-8">
                                                 {!! Form::select(
                                                     'status',
-                                                    ['1' => __('english.ACTIVE'), '2' => __('english.INACTIVE')],
+                                                    ['1' => __('english.ACTIVE'), '0' => __('english.INACTIVE')],
                                                     '1',
                                                     [
                                                         'class' => 'form-control js-source-states',
