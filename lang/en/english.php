@@ -1713,4 +1713,5 @@ return array(
     'ALL_MEMBERS_ATTENDANCE' =>  'All Members Attendance',
     'STATISTICS' =>  'Statistics',
     'GUARD_WISE_MEMBER_LIST' => 'Guard Wise Member List',
+    'NO_PERMISSIONS_ASSIGNED' => 'No permission assigned',
 );

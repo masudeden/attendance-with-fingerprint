@@ -6,6 +6,7 @@ use App\Models\Member;
 use App\Models\MemberToProject;
 use App\Models\Project;
 use App\Services\OtpService;
+use Helper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -247,6 +248,18 @@ class FrontendAuthController extends Controller
             Session::flash('error',  $request->error);
         }
 
-        return view('website.frontend.template.members.members-dashboard', compact('projects'));
+
+
+        $lastSevenDays = [];
+
+        for ($i = 6; $i >= 0; $i--) {
+            $date = date('Y-m-d', strtotime("-$i days"));
+            $lastSevenDays[] = [
+                'value' => $date,
+                'name' => Helper::formatDateWithSuffix($date),
+            ];
+        }
+
+        return view('website.frontend.template.members.members-dashboard', compact('projects', 'lastSevenDays'));
     }
 }

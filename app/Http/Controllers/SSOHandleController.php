@@ -59,7 +59,7 @@ class SSOHandleController extends Controller
         //JWT token payload
         $payload = [
             'iss' => URL::to('/'), // issuer
-            'aud' => $project->login_url, // audience (the project URL)
+            'aud' => $project->project_url, // audience (the project URL)
             'iat' => now()->timestamp, // token creation time
             'exp' => now()->addMinutes(10)->timestamp, // token expiration time
             // 'exp' => now()->addSeconds(10)->timestamp, // token expiration time
@@ -186,7 +186,7 @@ class SSOHandleController extends Controller
             ], 400);
         }
 
-        $member = Member::where('username', $username)->first();
+        $member = DB::table('members')->where('username', $username)->first();
         if (empty($member)) {
             return response()->json([
                 'status' => false,
@@ -221,13 +221,6 @@ class SSOHandleController extends Controller
                 'jti' => bin2hex(random_bytes(16)),
                 'action' => 'logout',
                 'sub' => $member->username,
-
-                // 'table_name' => $project->table_name,
-                // 'username_column' => $project->username_column,
-                // 'username' => $member->username,
-                // 'status_check' => $project->status_check ?? 'no',
-                // 'status_column' => $project->status_column ?? 'status',
-                // 'status_value' => $project->status_value ?? '1',
 
                 'guard' => $project->login_guard ?? 'web',
                 'logout_param' => $request->logout_mode ?? '',

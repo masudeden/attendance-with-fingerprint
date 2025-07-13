@@ -59,10 +59,7 @@ class Member extends Authenticatable
     {
         return $query->where('attendance_type_id', $attendanceTypeId);
     }
-    public function scopeSearchAvailableForAttendance($query, $availableForAttendance)
-    {
-        return $query->where('available_for_attendance', $availableForAttendance);
-    }
+
     public function scopeStatus($query, $status)
     {
         return $query->where('status', $status);

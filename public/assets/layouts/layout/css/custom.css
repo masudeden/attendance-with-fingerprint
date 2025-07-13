@@ -5931,7 +5931,7 @@ button#commanderAssign {
 .total-in-block .title {
     font-size: 14px;
     font-weight: 600;
-    margin: 12px;
+    margin: 10px 5px 5px 5px;
     color: #000;
 }
 
@@ -5941,7 +5941,7 @@ button#commanderAssign {
 .total-in-block .count {
     font-weight: 700;
     font-size: 30px;
-    margin: 10px;
+    margin: 0px;
 }
 
 .checked-in-block .count {
@@ -5991,36 +5991,37 @@ button#commanderAssign {
 }
 
 .others-cart .others-content.guard_devices_check_in {
-    margin: 10px;
+    margin: 10px 10px 10px 10px;
     background: #50D3D3 !important;
-    border-radius: 6px !important;
+    border-radius: 6px !important;height: 85px;
 }
 
 .others-cart .others-content.individual_devices {
-    margin: 10px;
+    margin: 10px 10px 10px 10px;
     background: #529DD1 !important;
-    border-radius: 6px !important;
+    border-radius: 6px !important;height: 85px;
 }
 
 .others-cart .others-content.active_devices {
-    margin: 10px;
+    margin: 10px 10px 10px 10px;
     background: #52D18F !important;
-    border-radius: 6px !important;
+    border-radius: 6px !important;height: 85px;
 }
 
 .others-cart .others-content.inactive_devices {
-    margin: 10px;
+    margin: 10px 10px 10px 10px;
     background: #A9D152 !important;
-    border-radius: 6px !important;
+    border-radius: 6px !important;height: 85px;
 }
 
 .others-cart .others-content .title {
     color: #fff !important;
     background: transparent !important;
     text-align: left !important;
-    font-size: 14px !important;
+    font-size: 12px !important;
     font-weight: 400;
-    margin: 0px;
+    margin: 10px auto;
+    /* padding: 5px; */
 }
 
 .av-all-projects,
@@ -6037,4 +6038,55 @@ button#commanderAssign {
     font-weight: 700;
     color: #000;
     margin-left: 10px !important;
+}
+.others-cart-line-1,
+.others-cart-line-2 {
+    display: flex;
+    /* flex-wrap: wrap;
+    gap: 15px; */
+    /* margin-bottom: 15px; */
+}
+
+.others-cart-left,
+.others-cart-right {
+    flex: 1 1 48%;
+}
+
+.others-content {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    /* padding: 10px 15px; */
+    border-radius: 8px;
+    background: #fff;
+}
+
+.others-content .icon {
+    flex: 0 0 40%;
+    max-width: 40%;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.others-content .icon img {
+    max-width: 100%;
+    height: auto;
+}
+
+.others-content .title {
+    flex: 0 0 60%;
+    max-width: 60%;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+    padding-left: 10px;
+}
+
+/* ✅ Responsive for mobile */
+@media (max-width: 767.98px) {
+    .others-cart-left,
+    .others-cart-right {
+        flex: 1 1 100%;
+    }
 }

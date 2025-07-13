@@ -7,10 +7,10 @@
 
         <div class="row">
             <div class="col-md-12">
-                <div class="portlet light dashboard-light ">
+                <div class="portlet light dashboard-light">
 
                     <!--User Info Start-->
-                    <div class="row top-card-box">
+                    <div class="row top-card-box" style="padding-top: 10px">
                         <div class="col-md-3">
                             <div class="profile-userpic">
                                 @if (isset($userInfoArr->photo))
@@ -79,7 +79,7 @@
 
                     <!--Dashboard Admin Configure Card START-->
                     @if (Helper::isPermissionExists('dashboard.card'))
-                        <div class="row top-card-box">
+                        <div class="row top-card-box"  style="margin: 20px; padding-bottom:20px">
                             <div class="row margin-top-20">
                                 <div class="col-md-12 margin-top-10">
 
@@ -259,8 +259,6 @@
                                     @endif
                                 </div>
                             </div>
-
-
                         </div>
                     @endif
                     <!--Dashboard Admin Configure Card END-->

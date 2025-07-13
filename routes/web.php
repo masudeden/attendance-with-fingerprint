@@ -28,6 +28,7 @@ use App\Http\Controllers\LoginReportController;
 use App\Http\Controllers\LogReportController;
 use App\Http\Controllers\MassUploadMemberController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\MemberGroupController;
 use App\Http\Controllers\MemberGroupPermissionController;
 use App\Http\Controllers\OtpLimitController;
 use App\Http\Controllers\PageWiseTrafficReportController;
@@ -245,6 +246,8 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
 
     Route::resource('project', ProjectController::class);
 
+    Route::resource('memberGroup', MemberGroupController::class);
+
     Route::resource('member', MemberController::class);
     Route::post('member/updateMember', [MemberController::class, 'updateMember'])->name('member.updateMember');
     Route::get('member/activate/{id}/{param?}', [MemberController::class, 'active'])->name('member.statusChange');
@@ -315,71 +318,4 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
     Route::post('mass-upload-member/show-error-member', [MassUploadMemberController::class, 'showErrorMember'])->name('mass-upload-member.show-error-member');
     //****  Anasar and VDP Member Mass Upload End
 
-
-
-
-
-
-
-
-
-
-
-    Route::get('user-create', function(){
-        $users = DB::table('db_amis_tbl_user')
-                    ->leftJoin('db_amis_tbl_user_details', 'db_amis_tbl_user.id', 'db_amis_tbl_user_details.user_id')
-                    ->leftJoin('db_amis_tbl_user_info_for_otp_sms', 'db_amis_tbl_user.id', 'db_amis_tbl_user_info_for_otp_sms.user_id')
-                    ->get(['db_amis_tbl_user.user_name', 'db_amis_tbl_user.password',
-                        'db_amis_tbl_user.division_id', 'db_amis_tbl_user.district_id',
-                        'db_amis_tbl_user_info_for_otp_sms.first_name', 'db_amis_tbl_user_info_for_otp_sms.last_name',
-                        'db_amis_tbl_user_info_for_otp_sms.mobile_no', 'db_amis_tbl_user_info_for_otp_sms.email']);
-
-        // dd($users);
-
-        DB::transaction(function() use($users){
-
-            foreach($users as $user){
-                $memberId = DB::table('members')->insertGetId([
-                    'username' => $user->user_name,
-                    'password' => $user->password,
-                    'name_bn' => "$user->first_name $user->last_name",
-                    'name_en' => "$user->first_name $user->last_name",
-                    'mobile_no' => $user->mobile_no,
-                    'status' => '1',
-    
-                    'created_at' => now(),
-                    'created_by' => null,
-                    'updated_at' => now(),
-                    'updated_by' => null,
-                ]);
-                DB::table('member_address_info')->insert([
-                    'member_id' => $memberId,
-                    'division_id' => $user->division_id,
-                    'district_id' => $user->district_id,
-
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-                DB::table('member_others_info')->insert([
-                    'member_id' => $memberId,
-                    'email' => $user->email,
-
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-                DB::table('member_to_projects')->insert([
-                    'member_id' => $memberId,
-                    'project_id' => 1,
-
-                    'created_at' => now(),
-                    'created_by' => null,
-                    'updated_at' => now(),
-                    'updated_by' => null,
-                ]);
-            }
-
-        });
-
-        echo 'SUCCESS';
-    });
 });

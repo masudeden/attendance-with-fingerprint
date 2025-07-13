@@ -10,7 +10,7 @@
                 <div class="attendance-block">
                     <div class="col-md-2" style="display: flex;">
                         <div class="imformation">
-                            <span>Attendance</span><br>
+                            <span>@lang('english.ATTENDANCE')</span><br>
                             <label>{{ now()->format('F j, Y') }}</label>
                         </div>
 
@@ -67,6 +67,7 @@
                 </div>
             @endif
         </div>
+
         <div class="row">
             @if (Helper::isMemberGroupPermissionExists('dashboard.member-attendance-graph'))
                 <div class="col-md-4">
@@ -140,7 +141,7 @@
                                     </a>
                                 @endforeach
                             @else
-                                <span>@lang('english.PROJECT_NOT_AVAILABLE')</span>
+                                <span class="text-bold margin-top-20">@lang('english.PROJECT_NOT_AVAILABLE')</span>
                             @endif
                         </div>
 
@@ -154,10 +155,9 @@
                         <div class="title">
                             <span>@lang('english.ATTENDANCE_SOURCE')</span>
                         </div>
-                        <div id="" class="others-cart">
-                            <div class="row">
-
-                                <div class="col-md-6">
+                        <div class="others-cart">
+                            <div class="others-cart-line-1">
+                                <div class="others-cart-left">
                                     <div class="display-flex others-content guard_devices_check_in">
                                         <span class="icon"><img
                                                 src="{{ asset('public/img/dashboard/card/guard_devices_check_in.png') }}"
@@ -165,7 +165,7 @@
                                         <p class="title">Guard Device Check In</p>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="others-cart-right">
                                     <div class="display-flex others-content individual_devices">
                                         <span class="icon"><img
                                                 src="{{ asset('public/img/dashboard/card/individual_devices.png') }}"
@@ -174,8 +174,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6">
+                            <div class="others-cart-line-2">
+                                <div class="others-cart-left">
                                     <div class="display-flex others-content active_devices">
                                         <span class="icon"><img
                                                 src="{{ asset('public/img/dashboard/card/active_devices.png') }}"
@@ -183,7 +183,7 @@
                                         <p class="title">Active Devices</p>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="others-cart-right">
                                     <div class="display-flex others-content inactive_devices">
                                         <span class="icon"><img
                                                 src="{{ asset('public/img/dashboard/card/inactive_devices.png') }}"
@@ -192,8 +192,8 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
+
                     </div>
                 </div>
             @endif
@@ -212,11 +212,10 @@
             var attendanceStatisticsPieChart = {
                 series: [44, 55, 13, 43],
                 chart: {
-                    width: 380,
                     type: 'pie',
+                    width: '100%', // Make width responsive to container
                     events: {
                         mounted: function(chartContext) {
-                            // Automatically select "Checked In" (index 0) after chart mounts
                             setTimeout(function() {
                                 chartContext.toggleDataPointSelection(0);
                             }, 300);
@@ -234,7 +233,7 @@
                     breakpoint: 480,
                     options: {
                         chart: {
-                            width: 200
+                            width: '100%' // Avoid hardcoding small widths
                         },
                         legend: {
                             position: 'bottom'
@@ -283,9 +282,7 @@
                     colors: ['transparent']
                 },
                 xaxis: {
-                    categories: ['4th July', '5th July', '6th July', '7th July', '8th July', '9th July',
-                        '10th July'
-                    ],
+                    categories: @json(collect($lastSevenDays)->pluck('name')),
                 },
                 yaxis: {
                     title: {

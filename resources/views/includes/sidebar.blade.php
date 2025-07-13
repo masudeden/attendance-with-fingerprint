@@ -225,7 +225,12 @@ $action = Route::currentRouteAction();
 
             @php
 
-                $memberMPermissions = ['project.index', 'member.index', 'member-group-permission.index'];
+                $memberMPermissions = [
+                    'project.index',
+                    'memberGroup.index',
+                    'member.index',
+                    'member-group-permission.index',
+                ];
 
                 $hasMemberMPermissions = false;
                 foreach ($memberMPermissions as $permission) {
@@ -238,7 +243,7 @@ $action = Route::currentRouteAction();
             @endphp
 
             @if ($hasMemberMPermissions)
-                <li class="nav-item <?php echo in_array($routeName, ['project', 'member', 'member-group-permission']) ? 'start active open' : ''; ?>">
+                <li class="nav-item <?php echo in_array($routeName, ['project', 'memberGroup', 'member', 'member-group-permission']) ? 'start active open' : ''; ?>">
                     <a href="javascript:;" class="nav-link nav-toggle">
                         <i class="fa fa-user"></i>
                         <span class="title">@lang('english.MEMBER') @lang('english.MANAGEMENT')</span>
@@ -254,11 +259,20 @@ $action = Route::currentRouteAction();
                                 </a>
                             </li>
                         @endif
+                        @if (Helper::isPermissionExists('memberGroup.index'))
+                            <li class="nav-item <?php echo $routeName == 'memberGroup' ? 'start active open' : ''; ?>">
+                                <a href="{{ URL::to('memberGroup') }}" class="nav-link ">
+                                    <i class="fas fa-users"></i>
+                                    <span class="title">{{ trans('english.MEMBER_GROUP') }}</span>
+                                </a>
+                            </li>
+                        @endif
                         @if (Helper::isPermissionExists('member-group-permission.index'))
                             <li class="nav-item <?php echo $routeName == 'member-group-permission' ? 'start active open' : ''; ?>">
                                 <a href="{{ URL::to('member-group-permission') }}" class="nav-link ">
                                     <i class="fas fa-user-lock"></i>
-                                    <span class="title">{{ trans('english.MEMBER_GROUP') }} {{ trans('english.PERMISSION') }}</span>
+                                    <span class="title">{{ trans('english.MEMBER_GROUP') }}
+                                        {{ trans('english.PERMISSION') }}</span>
                                 </a>
                             </li>
                         @endif
@@ -351,14 +365,14 @@ $action = Route::currentRouteAction();
             @endif
 
 
-            @if (Helper::isPermissionExists('mass-upload-member.index'))
+            {{-- @if (Helper::isPermissionExists('mass-upload-member.index'))
                 <li class="nav-item <?php echo $routeName == 'mass-upload-member' ? 'start active open' : ''; ?>">
                     <a href="{{ URL::to('mass-upload-member') }}" class="nav-link ">
                         <i class="fas fa-user-plus"></i>
                         <span class="title">@lang('english.MEMBER_MASS_UPLOAD')</span>
                     </a>
                 </li>
-            @endif
+            @endif --}}
 
 
             @php

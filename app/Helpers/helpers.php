@@ -1146,4 +1146,33 @@ class Helper
     {
         return date("h:i A", strtotime($time));
     }
+    
+    public static function formatDateWithSuffix($dateStr)
+    {
+        $timestamp = strtotime($dateStr);
+        $day = date('j', $timestamp);
+        $month = date('F', $timestamp); // Full month name
+
+        // Get ordinal suffix
+        if ($day >= 11 && $day <= 13) {
+            $suffix = 'th';
+        } else {
+            switch ($day % 10) {
+                case 1:
+                    $suffix = 'st';
+                    break;
+                case 2:
+                    $suffix = 'nd';
+                    break;
+                case 3:
+                    $suffix = 'rd';
+                    break;
+                default:
+                    $suffix = 'th';
+                    break;
+            }
+        }
+
+        return $day . $suffix . ' ' . $month;
+    }
 }
