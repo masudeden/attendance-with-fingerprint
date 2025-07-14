@@ -25,7 +25,16 @@
                             </td>
                             <td class="vcenter">{!! $member->member->name_bn ?? null !!}
                                 @if ($member->member?->commander)
-                                    <span class="badge bg-success">Commander</span>
+                                    <span class="badge" style="background: cornflowerblue;">
+                                        Commander
+                                    </span>
+                                @endif
+
+                                @if ($member->member?->fingerPrint)
+                                    <a href="#" class="tooltips" data-placement="top"
+                                        title="Registerd Member">
+                                        <i class="fas fa-info-circle"></i>
+                                    </a>
                                 @endif
                             </td>
                             <td class="vcenter">{!! $member->member->mobile_no ?? null !!}</td>
@@ -48,6 +57,7 @@
 
 <script type="text/javascript">
     $(document).ready(function() {
+        $('.tooltips').tooltip();
         $('#dataTable').DataTable({
             // Optional settings
             paging: true,

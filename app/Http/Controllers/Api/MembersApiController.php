@@ -3,27 +3,16 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\AssignDeviceToGuard;
 use App\Models\Attendance;
 use App\Models\Guard;
-use App\Models\GuardToAnsar;
-use App\Models\GuardToCommandar;
-use App\Models\GuardToCommander;
-use App\Models\Gurad;
+use App\Models\GuardWiseMember;
 use Illuminate\Http\Request;
 use App\Models\Member;
 use App\Models\MemberFingerPrint;
-use App\Models\OtpLimit;
-use App\Models\OtpSendLog;
-use Carbon\Carbon;
 use Exception;
-use GrahamCampbell\ResultType\Success;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Response;
-use Illuminate\Support\Facades\DB;
 use Helper;
-use Illuminate\Support\Facades\Log;
 
 class MembersApiController extends Controller
 {
@@ -197,49 +186,54 @@ class MembersApiController extends Controller
             return response()->json(['status' => false, 'message' => 'Guard not found.'], 404);
         }
 
-        $assignedDeviceId = $guard->assignedDevice?->device_id;
+        try {
+            $assignedDeviceId = $guard->assignedDevice?->device_id;
 
-        if ($assignedDeviceId == $deviceId) {
-            $commander = GuardToCommander::with('member')->where('member_id', $request->commander_id)->first();
+            if ($assignedDeviceId == $deviceId) {
 
-            $member = $commander->member;
-            $memberDetails = [
-                'ansar_vdp_id'       => $member?->ansar_id ?? $member?->vdp_id ?? null,
-                'attendance_type_id' => $member?->attendance_type_id ?? null,
-                'user_id'            => $member?->username ?? null,
-                'name_en'            => $member?->name_en ?? null,
-                'name_bn'            => $member?->name_bn ?? null,
-                'nid'                => $member?->nid_no ?? null,
-                'mobile'             => $member?->mobile_no ?? null,
-            ];
+                $member = Member::where('ansar_id', $request->ansar_or_vdp_id)->orWhere('vdp_id', $request->ansar_or_vdp_id)->first();
 
-            if ($commander) {
+                if (!$member) {
+                    return response()->json([
+                        'status' => false,
+                        'message' => 'Member not found',
+                    ], 404);
+                }
+
+                $isMemberAssigned = GuardWiseMember::where('member_id', $member->id)->exists();
+
+                if (!$isMemberAssigned) {
+                    return response()->json(['status' => false, 'message' => 'This Member Not in this Guard'], 403);
+                }
+
+                $isAlreadyRegistered = MemberFingerPrint::where('member_id', $member->id)->exists();
+
+                if ($isAlreadyRegistered) {
+                    return response()->json(['status' => false, 'message' => 'Member Alerady Register'], 409);
+                }
+
                 return response()->json([
                     'status' => true,
                     'message' => 'Member verification successful.',
-                    'data' => $memberDetails
                 ], 200);
             } else {
-                return response()->json([
-                    'status' => false,
-                    'message' => 'This member not found in Guard.',
-                    'data' => []
-                ], 403);
+                return response()->json(['status' => false, 'message' => 'Device mismatch.'], 400);
             }
-        } else {
-            return response()->json(['status' => false, 'message' => 'Device mismatch.'], 400);
+        } catch (Exception $e) {
+            return response()->json([
+                'status' => false,
+                'message' => __('english.SOMETHING_WENT_WRONG')
+            ], 500);
         }
     }
 
     public function registration(Request $request)
     {
-
         $validator = Validator::make($request->all(), [
             'ansar_or_vdp_id' => 'required',
             'guard_id' => 'required',
-            'date' => 'required',
-            'created_by' => 'required',
-            'device_id' => 'required',
+            'date_time' => 'required',
+            'commander_id' => 'required',
             'finger_code' => 'required',
         ]);
 
@@ -252,20 +246,63 @@ class MembersApiController extends Controller
         }
 
         $validatedData = $validator->validated();
-        $memberId = Member::where('ansar_id', $validatedData['ansar_or_vdp_id'])->orWhere('vdp_id', $validatedData['ansar_or_vdp_id'])->value('id');
 
-        MemberFingerPrint::insert([
-            'member_id' => $memberId,
-            'guard_id' => $validatedData['guard_id'],
-            'created_by' => $validatedData['created_by'],
-            'finger_code' => $validatedData['finger_code'],
-            'device_id' => $validatedData['device_id'],
-            'date' => $validatedData['date'],
-        ]);
+        try {
+            $member = Member::where('ansar_id', $validatedData['ansar_or_vdp_id'])->orWhere('vdp_id', $validatedData['ansar_or_vdp_id'])->first();
 
-        return response()->json([
-            'status' => true,
-            'message' => 'Registration completed successfully.'
-        ], 200);
+            if (!$member) {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'Member not found',
+                ], 404);
+            }
+
+            $alreadyRegister = MemberFingerPrint::where('member_id', $member->id)->first();
+
+            if ($alreadyRegister) {
+                return response()->json(['status' => false, 'message' => 'Member Alerady Register'], 409);
+            }
+
+            MemberFingerPrint::insert([
+                'member_id' => $member->id,
+                'guard_id' => $validatedData['guard_id'],
+                'created_by' => $validatedData['commander_id'],
+                'finger_code' => $validatedData['finger_code'],
+                'date_time' => $validatedData['date_time'],
+            ]);
+
+            $memberDetails = [
+                'ansar_or_vdp_id'       => $member->ansar_id ?? $member?->vdp_id ?? null,
+                'attendance_type_id'    => $member->attendance_type_id ?? null,
+                'name_en'               => $member->name_en ?? null,
+                'name_bn'               => $member->name_bn ?? null,
+                'photo'                 => $member->photo ?? null,
+                'date_time'             => $member->fingerPrint->date_time ?? null,
+            ];
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Registration completed successfully.',
+                'data'  => $memberDetails
+            ], 200);
+        } catch (Exception $e) {
+            return response()->json([
+                'status' => false,
+                'message' => __('english.SOMETHING_WENT_WRONG')
+            ], 500);
+        }
+    }
+
+    public function fingerPrintList(Request $request)
+    {
+        $fingerPrintList = MemberFingerPrint::where('guard_id', $request->guard_id)->get();
+
+        if ($fingerPrintList) {
+            return response()->json([
+                'status' => true,
+                'message' => 'Member Finger Print List',
+                'data' => $fingerPrintList
+            ], 200);
+        }
     }
 }

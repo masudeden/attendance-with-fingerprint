@@ -34,6 +34,7 @@ class Member extends Authenticatable
     {
         if (!empty($searchText)) {
             return $query->where('name_en', 'LIKE', '%' . $searchText . '%')
+                ->orWhere('name_bn', 'LIKE', '%' . $searchText . '%')
                 ->orWhere('username', 'LIKE', '%' . $searchText . '%')
                 ->orWhere('mobile_no', 'LIKE', '%' . $searchText . '%');
         }
@@ -88,7 +89,7 @@ class Member extends Authenticatable
 
     public function memberGuard()
     {
-        return $this->hasOne(GuardWiseMember::class, 'ansar_id');
+        return $this->hasOne(GuardWiseMember::class, 'member_id');
     }
 
     public function projects()
@@ -99,5 +100,10 @@ class Member extends Authenticatable
     public function commander()
     {
         return $this->hasOne(GuardToCommander::class);
+    }
+
+    public function fingerPrint()
+    {
+        return $this->hasOne(MemberFingerPrint::class);
     }
 }

@@ -28,7 +28,7 @@
         'files' => true,
     ]) !!}
 
-    <input type="hidden" name="guard_id" value="{{ $requestData['guard_id'] }}">
+    <input type="hidden" name="guard_id" id="memberGuardId" value="{{ $requestData['guard_id'] }}">
 
     <div class="modal-body">
 
@@ -76,7 +76,7 @@
 
                 <div class="form-row form-actions">
                     <div class="col-md-12 otp-div margin-bottom-10">
-                        <button type="button" class="btn green assign-commandar"
+                        <button type="button" class="btn green assign-commander"
                             id="commanderAssign"><i class="fa fa-check"></i>
                             {!! __('english.SUBMIT') !!}
                         </button>
@@ -106,6 +106,7 @@
 <script type="text/javascript">
     $(document).on('blur', '#ansarId', function() {
         var ansarId = $(this).val();
+        var guardId = $('#memberGuardId').val();
 
         if (ansarId !== '') {
             $.ajax({
@@ -114,6 +115,7 @@
                 dataType: "json",
                 data: {
                     ansar_id: ansarId,
+                    guard_id: guardId,
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
