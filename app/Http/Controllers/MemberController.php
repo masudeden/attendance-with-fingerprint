@@ -52,7 +52,7 @@ class MemberController extends Controller
         $status = $request->status;
         $searchText = $request->search_text;;
 
-        $memberArr = Member::orderBy('member_group_id', 'asc')->orderBy('created_at', 'desc')
+        $memberArr = Member::orderBy('member_group_id', 'asc')->orderBy('created_at', 'asc')
             ->when($searchText, function ($query, $searchText) {
                 return $query->search($searchText); // Use the search scope
             })
@@ -113,7 +113,6 @@ class MemberController extends Controller
             'password_confirmation' => 'required',
             'phone_no' => 'nullable',
             'member_group_id' => 'required',
-            'member_type_id' => 'required',
             'project_id' => 'required|array',
             'available_for_attendance' => [
                 'nullable',
@@ -141,7 +140,6 @@ class MemberController extends Controller
             'username.unique' => 'That username is already taken',
             'password.complex_password' => trans('english.WEAK_PASSWORD_FOLLOW_PASSWORD_INSTRUCTION'),
             'project_id.required' => 'At least one project must be selected',
-            'member_type_id.required' => 'Member type must be selected',
             'member_group_id.required' => 'Member group must be selected',
             'attendance_type_id.required_if' => 'Attendance type must be selected',
         ];
@@ -243,7 +241,6 @@ class MemberController extends Controller
             'username' => 'required|min:2|max:45|unique:members,username,' . $user->id,
             'phone_no' => 'nullable',
             'member_group_id' => 'required',
-            'member_type_id' => 'required',
             'project_id' => 'required|array',
             'available_for_attendance' => [
                 'nullable',
@@ -271,7 +268,6 @@ class MemberController extends Controller
             'username.unique' => 'That username is already taken',
             'password.complex_password' => trans('english.WEAK_PASSWORD_FOLLOW_PASSWORD_INSTRUCTION'),
             'project_id.required' => 'At least one project must be selected',
-            'member_type_id.required' => 'Member type must be selected',
             'member_group_id.required' => 'Member group must be selected',
             'attendance_type_id.required_if' => 'Attendance type must be selected',
         ];

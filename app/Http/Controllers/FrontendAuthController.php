@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GuardWiseMember;
 use App\Models\Member;
 use App\Models\MemberToProject;
 use App\Models\Project;
 use App\Services\OtpService;
+use Carbon\Carbon;
 use Helper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -238,8 +240,9 @@ class FrontendAuthController extends Controller
     {
         $member = Auth::guard('members')->user();
 
-        $assignedProjects = MemberToProject::where('member_id', $member->id)->pluck('project_id')->toArray();
-        $projects = Project::whereIn('id', $assignedProjects)
+        $loggedMemberAssignedProjectIds = Auth::guard('members')->user()->projects->pluck('id')->toArray();
+
+        $projects = Project::whereIn('id', $loggedMemberAssignedProjectIds)
             ->where('status', '1')
             ->orderBy('order', 'asc')
             ->get();
@@ -249,17 +252,78 @@ class FrontendAuthController extends Controller
         }
 
 
+        // Base query: reusable for all counts
+        $baseQuery = GuardWiseMember::select('guard_wise_member.member_id')
+            ->join('guards', 'guards.id', '=', 'guard_wise_member.guard_id')
+            ->join('member_to_projects', 'member_to_projects.member_id', '=', 'guard_wise_member.member_id')
+            ->join('projects', 'projects.id', '=', 'member_to_projects.project_id')
+            ->where('projects.status', '1')
+            ->whereIn('member_to_projects.project_id', $loggedMemberAssignedProjectIds)
+            ->where('guards.status', '1')
+            ->where('guard_wise_member.emboded_status', 'Emboded')
+            ->distinct();
+
+        // Total active members
+        $totalMemberActive = (clone $baseQuery)->count();
+
+        // Total Checked In members
+        $totalCheckedInMember = (clone $baseQuery)
+            ->join('attendance', 'attendance.member_id', '=', 'guard_wise_member.member_id')
+            ->where('attendance.attendance_date', date('Y-m-d')) // Use today's date or pass dynamically
+            ->where('attendance.status', 'Checked In')
+            ->count();
+
+        // Total Checked Out members
+        $totalCheckedOutMember = (clone $baseQuery)
+            ->join('attendance', 'attendance.member_id', '=', 'guard_wise_member.member_id')
+            ->where('attendance.attendance_date', date('Y-m-d')) // Use today's date or pass dynamically
+            ->where('attendance.status', 'Checked Out')
+            ->count();
+
+        // dd($totalMemberActive->toSql(), $totalMemberActive->getBindings());
+        $totalOnLeaveMember = 0;
+        $totalNotCheckedInMember = $totalMemberActive - $totalCheckedInMember;
+
 
         $lastSevenDays = [];
+        $presenceData = [];
+        $absentData = [];
 
         for ($i = 6; $i >= 0; $i--) {
-            $date = date('Y-m-d', strtotime("-$i days"));
+            $date = Carbon::now()->subDays($i)->format('Y-m-d');
+            $dateLabel = Helper::formatDateWithSuffix($date);
+
             $lastSevenDays[] = [
                 'value' => $date,
-                'name' => Helper::formatDateWithSuffix($date),
+                'name' => $dateLabel,
             ];
+
+            $checkedInCount = (clone $baseQuery)
+                ->join('attendance', 'attendance.member_id', '=', 'guard_wise_member.member_id')
+                ->whereDate('attendance.attendance_date', $date)
+                ->where('attendance.status', 'Checked In')
+                ->count();
+
+            $presenceData[] = $checkedInCount;
+            $absentData[] = $totalMemberActive - $checkedInCount;
         }
 
-        return view('website.frontend.template.members.members-dashboard', compact('projects', 'lastSevenDays'));
+        // Now pass this to the chart
+        $attendanceChartData = [
+            'categories' => collect($lastSevenDays)->pluck('name'),
+            'presence' => $presenceData,
+            'absent' => $absentData,
+        ];
+
+        return view('website.frontend.template.members.members-dashboard', compact(
+            'projects',
+            'lastSevenDays',
+            'totalMemberActive',
+            'totalOnLeaveMember',
+            'totalCheckedInMember',
+            'totalCheckedOutMember',
+            'totalNotCheckedInMember',
+            'attendanceChartData',
+        ));
     }
 }
