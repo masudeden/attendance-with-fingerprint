@@ -257,9 +257,9 @@ class MembersApiController extends Controller
                 ], 404);
             }
 
-            $alreadyRegister = MemberFingerPrint::where('member_id', $member->id)->first();
+            $isAlreadyRegistered = MemberFingerPrint::where('member_id', $member->id)->exists();
 
-            if ($alreadyRegister) {
+            if ($isAlreadyRegistered) {
                 return response()->json(['status' => false, 'message' => 'Member Alerady Register'], 409);
             }
 
@@ -273,11 +273,11 @@ class MembersApiController extends Controller
 
             $memberDetails = [
                 'ansar_or_vdp_id'       => $member->ansar_id ?? $member?->vdp_id ?? null,
-                'attendance_type_id'    => $member->attendance_type_id ?? null,
                 'name_en'               => $member->name_en ?? null,
                 'name_bn'               => $member->name_bn ?? null,
                 'photo'                 => $member->photo ?? null,
                 'date_time'             => $member->fingerPrint->date_time ?? null,
+                'guard_name'            => $member->memberGuard->guards->guard_name ?? null,
             ];
 
             return response()->json([

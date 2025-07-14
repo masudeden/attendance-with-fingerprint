@@ -29,16 +29,10 @@
                                             {{ Form::select('upazila_id', $upazilaList, Request::get('upazila_id'), ['class' => 'form-control dopdownselect', 'id' => 'upazilaId']) }}
                                             <span class="help-block text-danger">
                                                 {{ $errors->first('upazila_id') }}</span>
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label
-                                            class="col-md-4 control-label">{{ trans('english.PROJECT') }}
-                                            :<span class="required"> *</span></label>
-                                        <div class="col-md-8">
-                                            {{ Form::select('project_id', $projectList, Request::get('project_id'), ['class' => 'form-control dopdownselect', 'id' => 'projectId']) }}
-                                            <span class="help-block text-danger">
-                                                {{ $errors->first('project_id') }}</span>
+                                            <div class="clearfix margin-top-10">
+                                                <span class="label label-danger">Format</span>
+                                                Upazila/Thana > District > Division
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="form-group">

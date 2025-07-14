@@ -47,3 +47,10 @@ ALTER TABLE `guards`
 	ADD COLUMN `project_id` INT NOT NULL AFTER `upazila_id`;
 
 UPDATE guards SET project_id = 1;
+
+ALTER TABLE `guards`
+	ADD COLUMN `created_by` INT NULL AFTER `is_payable`,
+	ADD COLUMN `updated_by` INT NULL AFTER `created_by`;
+
+ALTER TABLE `guards`
+	CHANGE COLUMN `is_payable` `is_payable` TINYINT NULL DEFAULT '1' AFTER `updated_by`;
