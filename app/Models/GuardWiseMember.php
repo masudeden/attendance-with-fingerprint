@@ -27,7 +27,7 @@ class GuardWiseMember extends Model
 
     public function member()
     {
-        return $this->belongsTo(Member::class, 'ansar_id');
+        return $this->belongsTo(Member::class, 'member_id');
     }
 
     public function guards()

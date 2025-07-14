@@ -293,11 +293,7 @@ class GuardToCommanderController extends Controller
 
     public function verifyMember(Request $request)
     {
-        $member = Member::with('memberGuard')
-            ->where('ansar_id', $request->ansar_id)
-            ->whereHas('memberGuard', function ($q) use ($request) {
-                $q->where('guard_id', $request->guard_id);
-            })
+        $member = Member::where('ansar_id', $request->ansar_id)
             ->first();
 
         if (!$member) {

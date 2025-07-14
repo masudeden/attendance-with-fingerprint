@@ -36,6 +36,28 @@
 
                                     <div class="form-group">
                                         <label
+                                            class="col-md-4 control-label">{{ trans('english.ANSAR_ID') }}
+                                            :</label>
+                                        <div class="col-md-8">
+                                            {{ Form::text('ansar_id', old('ansar_id'), ['id' => 'ansarId', 'class' => 'form-control', 'placeholder' => 'Enter Ansar Id']) }}
+                                            <span class="help-block text-danger">
+                                                {{ $errors->first('ansar_id') }}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label
+                                            class="col-md-4 control-label">{{ trans('english.VDP_ID') }}
+                                            :</label>
+                                        <div class="col-md-8">
+                                            {{ Form::text('vdp_id', old('vdp_id'), ['id' => 'vdpId', 'class' => 'form-control', 'placeholder' => 'Enter VDP Id']) }}
+                                            <span class="help-block text-danger">
+                                                {{ $errors->first('vdp_id') }}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label
                                             class="col-md-4 control-label">{{ trans('english.USERNAME') }}
                                             :<span class="required"> *</span></label>
                                         <div class="col-md-8">
@@ -49,19 +71,6 @@
                                                 {{ $errors->first('username') }}</span>
                                         </div>
                                     </div>
-
-                                    {{-- <div class="form-group">
-                                        <label class="col-md-4 control-label">{{ trans('english.PHONE_NUMBER') }}
-                                            :</label>
-                                        <div class="col-md-8">
-                                            <div class="input-icon">
-                                                <i class="fas fa-mobile"></i>
-                                                {{ Form::text('phone_no', old('service_no'), ['id' => 'userPhoneNumber', 'class' => 'form-control', 'placeholder' => 'Enter Phone Number']) }}
-                                            </div>
-                                            <span class="help-block text-danger">
-                                                {{ $errors->first('phone_no') }}</span>
-                                        </div>
-                                    </div> --}}
 
                                     <div class="form-group">
                                         <label
@@ -133,6 +142,19 @@
 
                                 <div class="col-md-6">
                                     <div class="form-group">
+                                        <label
+                                            class="col-md-3 control-label">{{ trans('english.MOBILE_NO') }}
+                                            : <span class="required"> *</span></label>
+                                        <div class="col-md-8">
+                                            <div class="input-icon">
+                                                <i class="fas fa-mobile"></i>
+                                                {{ Form::text('mobile_no', old('mobile_no'), ['id' => 'mobileNo', 'class' => 'form-control', 'placeholder' => 'Enter Mobile Number']) }}
+                                            </div>
+                                            <span class="help-block text-danger">
+                                                {{ $errors->first('mobile_no') }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
                                         <label class="control-label col-md-3"
                                             for="memberGroupId">@lang('english.GROUP') :<span
                                                 class="text-danger"> *</span></label>
@@ -162,50 +184,29 @@
                                                 class="text-danger">{{ $errors->first('project_id') }}</span>
                                         </div>
                                     </div>
-
-                                    <div class="publice-user">
-                                        <div class="form-group">
-                                            <label class="control-label col-md-4"
-                                                for="availableForAttendance">@lang('english.AVAILABLE_FOR_ATTENDANCE')
-                                                :<span class="text-danger">* </span></label>
-                                            <div class="col-md-4">
-                                                <div class="md-checkbox has-success"
-                                                    style="margin: 0 15px">
-                                                    <input type="hidden"
-                                                        name="available_for_attendance" value="2">
-                                                    {!! Form::checkbox(
-                                                        'available_for_attendance',
-                                                        '1',
-                                                        $member->available_for_attendance == '1' ? true : false,
-                                                        [
-                                                            'id' => 'availableForAttendance',
-                                                            'class' => 'md-check',
-                                                        ],
-                                                    ) !!}
-                                                    <label for="availableForAttendance">
-                                                        <span class="inc"></span>
-                                                        <span class="check mark-caheck"></span>
-                                                        <span class="box mark-caheck"></span>
-                                                    </label>
-                                                    <span class="text-bold">(Uncheck for No)</span>
-                                                </div>
-                                            </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3"
+                                            for="guardId">@lang('english.GUARD_LIST') :</label>
+                                        <div class="col-md-8">
+                                            {!! Form::select('guard_id', $guardList, old('guard_id'), [
+                                                'class' => 'form-control dopdownselect',
+                                                'id' => 'guardId',
+                                            ]) !!}
+                                            <span
+                                                class="text-danger">{{ $errors->first('guard_id') }}</span>
                                         </div>
-
-                                        <div id="attendanceTypeDisplay">
-                                            <div class="form-group">
-                                                <label class="control-label col-md-3"
-                                                    for="attendanceTypeId',">@lang('english.ATTENDANCE_TYPE')
-                                                    :<span class="text-danger"> *</span></label>
-                                                <div class="col-md-8">
-                                                    {!! Form::select('attendance_type_id', $attendanceTypeList, null, [
-                                                        'class' => 'form-control dopdownselect',
-                                                        'id' => 'attendanceTypeId',
-                                                    ]) !!}
-                                                    <span
-                                                        class="text-danger">{{ $errors->first('attendance_type_id') }}</span>
-                                                </div>
-                                            </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3"
+                                            for="attendanceTypeId',">@lang('english.ATTENDANCE_TYPE')
+                                            :<span class="text-danger"> *</span></label>
+                                        <div class="col-md-8">
+                                            {!! Form::select('attendance_type_id', $attendanceTypeList, null, [
+                                                'class' => 'form-control dopdownselect',
+                                                'id' => 'attendanceTypeId',
+                                            ]) !!}
+                                            <span
+                                                class="text-danger">{{ $errors->first('attendance_type_id') }}</span>
                                         </div>
                                     </div>
                                 </div>

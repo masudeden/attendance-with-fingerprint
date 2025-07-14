@@ -3,16 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Models\AttendanceType;
+use App\Models\Guard;
+use App\Models\GuardWiseMember;
 use App\Models\Member;
 use App\Models\MemberGroup;
 use App\Models\MemberToProject;
 use App\Models\MemberOtpMobileNoLog;
-use App\Models\MemberType;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Auth;
 use DB;
-use URL;
 use Redirect;
 use Helper;
 use Validator;
@@ -89,7 +89,8 @@ class MemberController extends Controller
     {
         $data['projectList'] = Project::status('1')->orderBy('order', 'asc')->pluck('title', 'id')->toArray();
         $data['groupList'] = MemberGroup::status('1')->orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.SELECT_MEMBER_GROUP_OPT'), '')->toArray();
-        $data['attendanceTypeList'] = AttendanceType::status('1')->orderBy('order', 'asc')->pluck('name', 'id')->toArray();
+        $data['attendanceTypeList'] = AttendanceType::status('1')->orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.NOT_REQURIED'), '')->toArray();
+        $data['guardList'] = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
 
         $data['status'] = ['1' => 'Active', '2' => 'Inactive'];
         $data['qpArr'] = $request->all();
@@ -111,18 +112,13 @@ class MemberController extends Controller
             'password' => 'required|min:8|confirmed|complex_password:,' . $request->password,
             // 'password' => 'required|min:8|confirmed',
             'password_confirmation' => 'required',
-            'phone_no' => 'nullable',
+            'mobile_no' => 'required',
+            'vdp_id' => 'nullable',
+            'ansar_id' => 'nullable|unique:members,ansar_id',
+            'guard_id' => 'nullable',
             'member_group_id' => 'required',
             'project_id' => 'required|array',
-            'available_for_attendance' => [
-                'nullable',
-                function ($attribute, $value, $fail) use ($request) {
-                    if ($request->member_type_id == 1 && $value != 1) {
-                        $fail('Available for attendance must be selected.');
-                    }
-                },
-            ],
-            'attendance_type_id' => 'required_if:available_for_attendance,1',
+            'attendance_type_id' => 'nullable',
         ];
 
         // If there's a photo, apply file validation rules
@@ -132,6 +128,7 @@ class MemberController extends Controller
 
         $attributes = [
             'project_id' => 'Project',
+            'mobile_no' => 'Mobile No',
         ];
 
         $message = [
@@ -140,8 +137,8 @@ class MemberController extends Controller
             'username.unique' => 'That username is already taken',
             'password.complex_password' => trans('english.WEAK_PASSWORD_FOLLOW_PASSWORD_INSTRUCTION'),
             'project_id.required' => 'At least one project must be selected',
+            'mobile_no.required' => 'Mobile number is required.',
             'member_group_id.required' => 'Member group must be selected',
-            'attendance_type_id.required_if' => 'Attendance type must be selected',
         ];
 
         $validator = Validator::make($request->all(), $rules, $message, $attributes);
@@ -174,10 +171,10 @@ class MemberController extends Controller
             }
 
             $validatedData['photo'] = $photoPath ?? null;
-            $validatedData['attendance_type_id'] = $request->available_for_attendance == '1' ? $request->attendance_type_id : null;
+            $validatedData['attendance_type_id'] = $request->attendance_type_id ?? null;
             $validatedData['password'] = Hash::make($request->password);
 
-            $user = Member::create($validatedData);
+            $member = Member::create($validatedData);
 
             if ($request->has('project_id') && is_array($request->project_id)) {
                 $attachData = [];
@@ -191,12 +188,20 @@ class MemberController extends Controller
                     ];
                 }
 
-                $user->projects()->attach($attachData);
+                $member->projects()->attach($attachData);
+            }
+
+
+            if (!empty($request->guard_id)) {
+                GuardWiseMember::insert([
+                    'member_id' => $member->id,
+                    'guard_id' => $request->guard_id,
+                ]);
             }
 
 
             // For Log Report Start
-            Helper::getLogInfo($adminId = Auth::user()->id, $affectedId = $user->id, $type = 3, $action = "Create Member", $request);
+            Helper::getLogInfo($adminId = Auth::user()->id, $affectedId = $member->id, $type = 3, $action = "Create Member", $request);
             // For Log Report End
 
             DB::commit();
@@ -214,9 +219,9 @@ class MemberController extends Controller
     {
         $data['projectList'] = Project::orderBy('order', 'asc')->pluck('title', 'id')->toArray();
         $data['selectedProjects'] = $member->projects->pluck('id')->toArray(); // get selected project IDs
-
+        $data['guardList'] = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
         $data['groupList'] = MemberGroup::orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.SELECT_MEMBER_GROUP_OPT'), '')->toArray();
-        $data['attendanceTypeList'] = AttendanceType::orderBy('order', 'asc')->pluck('name', 'id')->toArray();
+        $data['attendanceTypeList'] = AttendanceType::status('1')->orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.NOT_REQURIED'), '')->toArray();
 
         $data['status'] = ['1' => 'Active', '2' => 'Inactive'];
         $data['member'] = $member;
@@ -229,28 +234,20 @@ class MemberController extends Controller
     {
         $qpArr = $request->all();
 
-        $user = Member::find($request->member_id);
+        $member = Member::find($request->member_id);
 
-        if (!$user) {
+        if (!$member) {
             return Response::json(array('success' => false, 'heading' => 'Error', 'message' => trans('english.MEMBER_NOT_FOUND')), 401);    // Member not found
         }
 
         // Define base rules
         $rules = [
             'name_en' => 'required',
-            'username' => 'required|min:2|max:45|unique:members,username,' . $user->id,
+            'username' => 'required|min:2|max:45|unique:members,username,' . $member->id,
             'phone_no' => 'nullable',
             'member_group_id' => 'required',
             'project_id' => 'required|array',
-            'available_for_attendance' => [
-                'nullable',
-                function ($attribute, $value, $fail) use ($request) {
-                    if ($request->member_type_id == 1 && $value != 1) {
-                        $fail('Available for attendance must be selected.');
-                    }
-                },
-            ],
-            'attendance_type_id' => 'required_if:available_for_attendance,1',
+            'attendance_type_id' => 'nullable',
         ];
 
         // If there's a photo, apply file validation rules
@@ -263,15 +260,14 @@ class MemberController extends Controller
         ];
 
         $message = [
-            'name.required' => 'Please give the full name',
+            'name_en.required' => 'Please give the full name',
             'username.required' => 'Please give the username',
             'username.unique' => 'That username is already taken',
             'password.complex_password' => trans('english.WEAK_PASSWORD_FOLLOW_PASSWORD_INSTRUCTION'),
             'project_id.required' => 'At least one project must be selected',
+            'mobile_no.required' => 'Mobile number is required.',
             'member_group_id.required' => 'Member group must be selected',
-            'attendance_type_id.required_if' => 'Attendance type must be selected',
         ];
-
 
         $validator = Validator::make($request->all(), $rules, $message, $attributes);
 
@@ -289,13 +285,12 @@ class MemberController extends Controller
         // Merge all request data (validated data + unvalidated fields)
         $validatedData = array_merge($request->all(), $validatedData);
 
-
         try {
             DB::beginTransaction();
 
             //photo upload
             $photo = $request->file('photo');
-            $prevImgName = $user->photo;
+            $prevImgName = $member->photo;
             if (!empty($photo)) {
                 //delete previous image
                 if (File::exists($prevImgName)) {
@@ -317,9 +312,9 @@ class MemberController extends Controller
             }
 
             $validatedData['photo'] = !empty($photoPath) ? $photoPath : $request->photo;
-            $validatedData['attendance_type_id'] = $request->available_for_attendance == '1' ? $request->attendance_type_id : null;
+            $validatedData['attendance_type_id'] = $request->attendance_type_id ?? null;
 
-            $user->update($validatedData);
+            $member->update($validatedData);
 
 
             if ($request->has('project_id') && is_array($request->project_id)) {
@@ -334,14 +329,14 @@ class MemberController extends Controller
                     ];
                 }
 
-                $user->projects()->sync($syncData);
+                $member->projects()->sync($syncData);
             } else {
                 // If no projects are selected, detach all projects
-                $user->projects()->detach();
+                $member->projects()->detach();
             }
 
             // For Log Report Start
-            Helper::getLogInfo($adminId = Auth::user()->id, $affectedId = $user->id, $type = 3, $action = "Edit");
+            Helper::getLogInfo($adminId = Auth::user()->id, $affectedId = $member->id, $type = 3, $action = "Edit");
             // For Log Report End
 
             DB::commit();
@@ -412,7 +407,7 @@ class MemberController extends Controller
 
         $photoName = $member->photo;
         $userId = $member->id;
-        $userName = $member->name;
+        $userName = $member->name_en;
 
         if ($member->delete()) {
 

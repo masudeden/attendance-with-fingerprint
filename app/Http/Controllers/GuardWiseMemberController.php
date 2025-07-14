@@ -21,7 +21,7 @@ class GuardWiseMemberController extends Controller
 
     public function getMember(Request $request)
     {
-        $memberList = GuardWiseMember::with('member')->where('guard_id', $request->guard_id)->get();
+        $memberList = GuardWiseMember::with('member.fingerPrint')->where('guard_id', $request->guard_id)->get();
 
         $html = view('guardWiseMember.getMember', compact('memberList'))->render();
         return response()->json(compact('html'));

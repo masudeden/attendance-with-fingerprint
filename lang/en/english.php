@@ -1717,4 +1717,5 @@ return array(
     'ACTIVE_DEVICES' => 'Active Devices',
     'CHECKED_OUT' => 'Checked Out',
     'LAST_7_DAYS' => 'Last 7 Days',
+    'NOT_REQURIED' => 'Not Requried',
 );

@@ -43,6 +43,7 @@ use App\Http\Controllers\UserGroupTypeController;
 use App\Http\Controllers\UserPermissionController;
 use App\Http\Controllers\WelcomeInfoController;
 use App\Models\Range;
+use GuzzleHttp\Psr7\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;

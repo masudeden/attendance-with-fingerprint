@@ -28,5 +28,6 @@ Route::middleware(['api.verifySSO'])->group(function () {
         Route::get('home', [MembersApiController::class, 'home'])->name('home');
         Route::get('members-profile', [MembersApiController::class, 'memberProfile'])->name('members.profile');
     });
+    Route::get('finger-print-list', [MembersApiController::class, 'fingerPrintList'])->name('members.fingerPrintList');
     Route::post('verify-ansar', [MembersApiController::class, 'verifyAnsar'])->name('members.verifyansar');
 // });
