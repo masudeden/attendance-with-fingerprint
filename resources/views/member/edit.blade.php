@@ -148,20 +148,6 @@
 
                                     <div class="form-group">
                                         <label class="control-label col-md-3"
-                                            for="memberTypeId">@lang('english.TYPE') :<span
-                                                class="text-danger"> *</span></label>
-                                        <div class="col-md-8">
-                                            {!! Form::select('member_type_id', $typeList, null, [
-                                                'class' => 'form-control dopdownselect',
-                                                'id' => 'memberTypeId',
-                                            ]) !!}
-                                            <span
-                                                class="text-danger">{{ $errors->first('member_type_id') }}</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label class="control-label col-md-3"
                                             for="projectId">@lang('english.PROJECT') :<span
                                                 class="text-danger">* </span></label>
                                         <div class="col-md-8">

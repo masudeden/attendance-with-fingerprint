@@ -10,7 +10,7 @@
                 <div class="attendance-block">
                     <div class="col-md-2" style="display: flex;">
                         <div class="imformation">
-                            <span>Attendance</span><br>
+                            <span>@lang('english.ATTENDANCE')</span><br>
                             <label>{{ now()->format('F j, Y') }}</label>
                         </div>
 
@@ -37,7 +37,15 @@
                             <span class="icon"><img src="{{ asset('public/img/dashboard/checked_in.jpg') }}"
                                     alt=""></span>
                             <p class="title">@lang('english.CHECKED_IN')</p>
-                            <p class="count">{{ Helper::numberFormatCount(4200) }}</p>
+                            <p class="count">{{ Helper::numberFormatCount($totalCheckedInMember) }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="leave-in-block">
+                            <span class="icon"><img src="{{ asset('public/img/dashboard/on_leave.jpg') }}"
+                                    alt=""></span>
+                            <p class="title">@lang('english.CHECKED_OUT')</p>
+                            <p class="count">{{ Helper::numberFormatCount($totalCheckedOutMember) }}</p>
                         </div>
                     </div>
                     <div class="col-md-3">
@@ -45,34 +53,35 @@
                             <span class="icon"><img src="{{ asset('public/img/dashboard/not_checked_in.jpg') }}"
                                     alt=""></span>
                             <p class="title">@lang('english.NOT_CHECKED_IN')</p>
-                            <p class="count">{{ Helper::numberFormatCount(2250) }}</p>
+                            <p class="count">{{ Helper::numberFormatCount($totalNotCheckedInMember) }}</p>
                         </div>
                     </div>
-                    <div class="col-md-3">
+                    {{-- <div class="col-md-3">
                         <div class="leave-in-block">
                             <span class="icon"><img src="{{ asset('public/img/dashboard/on_leave.jpg') }}"
                                     alt=""></span>
                             <p class="title">@lang('english.ON_LEAVE')</p>
-                            <p class="count">{{ Helper::numberFormatCount(300) }}</p>
+                            <p class="count">{{ Helper::numberFormatCount($totalOnLeaveMember) }}</p>
                         </div>
-                    </div>
+                    </div> --}}
                     <div class="col-md-3">
                         <div class="total-in-block">
                             <span class="icon"><img src="{{ asset('public/img/dashboard/total_member.jpg') }}"
                                     alt=""></span>
                             <p class="title">@lang('english.TOTAL_MEMBER')</p>
-                            <p class="count">{{ Helper::numberFormatCount(6750) }}</p>
+                            <p class="count">{{ Helper::numberFormatCount($totalMemberActive) }}</p>
                         </div>
                     </div>
                 </div>
             @endif
         </div>
+
         <div class="row">
             @if (Helper::isMemberGroupPermissionExists('dashboard.member-attendance-graph'))
                 <div class="col-md-4">
                     <div class="attendance-bar-chart-div">
                         <div class="title">
-                            <span>@lang('english.ALL_MEMBERS_ATTENDANCE')</span>
+                            <span>@lang('english.LAST_7_DAYS') @lang('english.ATTENDANCE')</span>
                         </div>
                         <div id="attendanceBarChart">
 
@@ -140,7 +149,7 @@
                                     </a>
                                 @endforeach
                             @else
-                                <span>@lang('english.PROJECT_NOT_AVAILABLE')</span>
+                                <span class="text-bold margin-top-20">@lang('english.PROJECT_NOT_AVAILABLE')</span>
                             @endif
                         </div>
 
@@ -152,48 +161,47 @@
                 <div class="col-md-4">
                     <div class="others-cart-div">
                         <div class="title">
-                            <span>@lang('english.ATTENDANCE_SOURCE')</span>
+                            <span>@lang('english.IMPORTANT_LINKS')</span>
                         </div>
-                        <div id="" class="others-cart">
-                            <div class="row">
-
-                                <div class="col-md-6">
-                                    <div class="display-flex others-content guard_devices_check_in">
+                        <div class="others-cart">
+                            <div class="others-cart-line-1">
+                                <div class="others-cart-left">
+                                    <a href="#" class="display-flex others-content guard_devices_check_in">
                                         <span class="icon"><img
                                                 src="{{ asset('public/img/dashboard/card/guard_devices_check_in.png') }}"
                                                 alt=""></span>
-                                        <p class="title">Guard Device Check In</p>
-                                    </div>
+                                        <p class="title">@lang('english.GUARD_WISE_MEMBER')</p>
+                                    </a>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="display-flex others-content individual_devices">
+                                <div class="others-cart-right">
+                                    <a href="#" class="display-flex others-content individual_devices">
                                         <span class="icon"><img
                                                 src="{{ asset('public/img/dashboard/card/individual_devices.png') }}"
                                                 alt=""></span>
-                                        <p class="title">Individual Devices Check In</p>
-                                    </div>
+                                        <p class="title">@lang('english.ATTENDANCE') @lang('english.REPORT')</p>
+                                    </a>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="display-flex others-content active_devices">
+                            <div class="others-cart-line-2">
+                                <div class="others-cart-left">
+                                    <a href="#" class="display-flex others-content active_devices">
                                         <span class="icon"><img
                                                 src="{{ asset('public/img/dashboard/card/active_devices.png') }}"
                                                 alt=""></span>
-                                        <p class="title">Active Devices</p>
-                                    </div>
+                                        <p class="title">@lang('english.ACTIVE_DEVICES')</p>
+                                    </a>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="display-flex others-content inactive_devices">
+                                <div class="others-cart-right">
+                                    <a href="#" class="display-flex others-content inactive_devices">
                                         <span class="icon"><img
                                                 src="{{ asset('public/img/dashboard/card/inactive_devices.png') }}"
                                                 alt=""></span>
-                                        <p class="title">Inactive Devices</p>
-                                    </div>
+                                        <p class="title">@lang('english.GUARD') @lang('english.INFO')</p>
+                                    </a>
                                 </div>
                             </div>
-
                         </div>
+
                     </div>
                 </div>
             @endif
@@ -210,13 +218,14 @@
     <script type="text/javascript">
         $(document).ready(function() {
             var attendanceStatisticsPieChart = {
-                series: [44, 55, 13, 43],
+                series: [@json($totalCheckedInMember), @json($totalCheckedOutMember),
+                    @json($totalNotCheckedInMember), @json($totalMemberActive)
+                ],
                 chart: {
-                    width: 380,
                     type: 'pie',
+                    width: '100%', // Make width responsive to container
                     events: {
                         mounted: function(chartContext) {
-                            // Automatically select "Checked In" (index 0) after chart mounts
                             setTimeout(function() {
                                 chartContext.toggleDataPointSelection(0);
                             }, 300);
@@ -225,8 +234,8 @@
                 },
                 labels: [
                     @json(__('english.CHECKED_IN')),
+                    @json(__('english.CHECKED_OUT')),
                     @json(__('english.NOT_CHECKED_IN')),
-                    @json(__('english.ON_LEAVE')),
                     @json(__('english.TOTAL_MEMBER'))
                 ],
                 colors: ['#4B92E3', '#FF666D', '#40C568', '#FFC414'],
@@ -234,7 +243,7 @@
                     breakpoint: 480,
                     options: {
                         chart: {
-                            width: 200
+                            width: '100%' // Avoid hardcoding small widths
                         },
                         legend: {
                             position: 'bottom'
@@ -252,12 +261,14 @@
 
             var attendanceBarChart = {
                 series: [{
-                    name: @json(__('english.PRESENCE')),
-                    data: [44, 55, 57, 56, 61, 58, 63]
-                }, {
-                    name: @json(__('english.ABSENT')),
-                    data: [35, 41, 36, 26, 45, 48, 52]
-                }],
+                        name: @json(__('english.PRESENCE')),
+                        data: @json($attendanceChartData['presence'])
+                    },
+                    {
+                        name: @json(__('english.ABSENT')),
+                        data: @json($attendanceChartData['absent'])
+                    }
+                ],
                 chart: {
                     type: 'bar',
                     height: 280,
@@ -283,9 +294,7 @@
                     colors: ['transparent']
                 },
                 xaxis: {
-                    categories: ['4th July', '5th July', '6th July', '7th July', '8th July', '9th July',
-                        '10th July'
-                    ],
+                    categories: @json($attendanceChartData['categories']),
                 },
                 yaxis: {
                     title: {
@@ -298,7 +307,7 @@
                 tooltip: {
                     y: {
                         formatter: function(val) {
-                            return val + "%";
+                            return val;
                         }
                     }
                 }

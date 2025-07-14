@@ -1713,4 +1713,8 @@ return array(
     'ALL_MEMBERS_ATTENDANCE' =>  'All Members Attendance',
     'STATISTICS' =>  'Statistics',
     'GUARD_WISE_MEMBER_LIST' => 'Guard Wise Member List',
+    'NO_PERMISSIONS_ASSIGNED' => 'No permission assigned',
+    'ACTIVE_DEVICES' => 'Active Devices',
+    'CHECKED_OUT' => 'Checked Out',
+    'LAST_7_DAYS' => 'Last 7 Days',
 );

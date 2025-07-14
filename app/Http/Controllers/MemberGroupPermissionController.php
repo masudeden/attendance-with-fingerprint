@@ -151,7 +151,7 @@ class MemberGroupPermissionController extends Controller
     {
         $prevPermission = MemberGroupPermission::where('member_group_id', $memberGroupId)->first();
 
-        $rawPermissions = json_decode($prevPermission->permission_list, true);
+        $rawPermissions = !empty($prevPermission->permission_list) ?  json_decode($prevPermission->permission_list, true) : null;
         $userInfo = MemberGroup::where('id', $memberGroupId)->first();
         if ($request->ajax()) {
 

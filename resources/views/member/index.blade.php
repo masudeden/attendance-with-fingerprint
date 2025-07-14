@@ -62,7 +62,7 @@
                                     ) !!}
                                 </div>
                             </div>
-                            <div class="col-md-2">
+                            {{-- <div class="col-md-2">
                                 <div class="form-group">
                                     <label class="control-label" for="availableForAttendance">@lang('english.AVAILABLE_FOR_ATTENDANCE')
                                         :</label>
@@ -82,7 +82,7 @@
                                     </div>
                                 </div>
 
-                            </div>
+                            </div> --}}
 
                             <div class="col-md-2">
                                 <div class="form-group">
