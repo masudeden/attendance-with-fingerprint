@@ -55,6 +55,12 @@ class SSOHandleController extends Controller
 
         // Check if session is now saved
         $session = DB::table('sessions')->where('id', $sessionId)->first();
+        $memberGroup = $member->member_group_id ?? null;
+        $projectGuard = $project->login_guard ?? 'web';
+
+        if ($project->slug == 'avmis' && $memberGroup == 8) {
+            $projectGuard = 'members';
+        }
 
         //JWT token payload
         $payload = [
@@ -68,7 +74,7 @@ class SSOHandleController extends Controller
             // Additional payload data
             'action' => 'login',
             'sub' => $member->username,
-            'guard' => $project->login_guard ?? 'web',
+            'guard' => $projectGuard,
             'success_redirect_url' => $project->success_redirect_url,
             'error_redirect_url' => URL::to('/members-dashboard'),
             'project_slug' => $project->slug,

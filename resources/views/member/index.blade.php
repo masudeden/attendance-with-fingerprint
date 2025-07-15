@@ -14,6 +14,9 @@
                             <i class="fa fa-user"></i>Member List
                         </div>
                         <div class="actions">
+                            <a href="{{ URL::to('import-member-ui') }}" class="btn btn-default btn-sm">
+                                <i class="fa fa-plus"></i> Import Member</a>
+
                             @if (Helper::isPermissionExists('member.create'))
                                 <a href="{{ URL::to('member/create' . Helper::queryPageStr($qpArr)) }}"
                                     class="btn btn-default btn-sm">

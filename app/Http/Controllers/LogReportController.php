@@ -36,7 +36,7 @@ class LogReportController extends Controller
             if ($typeId == '2') {
                 $affectedList = User::withTrashed()->pluck('full_name', 'id')->toArray();
             } elseif ($typeId == '3') {
-                $affectedList = Member::pluck('name', 'id')->toArray();
+                $affectedList = Member::pluck('name_en', 'id')->toArray();
             }
 
             $loginHistory = LogHistory::select('*');

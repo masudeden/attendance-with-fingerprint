@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\MemberSyncController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ContactInfoController;
@@ -319,4 +320,8 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
     Route::post('mass-upload-member/show-error-member', [MassUploadMemberController::class, 'showErrorMember'])->name('mass-upload-member.show-error-member');
     //****  Anasar and VDP Member Mass Upload End
 
+
+
+    Route::view('import-member-ui', 'member.import-members');
+    Route::get('import-member', [MemberSyncController::class, 'memberImport']);
 });
