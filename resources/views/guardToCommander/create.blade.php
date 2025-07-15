@@ -103,6 +103,8 @@
 
         $(document).on("change", "#guardId", function() {
             var guardId = $(this).val();
+            $('#mobileNo').val('');
+            $('#ansarId').val('');
 
             $.ajax({
                 url: "{{ URL::to('guard-to-commander/get-member-list') }}",

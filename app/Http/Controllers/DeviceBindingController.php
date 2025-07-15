@@ -11,6 +11,7 @@ use App\Models\AssignDeviceToGuard;
 use App\Models\Guard;
 use App\Models\OtpLimit;
 use App\Models\OtpSendLog;
+use App\Services\OtpService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -120,40 +121,6 @@ class DeviceBindingController extends Controller
             //otp send process start
             $otp = rand(123456, 999999);
 
-            // Get OTP limit configuration
-            $otpLimitConfig = OtpLimit::first();
-
-            if (!$otpLimitConfig) {
-                return Response::json([
-                    'success' => false,
-                    'heading' => 'Error',
-                    'message' => __('english.OTP_LIMIT_CONFIG_NOT_FOUND')
-                ], 401);
-            }
-
-            // OTP send log
-            $otpSendLog = OtpSendLog::where('ip', $request->ip())
-                ->where('mobile_no', $mobileNo)
-                ->where('category', $request->category == "resend" ? 2 : 1)
-                ->orderBy('send_time', 'desc')
-                ->first();
-
-            $attemptCount = $otpSendLog->attempt ?? 0;
-
-            // Current datetime
-            $currentDateTime = Carbon::now();
-            $lastOtpTime = Carbon::parse($otpSendLog->send_time ?? $currentDateTime);
-            $diffInMinutes = $currentDateTime->diffInMinutes($lastOtpTime);
-
-            // Check OTP attempt limit
-            if ($otpSendLog && $diffInMinutes <= $otpLimitConfig->time_limit && $attemptCount >= $otpLimitConfig->otp_limit) {
-                return Response::json([
-                    'success' => false,
-                    'heading' => 'Error',
-                    'message' => __('english.YOU_TRIED_MANY_TIMES_PLEASE_TRY_AGAIN_AFTER_SOME_TIMES')
-                ], 401);
-            }
-
             $otpMessage = __('english.OTP_MESSAGE', ['otp' => $otp]);
             $smsData = [
                 'mobile_no' => $mobileNo,
@@ -163,54 +130,23 @@ class DeviceBindingController extends Controller
             $otpInfo = [
                 'mobile_no' => $mobileNo,
                 'otp' => $otp,
+
+                //data for saved database
+                'guard_id' => $request->guard_id,
+                'device_id' => $deviceId,
+
                 'otp_created_at' => now(),
             ];
 
-            $otpResponse = Helper::sendSms($smsData);
+            //saved otp information into data session
+            $request->session()->forget('otp_info');
+            $request->session()->put('otp_info', $otpInfo);
 
-            if (!empty($otpResponse) && $otpResponse['status'] === 'success') {
-                Log::info($otpMessage ? $mobileNo . ':->>' . $otpMessage : 'Not Found');
+            $request->merge(['device_bind' => 'yes']);
 
-                // saved otp into session
-                $request->session()->forget('otp_info');
-                $request->session()->put('otp_info', $otpInfo);
-
-                // Update or create OTP send log
-                if ($otpSendLog) {
-                    $otpSendLog->attempt = ($diffInMinutes > $otpLimitConfig->time_limit) ? 1 : $otpSendLog->attempt + 1;
-                    $otpSendLog->send_time = $currentDateTime;
-                    $otpSendLog->save();
-                } else {
-                    OtpSendLog::create([
-                        'ip'        => $request->ip(),
-                        'mobile_no' => $mobileNo,
-                        'attempt'   => 1,
-                        'category'  => $request->category == "resend" ? 2 : 1,
-                        'send_time' => $currentDateTime,
-                    ]);
-                }
-
-                $view = view('deviceBinding.otpVerify', [
-                    'requestData' => $request->all()
-                ])->render();
-
-                return response()->json([
-                    'status' => true,
-                    'message' => __('english.OTP_SEND_SUCCESSFULLY_CHECK_YOUR_PROVIDED_CONTACT_NUMBER'),
-                    'data' => [
-                        'otp' => $otp,
-                        'mobile_no' => $mobileNo,
-                    ],
-                    'html' => $view
-                ], 200);
-            } else {
-                return Response::json([
-                    'success' => false,
-                    'heading' => 'Error',
-                    'message' => __('english.OTP_NOT_SEND') . ', ' . ($responseArr['message'] ?? '')
-                ], 401);
-            }
-        } catch (Exception $e) {
+            return OtpService::sendOtp($request, $smsData);
+        } catch (\Exception $e) {
+            dd($e->getMessage());
             return response()->json([
                 'status' => false,
                 'message' => __('english.SOMETHING_WENT_WRONG')
@@ -233,6 +169,7 @@ class DeviceBindingController extends Controller
 
         $otpInfo = $request->session()->get('otp_info', []);
 
+
         $serverOtp = $otpInfo['otp'] ?? null;
         // Check if otp_created_at exists and is older than 5 minutes
         if (isset($savedOtp->created_at) && now()->diffInMinutes($savedOtp->created_at) > 5) {
@@ -246,17 +183,17 @@ class DeviceBindingController extends Controller
 
             if ($id) {
                 AssignDeviceToGuard::where('id', $id)->update([
-                    'guard_id' => $request->guard_id,
-                    'mobile_no' => $request->mobile_no,
-                    'device_id' => $request->device_id,
+                    'guard_id' => $otpInfo['guard_id'],
+                    'mobile_no' => $otpInfo['mobile_no'],
+                    'device_id' => $otpInfo['device_id'],
                     'updated_at' => now(),
                     'updated_by' => Auth::id(),
                 ]);
             } else {
                 AssignDeviceToGuard::insert([
-                    'guard_id' => $request->guard_id,
-                    'mobile_no' => $request->mobile_no,
-                    'device_id' => $request->device_id,
+                    'guard_id' => $otpInfo['guard_id'],
+                    'mobile_no' => $otpInfo['mobile_no'],
+                    'device_id' => $otpInfo['device_id'],
                     'created_at' => now(),
                     'created_by' => Auth::id(),
                     'updated_at' => now(),
@@ -282,27 +219,29 @@ class DeviceBindingController extends Controller
         $otpInfo = $request->session()->get('otp_info', []);
 
         // Check if 'mobile_no' exists in the session data
-        $mobileNumber = $otpInfo['mobile_no'] ?? null;
+        $mobileNo = $otpInfo['mobile_no'] ?? null;
 
-        if (!$mobileNumber) {
+        if (!$mobileNo) {
             // Handle the case where 'mobile_no' is not set
             return Response::json(array('heading' => 'Error', 'message' => __('english.MOBILE_NUMBER_NOT_FOUND')), 401);
         }
 
         $otpMessage = __('english.OTP_MESSAGE', ['otp' => $otp]);
         $smsData = [
-            'mobile_no' => $mobileNumber,
+            'mobile_no' => $mobileNo,
             'message' => $otpMessage,
         ];
 
         // Update only the 'otp' and 'otp_created_at' field
-        $stepOneInfo['otp'] = $otp;
-        $stepOneInfo['otp_created_at'] = now(); // Store the current timestamp
+        $otpInfo['otp'] = $otp;
+        $otpInfo['otp_created_at'] = now();
 
         // Save the updated array back to the session
         $request->session()->put('otp_info', $otpInfo);
 
-        return Helper::sendSms($smsData);
+        $request->merge(['device_bind' => 'yes']);
+
+        return OtpService::resendOtp($request, $smsData);
     }
 
     public function edit(Request $request, AssignDeviceToGuard $deviceBinding)

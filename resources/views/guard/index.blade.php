@@ -81,7 +81,6 @@
                                         <th>{{ trans('english.DIVISION') }}</th>
                                         <th class="text-center">{{ trans('english.DISTRICT') }}</th>
                                         <th class="text-center">{{ trans('english.UPAZILA') }}</th>
-                                        <th class="text-center">{{ trans('english.PROJECT') }}</th>
                                         <th class="text-center">{{ trans('english.ADDRESS') }}</th>
                                         <th class="text-center">{{ trans('english.CONTACT_NO') }}</th>
                                         <th class="text-center">{{ trans('english.STATUS') }}</th>
@@ -104,7 +103,6 @@
                                                 <td>{{ $value->division->name ?? null }}</td>
                                                 <td>{{ $value->district->name ?? null }}</td>
                                                 <td>{{ $value->upazila->name ?? null }}</td>
-                                                <td>{{ $value->project->title ?? null }}</td>
                                                 <td>{{ $value->address ?? null }}</td>
                                                 <td>{{ $value->contact_no ?? null }}</td>
                                                 <td class="text-center">

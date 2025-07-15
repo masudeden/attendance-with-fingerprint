@@ -76,7 +76,7 @@
 
                 <div class="form-row form-actions">
                     <div class="col-md-12 otp-div margin-bottom-10">
-                        <button type="button" class="btn green assign-commander"
+                        <button type="button" class="btn green"
                             id="commanderAssign"><i class="fa fa-check"></i>
                             {!! __('english.SUBMIT') !!}
                         </button>

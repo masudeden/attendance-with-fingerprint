@@ -87,14 +87,13 @@ class OtpService
                     $view = view('users.otpVerifyAdmin', compact('mobileNumber'))->render();
                 } elseif ($request->login_panel_otp == 'yes') {
                     $view = view('auth.otpVerifyLogin', compact('mobileNumber'))->render();
-                }
-                elseif ($request->login_panel_otp_mob == 'yes') {
+                } elseif ($request->login_panel_otp_mob == 'yes') {
                     $view = view('auth.otpVerifyLoginM', compact('mobileNumber'))->render();
-                }
-                elseif ($request->login_panel_otp_mob_m == 'yes') {
+                } elseif ($request->login_panel_otp_mob_m == 'yes') {
                     $view = view('auth.otpVerifyLoginMember', compact('mobileNumber'))->render();
-                }
-                 else {
+                } elseif ($request->device_bind == 'yes') {
+                    $view = view('deviceBinding.otpVerify', ['requestData' => $request->all()])->render();
+                } else {
                     $view = view('website.frontend.template.members.otpVerify', compact('mobileNumber'))->render();
                 }
 
