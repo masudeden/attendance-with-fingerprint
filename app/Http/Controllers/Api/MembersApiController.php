@@ -92,40 +92,6 @@ class MembersApiController extends Controller
         }
     }
 
-    public function savedAttendance(Request $request)
-    {
-        $member = auth()->user();
-
-        if (!$member) {
-            return response()->json(['status' => false, 'message' => 'Member not found.'], 404);
-        }
-
-        $deviceIdMatch = Member::where('device_id', $request->device_id)->first();
-
-        if (!$deviceIdMatch) {
-            return response()->json(['status' => false, 'message' => 'Device ID not found.'], 401);
-        }
-
-        if ($request->in_time) {
-            $status = 'present';
-        } else {
-            $status = 'absent';
-        }
-
-        Attendance::insert([
-            'member_id' => $member->id,
-            'attendance_date' => Helper::dateFormatConvert($request->attendance_date),
-            'in_time' => $request->in_time,
-            'status' => $status,
-            'device_type' => $request->type,
-        ]);
-
-        return response()->json([
-            'status' => true,
-            'message' => 'Your attendance has been recorded successfully.',
-        ], 200);
-    }
-
     public function home(Request $request)
     {
         $memberId = $request->user()->id;
@@ -178,7 +144,6 @@ class MembersApiController extends Controller
 
     public function verifyAnsar(Request $request)
     {
-
         $deviceId = $request->device_id;
         $guard = Guard::with('assignedDevice')->find($request->guard_id);
 
@@ -212,9 +177,21 @@ class MembersApiController extends Controller
                     return response()->json(['status' => false, 'message' => 'Member Alerady Register'], 409);
                 }
 
+                $memberDetails = [
+                    'ansar_or_vdp_id' => $member->ansar_id ?? $member->vdp_id ?? null,
+                    'username' => $member->username,
+                    'name_en' => $member->name_en,
+                    'name_bn' => $member->name_bn,
+                    'father_name' => $member->father_name,
+                    'mother_name' => $member->mother_name,
+                    'mobile_no' => $member->mobile_no,
+                    'data_of_birth' => $member->data_of_birth,
+                ];
+
                 return response()->json([
                     'status' => true,
                     'message' => 'Member verification successful.',
+                    'data' => $memberDetails
                 ], 200);
             } else {
                 return response()->json(['status' => false, 'message' => 'Device mismatch.'], 400);
@@ -304,5 +281,45 @@ class MembersApiController extends Controller
                 'data' => $fingerPrintList
             ], 200);
         }
+    }
+
+    public function savedAttendance(Request $request)
+    {
+        $member = auth()->user();
+
+        if (!$member) {
+            return response()->json(['status' => false, 'message' => 'Member not found.'], 404);
+        }
+
+        $deviceIdMatch = Member::where('device_id', $request->device_id)->exists();
+
+        if (!$deviceIdMatch) {
+            return response()->json(['status' => false, 'message' => 'Device ID not found.'], 401);
+        }
+
+        $isAlreadyRegistered = MemberFingerPrint::where('member_id', $member->id)->exists();
+
+        if (!$isAlreadyRegistered) {
+            return response()->json(['status' => false, 'message' => 'This member has not been registered yet.'], 409);
+        }
+
+        if ($request->in_time) {
+            $status = 'present';
+        } else {
+            $status = 'absent';
+        }
+
+        Attendance::insert([
+            'member_id' => $member->id,
+            'attendance_date' => Helper::dateFormatConvert($request->attendance_date),
+            'in_time' => $request->in_time,
+            'status' => $status,
+            'device_type' => $request->type,
+        ]);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Your attendance has been recorded successfully.',
+        ], 200);
     }
 }

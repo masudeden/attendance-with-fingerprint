@@ -14,20 +14,23 @@ Route::middleware(['api.verifySSO'])->group(function () {
 });
 
 
-// Route::middleware(['api.verify'])->group(function () {
+Route::middleware(['api.verify'])->group(function () {
     Route::post('sign-in', [MembersApiController::class, 'signin'])->name('members.signed-in');
     Route::post('registration', [MembersApiController::class, 'registration'])->name('members.registration');
 
-
     Route::middleware('auth:sanctum')->group(function () {
-        // Logout
-        Route::post('logout', [MembersApiController::class, 'logout'])->name('members.logout');
+
+        Route::post('verify-ansar', [MembersApiController::class, 'verifyAnsar'])->name('members.verifyansar');
+        Route::post('finger-print-list', [MembersApiController::class, 'fingerPrintList'])->name('members.fingerPrintList');
         Route::post('saved-attendance', [MembersApiController::class, 'savedAttendance'])->name('members.savedAttendance');
+
 
         // Frontend Dashboard
         Route::get('home', [MembersApiController::class, 'home'])->name('home');
         Route::get('members-profile', [MembersApiController::class, 'memberProfile'])->name('members.profile');
+
+
+        // Logout
+        Route::post('logout', [MembersApiController::class, 'logout'])->name('members.logout');
     });
-    Route::get('finger-print-list', [MembersApiController::class, 'fingerPrintList'])->name('members.fingerPrintList');
-    Route::post('verify-ansar', [MembersApiController::class, 'verifyAnsar'])->name('members.verifyansar');
-// });
+});
