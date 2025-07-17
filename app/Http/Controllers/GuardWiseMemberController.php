@@ -13,7 +13,7 @@ class GuardWiseMemberController extends Controller
         //passing param for custom function
         $qpArr = $request->all();
 
-        $guardList = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
+        $guardList = Guard::where('status', 1)->orderBy('id', 'asc')->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
 
         // load the view and pass the designation index
         return view('guardWiseMember.index')->with(compact('qpArr', 'guardList'));

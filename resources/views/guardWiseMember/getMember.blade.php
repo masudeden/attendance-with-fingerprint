@@ -5,7 +5,7 @@
                 <tr>
                     <th class="text-center">@lang('english.SL')</th>
                     {{-- <th class="text-center">@lang('english.PROJECT')</th> --}}
-                    <th class="text-center">@lang('english.ANSAR_VDP_ID')</th>
+                    {{-- <th class="text-center">@lang('english.ANSAR_VDP_ID')</th> --}}
                     <th class="text-center">@lang('english.NAME')</th>
                     <th class="text-center">@lang('english.MOBILE_NO')</th>
                     <th class="text-center">@lang('english.NID')</th>
@@ -20,9 +20,9 @@
                         <tr>
                             <td class="vcenter"> {{ $loop->iteration }} </td>
                             {{-- <td class="vcenter"> {{ $member->member->project->title ?? null }} </td> --}}
-                            <td class="vcenter">
+                            {{-- <td class="vcenter">
                                 {{ $member->member?->ansar_id ?? ($member->member?->vdp_id ?? '') }}
-                            </td>
+                            </td> --}}
                             <td class="vcenter">{!! $member->member->name_bn ?? null !!}
                                 @if ($member->member?->commander)
                                     <span class="badge" style="background: cornflowerblue;">

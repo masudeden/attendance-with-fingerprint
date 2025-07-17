@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\AssignGuardWiseMemberController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ContactInfoController;
 use Illuminate\Support\Facades\Route;
@@ -49,6 +50,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use PhpParser\Node\Expr\Assign;
 
 Route::get('/clear-cache', function () {
     Artisan::call('optimize:clear');
@@ -221,6 +223,12 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
     Route::post('guard-to-commander/send-password', [GuardToCommanderController::class, 'sendPassword'])->name('guard-to-commander.sendPassword');
     Route::post('guard-to-commander/verify-ansar', [GuardToCommanderController::class, 'verifyMember'])->name('guard-to-commander.verifyAnsar');
     Route::post('guard-to-commander/get-member-list', [GuardToCommanderController::class, 'getMemberList'])->name('guard-to-commander.getMemberList');
+
+
+    // Assign Guard Wise member
+    Route::get('assign-guard-wise-member', [AssignGuardWiseMemberController::class, 'index'])->name('assign-guard-wise-member.index');
+    Route::post('assign-guard-wise-member/get-guard', [AssignGuardWiseMemberController::class, 'getGuard'])->name('assign-guard-wise-member.getGuard');
+    Route::post('assign-guard-wise-member/get-member', [AssignGuardWiseMemberController::class, 'getMember'])->name('assign-guard-wise-member.getMember');
 
     // Guard Wise member
     Route::get('guard-wise-member', [GuardWiseMemberController::class, 'index'])->name('guard-wise-member.index');

@@ -54,3 +54,6 @@ ALTER TABLE `guards`
 
 ALTER TABLE `guards`
 	CHANGE COLUMN `is_payable` `is_payable` TINYINT NULL DEFAULT '1' AFTER `updated_by`;
+
+ALTER TABLE `guards`
+	ADD COLUMN `project_id` INT NULL DEFAULT NULL AFTER `guard_name`;
