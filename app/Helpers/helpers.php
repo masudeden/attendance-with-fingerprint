@@ -1146,7 +1146,7 @@ class Helper
     {
         return date("h:i A", strtotime($time));
     }
-    
+
     public static function formatDateWithSuffix($dateStr)
     {
         $timestamp = strtotime($dateStr);

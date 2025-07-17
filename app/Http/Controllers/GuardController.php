@@ -50,8 +50,9 @@ class GuardController extends Controller
             ->prepend(__('english.SELECT_UPAZILA_OPT'), '')
             ->toArray();
 
+        $projectList = Project::orderBy('order', 'asc')->pluck('title', 'id')->prepend(__('english.SELECT_PROJECT_OPT'), '')->toArray();
 
-        return view('guard.create')->with(compact('qpArr', 'upazilaList'));
+        return view('guard.create')->with(compact('qpArr', 'upazilaList', 'projectList'));
     }
 
     public function store(Request $request)
@@ -62,6 +63,7 @@ class GuardController extends Controller
         $rules = array(
             'upazila_id' => 'required',
             'name' => 'required',
+            'project_id' => 'nullable',
             'address' => 'nullable',
             'contact_no' => 'nullable',
             'status' => 'required'
@@ -70,6 +72,7 @@ class GuardController extends Controller
         $attributes = [
             'name' => 'Name',
             'upazila_id' => 'Upazila',
+            'project_id' => 'Project',
         ];
 
         $message = [
@@ -95,6 +98,7 @@ class GuardController extends Controller
             'division_id' => $divisionId,
             'district_id' => $districtId,
             'upazila_id' => $validatedData['upazila_id'],
+            'project_id' => $validatedData['project_id'],
             'guard_name' => $validatedData['name'],
             'address' => $validatedData['address'],
             'contact_no' => $validatedData['contact_no'],
@@ -129,8 +133,9 @@ class GuardController extends Controller
             ->prepend(__('english.SELECT_UPAZILA_OPT'), '')
             ->toArray();
 
+        $projectList = Project::orderBy('order', 'asc')->pluck('title', 'id')->prepend(__('english.SELECT_PROJECT_OPT'), '')->toArray();
 
-        return view('guard.edit')->with(compact('qpArr', 'guard', 'upazilaList'));
+        return view('guard.edit')->with(compact('qpArr', 'guard', 'upazilaList', 'projectList'));
     }
 
     public function update(Request $request, Guard $guard)
@@ -142,6 +147,7 @@ class GuardController extends Controller
         // validate
         $rules = array(
             'upazila_id' => 'required',
+            'project_id' => 'nullable',
             'name' => 'required',
             'address' => 'nullable',
             'contact_no' => 'nullable',
@@ -151,6 +157,7 @@ class GuardController extends Controller
         $attributes = [
             'name' => 'Name',
             'upazila_id' => 'Upazila',
+            'project_id' => 'Project',
         ];
 
         $message = [
@@ -170,6 +177,15 @@ class GuardController extends Controller
 
         // Merge all request data (validated data + invalidated fields)
         $validatedData = array_merge($request->all(), $validatedData);
+
+        $validatedData = [
+            'upazila_id' => $validatedData['upazila_id'],
+            'project_id' => $validatedData['project_id'],
+            'guard_name' => $validatedData['name'],
+            'address' => $validatedData['address'],
+            'contact_no' => $validatedData['contact_no'],
+            'status' => $validatedData['status'],
+        ];
 
         $guard->update($validatedData);
 

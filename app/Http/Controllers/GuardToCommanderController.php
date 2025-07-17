@@ -222,16 +222,26 @@ class GuardToCommanderController extends Controller
                 ], 401);
             }
 
-            $Message = 'Your Password is: '  . $password;
+            $message = 'Your username is: ' . $mobileNo . ', Your password is: ' . $password;
+
+
+            $loginMessages = session()->get('login_messages', []); // default empty array
+            $loginMessages[$mobileNo] = [
+                'username' => $mobileNo,
+                'password' => $password,
+            ];
+
+            session()->put('login_messages', $loginMessages);
+
             $smsData = [
                 'mobile_no' => $mobileNo,
-                'message' => $Message,
+                'message' => $message,
             ];
 
             $otpResponse = Helper::sendSms($smsData);
 
             if (!empty($otpResponse) && $otpResponse['status'] === 'success') {
-                Log::info($Message ? $mobileNo . ':->>' . $Message : 'Not Found');
+                Log::info($message ? $mobileNo . ':->>' . $message : 'Not Found');
 
                 // Update or create OTP send log
                 if ($otpSendLog) {
