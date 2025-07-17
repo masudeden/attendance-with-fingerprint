@@ -5,7 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Auth;
 
-class MemberToProject extends Model {
+class MemberToProject extends Model
+{
 
     protected $table = 'member_to_projects';
     protected $guarded = ['id'];
@@ -25,4 +26,8 @@ class MemberToProject extends Model {
         });
     }
 
+    public function member()
+    {
+        return $this->belongsTo(Member::class, 'member_id');
+    }
 }

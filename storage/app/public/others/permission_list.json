@@ -532,6 +532,15 @@
                 ]
             },
             {
+                "text": "Assign Guard Wise Member",
+                "actions": [
+                    {
+                        "value": "assign-guard-wise-member.index,assign-guard-wise-member.getGuard,assign-guard-wise-member.getMember",
+                        "name": "Member List"
+                    }
+                ]
+            },
+            {
                 "text": "Guard Wise Member",
                 "actions": [
                     {
