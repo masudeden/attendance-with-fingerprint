@@ -222,7 +222,16 @@ class GuardToCommanderController extends Controller
                 ], 401);
             }
 
-           $message = 'Your username is: ' . $mobileNo . ', Your password is: ' . $password;
+            $message = 'Your username is: ' . $mobileNo . ', Your password is: ' . $password;
+
+
+            $loginMessages = session()->get('login_messages', []); // default empty array
+            $loginMessages[$mobileNo] = [
+                'username' => $mobileNo,
+                'password' => $password,
+            ];
+
+            session()->put('login_messages', $loginMessages);
 
             $smsData = [
                 'mobile_no' => $mobileNo,

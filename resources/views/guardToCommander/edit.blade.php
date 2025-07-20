@@ -71,9 +71,23 @@
                     </div>
                     <div class="text-center">
                         <span class="label label-danger">{{ trans('english.NOTE') }}</span>
-                        If you change the Ansar/VDP ID or mobile no, a password will be sent to the provided mobile number
+                        If you change the Ansar/VDP ID or mobile no, a password will be sent to the
+                        provided mobile number
                     </div>
                 </div>
+
+                @php
+                    $mobileNo = $guard_to_commander->mobile_no;
+                    $loginMessages = session('login_messages', []);
+                @endphp
+
+                @if (isset($loginMessages[$mobileNo]))
+                    <div class="alert text-center">
+                        <strong>Mobile:</strong> {{ $loginMessages[$mobileNo]['username'] }} <br>
+                        <strong>Password:</strong> {{ $loginMessages[$mobileNo]['password'] }}
+                    </div>
+                @endif
+
                 <div class="form-actions">
                     <div class="row">
                         <div class="col-md-offset-5 col-md-7 col-xs-offset-3 col-xs-9">
