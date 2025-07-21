@@ -5,17 +5,12 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Session;
 use Redirect;
-use Helper;
 use Validator;
 use App\Models\AssignDeviceToGuard;
 use App\Models\Guard;
-use App\Models\OtpLimit;
-use App\Models\OtpSendLog;
 use App\Services\OtpService;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Validation\Rule;
 
@@ -103,6 +98,15 @@ class DeviceBindingController extends Controller
 
         $mobileNo = $request->mobile_no;
         $deviceId = $request->device_id;
+        $guardId = $request->guard_id;
+
+        $alreadySetDeviceId = AssignDeviceToGuard::where('guard_id', $guardId)
+            ->whereNot('id', $request->id)
+            ->exists();
+
+        if ($alreadySetDeviceId) {
+            return response()->json(['status' => false, 'heading' => 'Device ID can be assigned to a guard only once!'], 409);
+        }
 
         $existData = AssignDeviceToGuard::where('id', $request->id)
             ->where('mobile_no', $mobileNo)

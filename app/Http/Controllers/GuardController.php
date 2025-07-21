@@ -29,7 +29,7 @@ class GuardController extends Controller
             ->when($searchText, function ($query, $searchText) {
                 return $query->search($searchText); // Use the search scope
             })
-            ->when($status, function ($query, $status) {
+            ->when(isset($status), function ($query) use ($status) {
                 return $query->status($status);
             });
 

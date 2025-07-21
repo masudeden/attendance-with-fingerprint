@@ -152,47 +152,16 @@
             error: function(jqXhr) {
                 App.unblockUI();
 
-                let heading = jqXhr.responseJSON?.heading || 'Error';
-                let message = jqXhr.responseJSON?.message ||
-                    'Something went wrong';
-
-                if (jqXhr.status === 400 && typeof message === 'object') {
-                    let errorsHtml = '';
-                    $.each(message, function(key, value) {
-                        errorsHtml += '<li>' + value[0] + '</li>';
-                    });
-                    toastr.error(errorsHtml, heading, options);
-                } else {
-                    toastr.error(message, heading, options);
-                }
-                $('.device-bind-btn').prop("disabled", false);
-            }
-        });
-    });
-
-    $(document).on("click", "#otpVerify", function() {
-        var formData = new FormData($('#deviceBindForm')[0]);
-        $.ajax({
-            url: "{{ URL::to('device-bind/otp-verify') }}",
-            type: "POST",
-            datatype: 'json',
-            cache: false,
-            contentType: false,
-            processData: false,
-            data: formData,
-            beforeSend: function() {
-                $('#otpVerify').prop("disabled", true);
-            },
-            success: function(res) {
-                setTimeout(function() {
-                    window.location.href =
-                        "{{ url('device-binding') }}";
-                }, 1000);
-                toastr.success(res.heading, res.message, options);
-                App.unblockUI();
-            },
-            error: function(jqXhr, ajaxOptions, thrownError) {
                 if (jqXhr.status == 400) {
+                    var errorsHtml = '';
+                    var errors = jqXhr.responseJSON.message;
+                    $.each(errors, function(key, value) {
+                        errorsHtml += '<li>' + value[0] +
+                            '</li>';
+                    });
+                    toastr.error(errorsHtml, jqXhr.responseJSON
+                        .heading, options);
+                } else if (jqXhr.status == 409) {
                     var errorsHtml = '';
                     var errors = jqXhr.responseJSON.message;
                     $.each(errors, function(key, value) {
@@ -209,8 +178,7 @@
                     toastr.error('Error', 'Something went wrong',
                         options);
                 }
-                $('#otpVerify').prop(
-                    "disabled", false);
+                $('.device-bind-btn').prop("disabled", false);
             }
         });
     });
