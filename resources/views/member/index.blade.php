@@ -11,11 +11,11 @@
                 <div class="portlet box green">
                     <div class="portlet-title">
                         <div class="caption">
-                            <i class="fa fa-user"></i>Member List
+                            <i class="fa fa-user"></i>@lang('english.MEMBER') @lang('english.LIST')
                         </div>
                         <div class="actions">
                             <a href="{{ URL::to('import-member-ui') }}" class="btn btn-default btn-sm">
-                                <i class="fa fa-plus"></i> Import Member</a>
+                                <i class="fa fa-plus"></i> Import @lang('english.MEMBER')</a>
 
                             @if (Helper::isPermissionExists('member.create'))
                                 <a href="{{ URL::to('member/create' . Helper::queryPageStr($qpArr)) }}"
@@ -87,7 +87,7 @@
 
                             </div> --}}
 
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="control-label">{{ trans('english.ATTENDANCE_TYPE') }}</label>
                                     {{ Form::select('attendance_type_id', $attendanceTypeList, Request::get('attendance_type_id'), ['class' => 'form-control dopdownselect', 'id' => 'attendanceTypeId']) }}
@@ -107,7 +107,7 @@
 
                         {{ Form::close() }}
                         <div class="row">
-                            <div class="table-responsive">
+                            <div class="table-responsive table-scrollbar">
                                 <div class="col-md-12">
                                     <table class="table table-striped table-bordered table-hover">
                                         <thead>

@@ -5993,25 +5993,29 @@ button#commanderAssign {
 .others-cart .others-content.guard_devices_check_in {
     margin: 10px 10px 10px 10px;
     background: #50D3D3 !important;
-    border-radius: 6px !important;height: 85px;
+    border-radius: 6px !important;
+    height: 85px;
 }
 
 .others-cart .others-content.individual_devices {
     margin: 10px 10px 10px 10px;
     background: #529DD1 !important;
-    border-radius: 6px !important;height: 85px;
+    border-radius: 6px !important;
+    height: 85px;
 }
 
 .others-cart .others-content.active_devices {
     margin: 10px 10px 10px 10px;
     background: #52D18F !important;
-    border-radius: 6px !important;height: 85px;
+    border-radius: 6px !important;
+    height: 85px;
 }
 
 .others-cart .others-content.inactive_devices {
     margin: 10px 10px 10px 10px;
     background: #A9D152 !important;
-    border-radius: 6px !important;height: 85px;
+    border-radius: 6px !important;
+    height: 85px;
 }
 
 .others-cart .others-content .title {
@@ -6039,6 +6043,7 @@ button#commanderAssign {
     color: #000;
     margin-left: 10px !important;
 }
+
 .others-cart-line-1,
 .others-cart-line-2 {
     display: flex;
@@ -6085,8 +6090,39 @@ button#commanderAssign {
 
 /* ✅ Responsive for mobile */
 @media (max-width: 767.98px) {
+
     .others-cart-left,
     .others-cart-right {
         flex: 1 1 100%;
     }
+}
+
+/* Member table scrollbar */
+.table-scrollbar {
+
+    & tbody {
+        max-height: 500px;
+        overflow-y: auto;
+        display: block;
+    }
+
+    & thead {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+}
+
+/* Scrollbar styling for tbody */
+.table-scrollbar tbody::-webkit-scrollbar {
+    width: 8px;
+}
+
+.table-scrollbar tbody::-webkit-scrollbar-thumb {
+    background-color: #A8A8A8;
+    border-radius: 5px;
+}
+
+.table-scrollbar tbody::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
 }
