@@ -258,7 +258,13 @@ class GuardToCommanderController extends Controller
                     ]);
                 }
 
-                Member::where('ansar_id', $ansarId)->update(['password' => Hash::make($password)]);
+                Member::where('ansar_id', $ansarId)
+                    ->orWhere('vdp_id', $ansarId)
+                    ->update([
+                        'password' => Hash::make($password),
+                        'username' => $mobileNo,
+                        'mobile_no' => $mobileNo,
+                    ]);
 
                 if ($id) {
                     // Update existing record
@@ -305,6 +311,7 @@ class GuardToCommanderController extends Controller
     {
         $member = Member::with('memberGuard')
             ->where('ansar_id', $request->ansar_id)
+            ->orWhere('vdp_id', $request->ansar_id)
             ->whereRelation('memberGuard', 'guard_id', $request->guard_id)
             ->first();
 

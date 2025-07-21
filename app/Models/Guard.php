@@ -37,7 +37,7 @@ class Guard extends Model
     // Define a scope for status check
     public function scopeStatus($query, $status)
     {
-        if (!empty($status)) {
+        if (isset($status)) {
             return $query->where('status', $status);
         }
         return $query;

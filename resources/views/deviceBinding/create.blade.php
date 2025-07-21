@@ -119,6 +119,7 @@
                 device_bind: deviceBind,
             },
             beforeSend: function() {
+                $('.device-bind-btn').prop("disabled", true);
                 App.blockUI({
                     boxed: true
                 });
@@ -135,21 +136,35 @@
                 App.unblockUI();
             },
             error: function(jqXhr) {
+                $('#deviceBindingModal').modal('hide');
                 App.unblockUI();
-
-                let heading = jqXhr.responseJSON?.heading || 'Error';
-                let message = jqXhr.responseJSON?.message ||
-                    'Something went wrong';
-
-                if (jqXhr.status === 400 && typeof message === 'object') {
-                    let errorsHtml = '';
-                    $.each(message, function(key, value) {
-                        errorsHtml += '<li>' + value[0] + '</li>';
+                if (jqXhr.status == 400) {
+                    var errorsHtml = '';
+                    var errors = jqXhr.responseJSON.message;
+                    $.each(errors, function(key, value) {
+                        errorsHtml += '<li>' + value[0] +
+                            '</li>';
                     });
-                    toastr.error(errorsHtml, heading, options);
+                    toastr.error(errorsHtml, jqXhr.responseJSON
+                        .heading, options);
+                } else if (jqXhr.status == 409) {
+                    var errorsHtml = '';
+                    var errors = jqXhr.responseJSON.message;
+                    $.each(errors, function(key, value) {
+                        errorsHtml += '<li>' + value[0] +
+                            '</li>';
+                    });
+                    toastr.error(errorsHtml, jqXhr.responseJSON
+                        .heading, options);
+                } else if (jqXhr.status == 401) {
+                    toastr.error(jqXhr.responseJSON.message, jqXhr
+                        .responseJSON.heading,
+                        options);
                 } else {
-                    toastr.error(message, heading, options);
+                    toastr.error('Error', 'Something went wrong',
+                        options);
                 }
+                $('.device-bind-btn').prop("disabled", false);
             }
         });
     });
