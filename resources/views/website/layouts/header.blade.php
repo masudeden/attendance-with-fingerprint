@@ -117,9 +117,9 @@
         </ul>
 
         @php
-            $menuArr = App\Http\Controllers\FrontendAutoLoaderController::getMenu();
+            $menuArr = null;
             $othersInfo = App\Http\Controllers\FrontendAutoLoaderController::getOthersInfo();
-            $scrollmessageList = $othersInfo['scrollmessageList'];
+            $scrollmessageList = null;
         @endphp
 
         <header class="header header-14">
@@ -127,7 +127,7 @@
                 <div class="top-header">
 
                     <!--scrollbar start-->
-                    @if (!$scrollmessageList->isEmpty())
+                    {{-- @if (!$scrollmessageList->isEmpty())
                         <div class="scroll">
                             <span class="scroll-title">@lang('bangla.UPDATES'): </span>
                             <div class="marquee marquee2">
@@ -142,7 +142,7 @@
                                 ?>
                             </div>
                         </div>
-                    @endif
+                    @endif --}}
                     <!--end scrollbar section -->
 
                     <div class="container top-bar-part">

@@ -100,8 +100,8 @@ class MemberSyncController extends Controller
                             $memberData['member_group_id'] = 1; // Super Admin
                         } else if (in_array($memberData['type'], [77])) {
                             $memberData['member_group_id'] = 2; // Admin
-                        } else if (in_array($memberData['type'], [33])) {
-                            $memberData['member_group_id'] = 3; // AV HQ
+                        } else if (in_array($memberData['type'], [33])) { //dg for this username
+                            $memberData['member_group_id'] = 2; // AV HQ
                         } else if (in_array($memberData['type'], [66])) {
                             $memberData['member_group_id'] = 4; // RC
                         } else if (in_array($memberData['type'], [22])) {
@@ -150,7 +150,7 @@ class MemberSyncController extends Controller
                             'father_name' => $memberData['father_name'] ?? null,
                             'mother_name' => $memberData['mother_name'] ?? null,
                             'date_of_birth' => $memberData['date_of_birth'] ?? null,
-                            'status' => $memberData['status'] ?? '1',
+                            'status' => $memberData['status'] == '1' ? '1' : '2',
                             'designation' => $memberData['designation'] ?? null,
                             'member_group_id' => $memberData['member_group_id'],
                             'attendance_type_id' => $memberData['attendance_type_id'] ?? null,

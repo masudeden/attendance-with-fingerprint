@@ -1,9 +1,9 @@
 <footer class="footer footer-custom">
     @php
-        $menuArr = App\Http\Controllers\FrontendAutoLoaderController::getMenu();
+        $menuArr = [];
         $othersInfo = App\Http\Controllers\FrontendAutoLoaderController::getOthersInfo();
         $contactInfo = $othersInfo['contactInfo'];
-        $importantLinks = $othersInfo['importantLinks'];
+        $importantLinks = null;
     @endphp
 
     <div class="footer-first">

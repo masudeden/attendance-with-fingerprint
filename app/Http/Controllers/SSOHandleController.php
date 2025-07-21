@@ -2,21 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Member;
 use App\Models\MemberToProject;
 use App\Models\Project;
-use Firebase\JWT\BeforeValidException;
-use Firebase\JWT\ExpiredException;
 use Firebase\JWT\JWT;
-use Firebase\JWT\Key;
-use Firebase\JWT\SignatureInvalidException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\URL;
-use UnexpectedValueException;
 
 class SSOHandleController extends Controller
 {
@@ -44,8 +38,9 @@ class SSOHandleController extends Controller
             return redirect()->route('members.dashboard');
         }
 
+        $projectId = $project->id;
         // Validate the member is assigned to the project
-        if (!in_array($project->id, $assignedProjects)) {
+        if (!in_array($projectId, $assignedProjects)) {
             Session::flash('error', __('bangla.আপনাকে এই প্রজেক্টে অ্যাসাইন করা হয়নি'));
             return redirect()->route('members.dashboard');
         }
@@ -62,6 +57,20 @@ class SSOHandleController extends Controller
             $projectGuard = 'members';
         }
 
+        $username = '';
+
+        // Decode JSON to associative array
+        $projectWiseUsername = !empty($member->project_wise_username)
+            ? json_decode($member->project_wise_username, true)
+            : [];
+
+        // Check if username exists for this project
+        if (!empty($projectWiseUsername) && isset($projectWiseUsername[$projectId])) {
+            $username = $projectWiseUsername[$projectId];
+        } else {
+            $username = $member->username;
+        }
+
         //JWT token payload
         $payload = [
             'iss' => URL::to('/'), // issuer
@@ -73,7 +82,7 @@ class SSOHandleController extends Controller
 
             // Additional payload data
             'action' => 'login',
-            'sub' => $member->username,
+            'sub' => $username,
             'guard' => $projectGuard,
             'success_redirect_url' => $project->success_redirect_url,
             'error_redirect_url' => URL::to('/members-dashboard'),
@@ -124,6 +133,22 @@ class SSOHandleController extends Controller
 
 
         foreach ($projects as $project) {
+
+
+            $username = '';
+
+            // Decode JSON to associative array
+            $projectWiseUsername = !empty($member->project_wise_username)
+                ? json_decode($member->project_wise_username, true)
+                : [];
+
+            // Check if username exists for this project
+            if (!empty($projectWiseUsername) && isset($projectWiseUsername[$project->id])) {
+                $username = $projectWiseUsername[$project->id];
+            } else {
+                $username = $member->username;
+            }
+
             $payload = [
                 'iss' => URL::to('/'),
                 'aud' => $project->project_url,
@@ -131,7 +156,7 @@ class SSOHandleController extends Controller
                 'exp' => now()->addMinutes(10)->timestamp,
                 'jti' => bin2hex(random_bytes(16)),
                 'action' => 'logout',
-                'sub' => $member->username,
+                'sub' => $username,
 
                 'guard' => $project->login_guard ?? 'web',
                 'logout_param' => $request->logout_mode ?? '',
@@ -192,7 +217,16 @@ class SSOHandleController extends Controller
             ], 400);
         }
 
-        $member = DB::table('members')->where('username', $username)->first();
+        $member = DB::table('members')->where('status', '1')->where('username', $username)->first();
+
+        if (empty($member)) {
+            // Try to find member by project_wise_username
+            $member = DB::table('members')
+                ->where('status', '1')
+                ->whereRaw("JSON_SEARCH(project_wise_username, 'one', ?) IS NOT NULL", [$username])
+                ->first();
+        }
+        
         if (empty($member)) {
             return response()->json([
                 'status' => false,
