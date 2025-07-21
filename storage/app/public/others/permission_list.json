@@ -456,6 +456,14 @@
                     {
                         "value": "member.otpMobileNumberSetup,member.otpSend,member.otpReSend,member.otpVerifyAndSetupMobile",
                         "name": "Member OTP mobile number setup"
+                    },
+                    {
+                        "value": "member.projectAndUsernameSetupModal",
+                        "name": "Member Project and Username Setup Show"
+                    },
+                    {
+                        "value": "member.projectAndUsernameSetup",
+                        "name": "Member Project and Username Setup"
                     }
                 ]
             }

@@ -84,6 +84,10 @@
                                 <button class="import-btn" data-project="avmis_member">Start Import from AVMIS
                                     Member</button>
                                 <button class="import-btn" data-project="avmis_user">Start Import from AVMIS User</button>
+                                <br>
+                                <button class="import-btn" data-project="emis_guard">Start Import from EMIS Guard</button>
+                                <button class="import-btn" data-project="emis_ansar">Start Import from EMIS Ansar</button>
+                                <button class="import-btn" data-project="emis_user">Start Import from EMIS User</button>
 
                                 <div id="import-title" style="font-weight:bold; margin-top:10px; display:none;"></div>
 
@@ -96,8 +100,9 @@
 
                                 <!-- Time & ETA -->
                                 <div id="time-info" style="display:none; margin-top:10px;">
-                                    <strong>⏱️ Elapsed:</strong> <span id="elapsed">0s</span> |
-                                    <strong>🔜 ETA:</strong> <span id="eta">Estimating...</span>
+                                    <strong>⏱️ Elapsed:</strong> <span id="elapsed">0s</span>
+                                     {{-- |
+                                    <strong>🔜 ETA:</strong> <span id="eta">Estimating...</span> --}}
                                 </div>
 
                                 <div id="progress-container">
@@ -128,7 +133,11 @@
                 let startTime = Date.now(); // 🔁 Start time
                 let timerInterval;
 
-                const importUrl = @json(URL::to('/import-member'));
+                var importUrl = @json(URL::to('/import-member'));
+                if (projectKey == "emis_guard") {
+                    var importUrl = @json(URL::to('/import-guard'));
+                }
+                
                 const progressBar = $('#progress-bar');
                 const resultBox = $('#result');
                 const progressContainer = $('#progress-container');
@@ -138,6 +147,9 @@
                 const projectNames = {
                     avmis_member: 'AVMIS Member',
                     avmis_user: 'AVMIS User',
+                    emis_ansar: 'EMIS Ansar',
+                    emis_user: 'EMIS User',
+                    emis_guard: 'EMIS Guard',
                     // Add more mappings as needed
                 };
 

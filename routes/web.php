@@ -270,6 +270,9 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
     Route::post('member/otp-send', [MemberController::class, 'otpSend'])->name('member.otpSend');
     Route::post('member/otp-resend', [MemberController::class, 'otpReSend'])->name('member.otpReSend');
     Route::post('member/otp-verify-and-setup-mobile', [MemberController::class, 'otpVerifyAndSetupMobile'])->name('member.otpVerifyAndSetupMobile');
+    
+    Route::post('member/project-and-username-setup-modal', [MemberController::class, 'projectAndUsernameSetupModal'])->name('member.projectAndUsernameSetupModal');
+    Route::post('member/project-and-username-setup', [MemberController::class, 'projectAndUsernameSetup'])->name('member.projectAndUsernameSetup');
 
 
     // Scroll Message
@@ -332,4 +335,5 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
 
     Route::view('import-member-ui', 'member.import-members');
     Route::get('import-member', [MemberSyncController::class, 'memberImport']);
+    Route::get('import-guard', [MemberSyncController::class, 'guardImport']);
 });

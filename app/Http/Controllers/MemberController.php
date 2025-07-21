@@ -174,6 +174,18 @@ class MemberController extends Controller
             $validatedData['attendance_type_id'] = $request->attendance_type_id ?? null;
             $validatedData['password'] = Hash::make($request->password);
 
+            if (!empty($validatedData['project_id']) && !empty($validatedData['username'])) {
+                foreach ($validatedData['project_id'] as $projectId) {
+                    // If username for this project is missing, default to core username
+                    if (empty($validatedData['project_usernames'][$projectId])) {
+                        $validatedData['project_usernames'][$projectId] = $validatedData['username'];
+                    }
+                }
+            }
+
+            // Save as JSON string
+            $validatedData['project_wise_username'] = json_encode($validatedData['project_usernames'] ?? []);
+
             $member = Member::create($validatedData);
 
             if ($request->has('project_id') && is_array($request->project_id)) {
@@ -313,6 +325,17 @@ class MemberController extends Controller
 
             $validatedData['photo'] = !empty($photoPath) ? $photoPath : $request->photo;
             $validatedData['attendance_type_id'] = $request->attendance_type_id ?? null;
+
+            if (!empty($validatedData['project_id']) && !empty($validatedData['username'])) {
+                foreach ($validatedData['project_id'] as $projectId) {
+                    if (empty($validatedData['project_usernames'][$projectId])) {
+                        $validatedData['project_usernames'][$projectId] = $validatedData['username'];
+                    }
+                }
+            }
+
+            // Save as JSON string
+            $validatedData['project_wise_username'] = json_encode($validatedData['project_usernames'] ?? []);
 
             $member->update($validatedData);
 
@@ -652,5 +675,73 @@ class MemberController extends Controller
         } else {
             return Response::json(array('heading' => 'Error', 'message' => __('english.YOUR_OTP_IS_NOT_MATCHED')), 401);
         }
+    }
+
+    public function projectAndUsernameSetupModal(Request $request)
+    {
+        $id = $request->user_id;
+
+        $data = Member::find($id);
+        $coreUsername = $data->username;
+        $projectWiseUsername = $data->project_wise_username; //json field
+        $assignedProjects = $data->projects;
+
+        $projectList = Project::status('1')->orderBy('order', 'asc')->pluck('title', 'id')->toArray();
+
+        $view = view('member.projectAndUsernameSetupModal', compact('data', 'assignedProjects', 'projectList'))->render();
+        return response()->json(['html' => $view, 'data' => $data]);
+    }
+
+    public function projectAndUsernameSetup(Request $request)
+    {
+        $request->validate([
+            'user_id' => 'required|exists:members,id',
+            'projects' => 'required|array|min:1', // Must select at least 1 project
+            'project_usernames' => 'array',
+            // 'username' => [
+            //     'required',
+            //     'min:4',
+            //     'max:45',
+            //     // 'regex:/^[a-zA-Z0-9\-]+$/',
+            //     'unique:members',
+            // ],
+        ], [
+            'projects.required' => 'You must select at least one project.',
+            'projects.min' => 'You must select at least one project.',
+        ]);
+
+        // Get project titles for error messages
+        $projectNames = Project::whereIn('id', $request->projects ?? [])->pluck('title', 'id')->toArray();
+
+        $errors = [];
+
+        // Validate usernames for selected projects
+        foreach ($request->projects as $projectId) {
+            if (empty($request->project_usernames[$projectId])) {
+                $projectTitle = $projectNames[$projectId] ?? "Project ID {$projectId}";
+                $errors[] = "Username is required for project: {$projectTitle}";
+            }
+        }
+
+        // Return validation errors if any
+        if (!empty($errors)) {
+            return response()->json([
+                'status' => false,
+                'message' => $errors,
+            ], 422);
+        }
+
+        $member = Member::findOrFail($request->user_id);
+
+        // Save project assignments and usernames
+        $member->projects()->sync($request->projects);
+        $member->project_wise_username = json_encode($request->project_usernames ?? []);
+        $member->save();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Project and username setup updated successfully',
+            'data' => $member
+        ]);
     }
 }

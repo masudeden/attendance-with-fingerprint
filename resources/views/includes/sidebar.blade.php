@@ -260,7 +260,7 @@ $action = Route::currentRouteAction();
             @endphp
 
             @if ($hasMemberMPermissions)
-                <li class="nav-item <?php echo in_array($routeName, ['project', 'memberGroup', 'member', 'member-group-permission']) ? 'start active open' : ''; ?>">
+                <li class="nav-item <?php echo in_array($routeName, ['project', 'memberGroup', 'member', 'import-member-ui', 'member-group-permission']) ? 'start active open' : ''; ?>">
                     <a href="javascript:;" class="nav-link nav-toggle">
                         <i class="fa fa-user"></i>
                         <span class="title">@lang('english.MEMBER') @lang('english.MANAGEMENT')</span>
@@ -296,7 +296,7 @@ $action = Route::currentRouteAction();
                             </li>
                         @endif
                         @if (Helper::isPermissionExists('member.index'))
-                            <li class="nav-item <?php echo $routeName == 'member' ? 'start active open' : ''; ?>">
+                            <li class="nav-item <?php echo $routeName == 'member' || $routeName == 'import-member-ui' ? 'start active open' : ''; ?>">
                                 <a href="{{ URL::to('member') }}" class="nav-link ">
                                     <i class="fas fa-user"></i>
                                     <span class="title">{{ trans('english.MEMBER') }}</span>

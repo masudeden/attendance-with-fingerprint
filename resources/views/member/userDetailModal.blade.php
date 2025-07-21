@@ -52,7 +52,7 @@
                     {{ !empty($data->username) ? $data->username : 'N/A' }}</p>
 
                 <p><span>@lang('english.ATTENDANCE_TYPE')</span>:
-                    {{ isset($data->attendanceType) ? $data->attendanceType->name : 'N/A' }}
+                    {{ isset($data->attendanceType) ? $data->attendanceType->name : 'Not Required' }}
                 </p>
 
                 <p><span>@lang('english.PROJECT')</span>:<br>

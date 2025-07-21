@@ -93,9 +93,11 @@
                                     {{ Form::select('attendance_type_id', $attendanceTypeList, Request::get('attendance_type_id'), ['class' => 'form-control dopdownselect', 'id' => 'attendanceTypeId']) }}
                                 </div>
                             </div>
+                        </div>
 
-                            <div class="col-md-1">
-                                <div class="form-group margin-top-25">
+                        <div class="row">
+                            <div class="col-md-12 text-center">
+                                <div class="form-group">
                                     <button type="submit" class="btn btn-md green btn-outline filter-submit">
                                         <i class="fa fa-search"></i> Filter
                                     </button>
@@ -125,6 +127,7 @@
                                                         Helper::isPermissionExists('member.statusChange') ||
                                                         Helper::isPermissionExists('member.change_pass') ||
                                                         Helper::isPermissionExists('users.otpMobileNumberSetup') ||
+                                                        Helper::isPermissionExists('member.projectAndUsernameSetupModal') ||
                                                         Helper::isPermissionExists('member.getUserInfo'))
                                                     <th class='text-center th-action'>
                                                         {{ trans('english.ACTION') }}</th>
@@ -165,7 +168,7 @@
                                                                 @endforeach
                                                             @endif
                                                         </td>
-                                                        <td>{{ isset($value->attendanceType) ? $value->attendanceType->name : '' }}
+                                                        <td>{{ isset($value->attendanceType) ? $value->attendanceType->name : 'Not Required' }}
 
                                                         <td class="text-center">
                                                             @if ($value->status == '1')
@@ -179,6 +182,7 @@
                                                                 Helper::isPermissionExists('member.statusChange') ||
                                                                 Helper::isPermissionExists('member.change_pass') ||
                                                                 Helper::isPermissionExists('member.otpMobileNumberSetup') ||
+                                                                Helper::isPermissionExists('member.projectAndUsernameSetupModal') ||
                                                                 Helper::isPermissionExists('member.getUserInfo'))
                                                             <td class="action-center r td-action">
                                                                 <div class="text-center user-action">
@@ -191,7 +195,7 @@
                                                                     if (!empty($dd)) {
                                                                         $param = '';
                                                                         $sn = 1;
-
+                                                                    
                                                                         foreach ($dd as $key => $item) {
                                                                             if ($sn === 1) {
                                                                                 $param .= $key . '=' . $item;
@@ -235,6 +239,22 @@
                                                                             data-placement="top">
                                                                             <span class="btn btn-success btn-xs">
                                                                                 <i class='fa fa-mobile-alt'
+                                                                                    style="margin-right: -3px;"></i>&nbsp;
+                                                                            </span>
+                                                                        </a>
+                                                                    @endif
+
+                                                                    @if (Helper::isPermissionExists('member.projectAndUsernameSetupModal'))
+                                                                        <a class="tooltips project-username-setup mb-1"
+                                                                            data-toggle="modal"
+                                                                            data-target="#userProjectUsernameSetupModal"
+                                                                            data-id="{{ $value->id }}"
+                                                                            href="#userProjectUsernameSetupModal"
+                                                                            title="Setup Project and Username"
+                                                                            data-container="body" data-trigger="hover"
+                                                                            data-placement="top">
+                                                                            <span class="btn btn-success btn-xs">
+                                                                                <i class='fa fa-plus'
                                                                                     style="margin-right: -3px;"></i>&nbsp;
                                                                             </span>
                                                                         </a>
@@ -319,6 +339,14 @@
     <div id="userOtpSetupModal" class="modal fade" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="col-md-12" id="userOtpSetupModalShow">
+
+            </div>
+        </div>
+
+    </div>
+    <div id="userProjectUsernameSetupModal" class="modal fade" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="col-md-12" id="userProjectUsernameSetupModalShow">
 
             </div>
         </div>
@@ -420,6 +448,48 @@
                 success: function(response) {
                     $('#userOtpSetupModalShow').html(''); // blank before load.
                     $('#userOtpSetupModalShow').html(response.html); // load here
+                },
+                error: function(jqXhr, ajaxOptions, thrownError) {
+                    if (jqXhr.status == 400) {
+                        var errorsHtml = '';
+                        var errors = jqXhr.responseJSON.message;
+                        $.each(errors, function(key, value) {
+                            errorsHtml += '<li>' + value[0] +
+                                '</li>';
+                        });
+                        toastr.error(errorsHtml, jqXhr.responseJSON
+                            .heading,
+                            options);
+                    } else if (jqXhr.status == 401) {
+                        toastr.error(jqXhr.responseJSON.message, '',
+                            options);
+                    } else {
+                        toastr.error('Error', 'Something went wrong',
+                            options);
+                    }
+                    App.unblockUI();
+                }
+            });
+
+        });
+        $(document).on('click', '.project-username-setup', function(e) {
+            e.preventDefault();
+            var userId = $(this).data('id');
+
+            $.ajax({
+                url: "{{ URL::to('member/project-and-username-setup-modal') }}",
+                type: "POST",
+                dataType: 'json',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    user_id: userId,
+                },
+
+                success: function(response) {
+                    $('#userProjectUsernameSetupModalShow').html(''); // blank before load.
+                    $('#userProjectUsernameSetupModalShow').html(response.html); // load here
                 },
                 error: function(jqXhr, ajaxOptions, thrownError) {
                     if (jqXhr.status == 400) {
