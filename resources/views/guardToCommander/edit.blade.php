@@ -28,12 +28,12 @@
                                 <label class="control-label col-md-4" for="guardId">@lang('english.GUARD_LIST')
                                     :<span class="text-danger">* </span></label>
                                 <div class="col-md-6">
-                                    {!! Form::select('guard_id', $guardList, $guard_to_commander->guard_id, [
+                                    {!! Form::select('guard_id', $guardList, $guard_to_commander->guard_api_parent_key, [
                                         'id' => 'guardId',
                                         'class' => 'form-control js-source-states',
                                         'disabled' => 'disabled',
                                     ]) !!}
-                                    {!! Form::hidden('guard_id', $guard_to_commander->guard_id) !!}
+                                    {!! Form::hidden('guard_id', $guard_to_commander->guard_api_parent_key) !!}
                                     <span class="text-danger">{{ $errors->first('guard_id') }}</span>
                                 </div>
                             </div>

@@ -72,19 +72,10 @@ class District extends Model
 
     public function range()
     {
-        return $this->belongsTo('App\Models\Range', 'range_id');
+        return $this->belongsTo(Range::class, 'range_id');
     }
     public function division()
     {
-        return $this->belongsTo('App\Models\Division', 'division_id');
-    }
-    public function cityCorporations()
-    {
-        return $this->hasMany(CityCorporation::class, 'district_id', 'id');
-    }
-
-    public function pourashavas()
-    {
-        return $this->hasMany(Pourashava::class, 'district_id', 'id');
+        return $this->belongsTo(Division::class, 'division_id');
     }
 }

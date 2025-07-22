@@ -1,11 +1,9 @@
 <div class="modal-content user-details-modal-content" id="modal-content">
     <span class="top-left">
-        <img class="" src="{{ asset('public/img/modal_layers/top_left.png') }}"
-            alt="featured Image" />
+        <img class="" src="{{ asset('public/img/modal_layers/top_left.png') }}" alt="featured Image" />
     </span>
     <span class="top-right">
-        <img class="" src="{{ asset('public/img/modal_layers/top_right.png') }}"
-            alt="featured Image" />
+        <img class="" src="{{ asset('public/img/modal_layers/top_right.png') }}" alt="featured Image" />
     </span>
     <div class="modal-header clone-modal-header margin-bottom-25">
         <div class="col-md-11">
@@ -65,7 +63,9 @@
             <span class="resend-timer-count display-none" id="resend-timer-count"></span>
         </div>
 
-        <p>Your otp is: {{ request()->session()->get('otp_info')['otp'] }}</p>
+        <div class="apply-card">
+            <p>Your otp is: {{ request()->session()->get('otp_info')['otp'] }}</p>
+        </div>
 
         <div class="modal-footer">
             <button type="button" data-dismiss="modal" data-placement="left"
@@ -76,18 +76,15 @@
     {!! Form::close() !!}
 
     <span class="bottom-left">
-        <img class="" src="{{ asset('public/img/modal_layers/bottom_left.png') }}"
-            alt="featured Image" />
+        <img class="" src="{{ asset('public/img/modal_layers/bottom_left.png') }}" alt="featured Image" />
     </span>
     <span class="bottom-right">
-        <img class="" src="{{ asset('public/img/modal_layers/bottom_right.png') }}"
-            alt="featured Image" />
+        <img class="" src="{{ asset('public/img/modal_layers/bottom_right.png') }}" alt="featured Image" />
     </span>
 </div>
 
 
 <script type="text/javascript">
-
     $(document).on("click", "#otpVerify", function() {
         var formData = new FormData($('#deviceBindForm')[0]);
         $.ajax({
@@ -162,7 +159,7 @@
             },
             success: function(res) {
                 $('.loading-wave').addClass('display-none');
-                $('#viewOtpVerify').html(res.html);
+                $('.apply-card').html(res.html);
 
                 $('.resend-title').addClass('display-none');
                 $('.resend-btn').addClass('display-none');

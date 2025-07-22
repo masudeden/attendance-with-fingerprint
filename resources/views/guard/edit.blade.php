@@ -28,6 +28,10 @@
                                                 :<span class="required"> *</span></label>
                                             <div class="col-md-8">
                                                 {{ Form::select('upazila_id', $upazilaList, Request::get('upazila_id'), ['class' => 'form-control dopdownselect', 'id' => 'upazilaId']) }}
+                                                <div class="clearfix margin-top-10">
+                                                    <span class="label label-danger">@lang('english.FORMAT')</span>
+                                                    Upazila/Thana > District > Division
+                                                </div>
                                                 <span class="help-block text-danger">
                                                     {{ $errors->first('upazila_id') }}</span>
                                             </div>

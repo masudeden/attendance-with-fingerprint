@@ -38,16 +38,16 @@ class GuardToCommander extends Model
     public function scopeGuard($query, $guard)
     {
         if (!empty($guard)) {
-            return $query->where('guard_id', $guard);
+            return $query->where('guard_api_parent_key', $guard);
         }
         return $query;
     }
 
     public function commandarGuard()
     {
-        return $this->belongsTo(Guard::class, 'guard_id');
+        return $this->belongsTo(Guard::class, 'guard_api_parent_key', 'api_parent_key');
     }
-    
+
     public function member()
     {
         return $this->belongsTo(Member::class, 'member_id');

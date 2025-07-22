@@ -99,9 +99,9 @@
                                     <tr>
                                         <td class="vcenter text-center">{{ ++$sl }}</td>
                                         <td class="vcenter text-center" width='20%'>
-                                            {{ $target->commandarGuard->guard_name ?? null }}
+                                            {{ $target->commandarGuard?->guard_name ?? null }}
                                         </td>
-                                        <td class="vcenter text-center">{{ $target->member->name_bn }}
+                                        <td class="vcenter text-center">{{ $target->member?->name_bn }}
                                         </td>
                                         <td class="vcenter text-center">
                                             {{ $target->member?->ansar_id ?? ($target->member?->vdp_id ?? '') }}

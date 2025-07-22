@@ -83,6 +83,7 @@
                                         <th class="text-center">{{ trans('english.UPAZILA') }}</th>
                                         <th class="text-center">{{ trans('english.ADDRESS') }}</th>
                                         <th class="text-center">{{ trans('english.CONTACT_NO') }}</th>
+                                        <th class="text-center">{{ trans('english.PROJECT') }}</th>
                                         <th class="text-center">{{ trans('english.STATUS') }}</th>
                                         @if (Helper::isPermissionExists('guard.edit') || Helper::isPermissionExists('guard.destroy'))
                                             <th class='text-center'>{{ trans('english.ACTION') }}</th>
@@ -105,6 +106,7 @@
                                                 <td>{{ $value->upazila->name ?? null }}</td>
                                                 <td>{{ $value->address ?? null }}</td>
                                                 <td>{{ $value->contact_no ?? null }}</td>
+                                                <td>{{ $value->project?->title ?? null }}</td>
                                                 <td class="text-center">
                                                     @if ($value->status == '1')
                                                         <span

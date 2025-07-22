@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\District;
-use App\Models\Division;
 use Illuminate\Http\Request;
 use Session;
 use Redirect;
@@ -25,7 +23,7 @@ class GuardController extends Controller
         $searchText = $request->fil_search;
         $status = $request->status;
 
-        $targetArr = Guard::orderBy('id', 'desc')
+        $targetArr = Guard::with('project')->orderBy('id', 'desc')
             ->when($searchText, function ($query, $searchText) {
                 return $query->search($searchText); // Use the search scope
             })
@@ -87,27 +85,38 @@ class GuardController extends Controller
                 ->withErrors($validator)
                 ->withInput($request->all());
         }
+
         // Store the validated data
         $validatedData = $validator->validated(); // Get the validated data
 
-        $districtId = Upazila::where('id', $validatedData['upazila_id'])->value('district_id');
-        $divisionId = District::where('id', $districtId)->value('division_id');
+        $upazila = Upazila::with('district.division')->find($validatedData['upazila_id']);
 
-        // Merge all request data (validated data + unvalidated fields)
-        $validatedData = [
-            'division_id' => $divisionId,
-            'district_id' => $districtId,
-            'upazila_id' => $validatedData['upazila_id'],
-            'project_id' => $validatedData['project_id'],
-            'guard_name' => $validatedData['name'],
-            'address' => $validatedData['address'],
-            'contact_no' => $validatedData['contact_no'],
-            'status' => $validatedData['status'],
+        //prepare data for save
+        $guardData = [
+            'upazila_id'    => $upazila->id,
+            'upazila_text'  => $upazila->name_bn,
+
+            'district_id'   => $upazila->district?->id,
+            'district_text' => $upazila->district?->name_bn,
+
+            'division_id'   => $upazila->district?->division?->id,
+            'division_text' => $upazila->district?->division?->name_bn,
+
+            'project_id'    => $validatedData['project_id'],
+            'guard_name'    => $validatedData['name'],
+            'address'       => $validatedData['address'],
+            'contact_no'    => $validatedData['contact_no'],
+            'status'        => $validatedData['status'],
         ];
 
-        $target = Guard::create($validatedData);
+        // Create the guard
+        $guard = Guard::create($guardData);
 
-        if ($target) {
+        // Generate API parent key
+        $guard->api_parent_key = 'avcas-guard-' . $guard->id;
+        $guard->save();
+
+        if ($guard) {
             Session::flash('success',  $request->name . trans('english.HAS_BEEN_CREATED_SUCCESSFULLY'));
             return Redirect::to('guard' . $pageNumber);
         } else {
@@ -124,11 +133,11 @@ class GuardController extends Controller
             return redirect('guard');
         }
 
-        $upazilaList =    Upazila::status('1')
+        $upazilaList = Upazila::status('1')
             ->orderBy('order', 'asc')
             ->get()
             ->mapWithKeys(function ($upazila) {
-                return [$upazila->id => $upazila->name . ' > ' . ($upazila->district->name ?? null) . ' > ' . ($upazila->district->range->name ?? null) . ' > ' . ($upazila->district->range->division->name ?? null)];
+                return [$upazila->id => $upazila->name . ' > ' . ($upazila->district->name ?? null) . ' > ' . ($upazila->district->range->division->name ?? null)];
             })
             ->prepend(__('english.SELECT_UPAZILA_OPT'), '')
             ->toArray();
@@ -178,16 +187,27 @@ class GuardController extends Controller
         // Merge all request data (validated data + invalidated fields)
         $validatedData = array_merge($request->all(), $validatedData);
 
-        $validatedData = [
-            'upazila_id' => $validatedData['upazila_id'],
-            'project_id' => $validatedData['project_id'],
-            'guard_name' => $validatedData['name'],
-            'address' => $validatedData['address'],
-            'contact_no' => $validatedData['contact_no'],
-            'status' => $validatedData['status'],
+        $upazila = Upazila::with('district.division')->find($validatedData['upazila_id']);
+
+        //prepare data for save
+        $guardData = [
+            'upazila_id'    => $upazila->id,
+            'upazila_text'  => $upazila->name_bn,
+
+            'district_id'   => $upazila->district?->id,
+            'district_text' => $upazila->district?->name_bn,
+
+            'division_id'   => $upazila->district?->division?->id,
+            'division_text' => $upazila->district?->division?->name_bn,
+
+            'project_id'    => $validatedData['project_id'],
+            'guard_name'    => $validatedData['name'],
+            'address'       => $validatedData['address'],
+            'contact_no'    => $validatedData['contact_no'],
+            'status'        => $validatedData['status'],
         ];
 
-        $guard->update($validatedData);
+        $guard->update($guardData);
 
         if ($guard) {
             if ($request->order != $presentOrder) {
@@ -225,41 +245,5 @@ class GuardController extends Controller
             Session::flash('error', $guard->guard_name . trans('english.COULD_NOT_BE_DELETED'));
             return Redirect::to('guard' . $pageNumber);
         }
-    }
-
-    public function getDistrict(Request $request)
-    {
-        $divisionId = $request->division_id;
-        $districtList = District::status('1')->where('division_id', $divisionId)
-            ->orderBy('order', 'asc')
-            ->pluck('name_bn', 'id')->prepend(__('bangla.SELECT_DISTRICT_OPT'), '')->toArray();
-
-        $html = view('website.frontend.template.members.getDistrict', compact('districtList'))->render();
-        return response()->json(['html' => $html]);
-    }
-
-    public function getUpazila(Request $request)
-    {
-        $districtId = $request->district_id;
-        $addressType = $request->address_type;
-
-        // Fetch Upazila list based on address type
-        $upazilaList = Upazila::when($addressType == 1, function ($query) {
-            $query->join('unions', 'unions.upazila_id', '=', 'upazilas.id');
-        })
-            ->where('upazilas.status', '1')
-            ->where('upazilas.district_id', $districtId)
-            ->select('upazilas.id as id', 'upazilas.name_bn')
-            ->orderBy('upazilas.order', 'asc')
-            ->pluck('name_bn', 'id')
-            ->prepend(__('bangla.SELECT_UPAZILA_OPT'), '')
-            ->toArray();
-
-        if (empty($upazilaList)) {
-            $upazilaList = ['' => __('bangla.NO_DATA_FOUND')];
-        }
-
-        $html = view('website.frontend.template.members.getUpazila', compact('upazilaList'))->render();
-        return response()->json(['html' => $html]);
     }
 }

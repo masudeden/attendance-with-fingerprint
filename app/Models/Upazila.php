@@ -102,15 +102,6 @@ class Upazila extends Model
     }
     public function district()
     {
-        return $this->belongsTo('App\Models\District', 'district_id');
-    }
-
-    public function wards()
-    {
-        return $this->belongsToMany(Ward::class, CityCorporationToWardSetup::class, 'thana_id', null)->withTimestamps();
-    }
-    public function pourashavas()
-    {
-        return $this->hasMany(Pourashava::class, 'upazila_id', 'id');
+        return $this->belongsTo(District::class, 'district_id');
     }
 }
