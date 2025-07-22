@@ -6,20 +6,22 @@
         @include('includes.flash')
 
         <div class="row">
-            <div class="col-md-12">
-                <div class="attendance-block">
-                    <div class="col-md-2" style="display: flex;">
-                        <div class="imformation">
-                            <span>@lang('english.ATTENDANCE')</span><br>
-                            <label>{{ now()->format('F j, Y') }}</label>
-                        </div>
+            @if (Helper::isMemberGroupPermissionExists('dashboard.member-attendance-counting.card'))
+                <div class="col-md-12">
+                    <div class="attendance-block">
+                        <div class="col-md-2" style="display: flex;">
+                            <div class="imformation">
+                                <span>@lang('english.ATTENDANCE')</span><br>
+                                <label>{{ now()->format('F j, Y') }}</label>
+                            </div>
 
-                        <div class="icon" style="margin-left: 15px">
-                            <img src="{{ asset('public/img/dashboard/calender.png') }}" alt="Calender Image">
+                            <div class="icon" style="margin-left: 15px">
+                                <img src="{{ asset('public/img/dashboard/calender.png') }}" alt="Calender Image">
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            @endif
         </div>
 
         <div class="row">
@@ -138,14 +140,16 @@
                                             <i class="fa fa-caret-right sso-project-icon"></i>
                                         </p>
 
-                                        <p class="text-center sso-project-attendance-percent"
-                                            style="color: #000; font-weight: bold; font-size:18px; margin:3px;">
-                                            70%
-                                        </p>
-                                        <p class="text-center sso-project-attendance-percent"
-                                            style="color: #000; font-weight: bold; font-size:10px; margin:3px;">
-                                            @lang('english.ATTENDANCE')
-                                        </p>
+                                        @if (Helper::isMemberGroupPermissionExists('dashboard.member-attendance-counting.card'))
+                                            <p class="text-center sso-project-attendance-percent"
+                                                style="color: #000; font-weight: bold; font-size:18px; margin:3px;">
+                                                70%
+                                            </p>
+                                            <p class="text-center sso-project-attendance-percent"
+                                                style="color: #000; font-weight: bold; font-size:10px; margin:3px;">
+                                                @lang('english.ATTENDANCE')
+                                            </p>
+                                        @endif
                                     </a>
                                 @endforeach
                             @else

@@ -124,7 +124,7 @@ class MemberGroupPermissionController extends Controller
         $memberGroupId = $request->member_group_id;
         if ($memberGroupId) {
 
-            $prevPermission = MemberGroupPermission::where('id', $memberGroupId)->value('permission_list');
+            $prevPermission = MemberGroupPermission::where('member_group_id', $memberGroupId)->value('permission_list');
 
             $rawPermissions = json_decode($prevPermission, true);
 
@@ -141,7 +141,7 @@ class MemberGroupPermissionController extends Controller
                 // ->prepend(__('english.SELECT_USER_GROUP_OPT'), '')
                 ->toArray();
 
-                return view('memberGroupPermission.showPermissionGroupWise', $data);
+            return view('memberGroupPermission.showPermissionGroupWise', $data);
         }
 
         return view('memberGroupPermission.index', $data);
@@ -195,9 +195,6 @@ class MemberGroupPermissionController extends Controller
         return view('memberGroupPermission.showPermission', $data);
     }
 
-    /**
-     * Recursively find assigned permissions with their names
-     */
     private function getAssignedPermissionsWithNames($permissionList, $assignedPermissions)
     {
         $result = [];
@@ -252,16 +249,17 @@ class MemberGroupPermissionController extends Controller
 
             try {
                 if (!empty($request->member_group_id)) {
-                    $memberGroupPermission = MemberGroupPermission::where('member_group_id', $request->member_group_id);
 
-                    $updateData = [
-                        'permission_list' => $request->input('permissions') ?? null,
-                        'created_by'      => Auth::user()->id ?? null,
-                        'updated_by'      => Auth::user()->id ?? null,
-                        'updated_at'      => now(),
-                    ];
-
-                    $memberGroupPermission->update($updateData);
+                    MemberGroupPermission::updateOrCreate(
+                        ['member_group_id' => $request->member_group_id],
+                        [
+                            'permission_list' => $request->input('permissions') ?? null,
+                            'created_by'      => Auth::user()->id ?? null,
+                            'updated_by'      => Auth::user()->id ?? null,
+                            'created_at'      => now(),
+                            'updated_at'      => now(),
+                        ]
+                    );
                 }
 
                 Session::flash('success', trans('english.MEMBER_GROUP') . ' ' . trans('english.ROLE_PERMISSION') . trans('english.HAS_BEEN_UPDATED_SUCCESSFULLY'));
@@ -275,17 +273,19 @@ class MemberGroupPermissionController extends Controller
             }
         }
 
-
         DB::beginTransaction();
         try {
-            $memberGroupPermission = MemberGroupPermission::where('member_group_id', $request->member_group_id);
 
-            $updateData['permission_list'] = $request->input('permissions') ?? null;
-            $updateData['created_by'] = Auth::user()->id ?? null;
-            $updateData['updated_by'] = Auth::user()->id ?? null;
-            $updateData['updated_at'] = now();
-
-            $memberGroupPermission->update($updateData);
+            MemberGroupPermission::updateOrCreate(
+                ['member_group_id' => $request->member_group_id],
+                [
+                    'permission_list' => $request->input('permissions') ?? null,
+                    'created_by'      => Auth::user()->id ?? null,
+                    'updated_by'      => Auth::user()->id ?? null,
+                    'created_at'      => now(),
+                    'updated_at'      => now(),
+                ]
+            );
 
             DB::commit();
             return Response::json(array('success' => true, 'heading' => 'Success', 'message' => trans('english.MEMBER_GROUP') . ' ' . trans('english.ROLE_PERMISSION') . trans('english.HAS_BEEN_UPDATED_SUCCESSFULLY')), 201);

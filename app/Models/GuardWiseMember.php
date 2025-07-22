@@ -32,6 +32,6 @@ class GuardWiseMember extends Model
 
     public function guards()
     {
-        return $this->belongsTo(Guard::class, 'guard_id');
+        return $this->belongsTo(Guard::class, 'guard_api_parent_key');
     }
 }

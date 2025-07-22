@@ -254,7 +254,7 @@ class FrontendAuthController extends Controller
 
         // Base query: reusable for all counts
         $baseQuery = GuardWiseMember::select('guard_wise_member.member_id')
-            ->join('guards', 'guards.id', '=', 'guard_wise_member.guard_id')
+            ->join('guards', 'guards.api_parent_key', '=', 'guard_wise_member.guard_api_parent_key')
             ->join('member_to_projects', 'member_to_projects.member_id', '=', 'guard_wise_member.member_id')
             ->join('projects', 'projects.id', '=', 'member_to_projects.project_id')
             ->where('projects.status', '1')

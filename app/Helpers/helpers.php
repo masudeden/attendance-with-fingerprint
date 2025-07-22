@@ -739,7 +739,7 @@ class Helper
     {
         //routeName should be single. not accepted with comma.
         $memberGroupId = Auth::guard('members')->user()->member_group_id;
-        $permissionList = MemberGroupPermission::where('id', $memberGroupId)->value('permission_list');
+        $permissionList = MemberGroupPermission::where('member_group_id', $memberGroupId)->value('permission_list');
         $permissionExists = false;
 
         if ($routeName && $permissionList) {

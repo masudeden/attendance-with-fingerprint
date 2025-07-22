@@ -197,7 +197,7 @@ class MemberSyncController extends Controller
                         GuardWiseMember::updateOrCreate(
                             ['member_id' => $member->id],
                             [
-                                'guard_id' => $guardInfo['guard_id'] ?? null,
+                                'guard_api_parent_key' => $guardInfo['guard_api_parent_key'] ?? null,
                                 'emboded_status' => $guardInfo['emboded_status'] ?? null,
                                 'created_by' => isset(Auth::user()->id) ? Auth::user()->id : null,
                                 'updated_by' => isset(Auth::user()->id) ? Auth::user()->id : null,
@@ -282,23 +282,7 @@ class MemberSyncController extends Controller
                             'message' => "Invalid project or type",
                         ], 400);
                     }
-                    // $arr = [
-                    //     'api_parent_key' => $apiKey,
-                    //         'project_id' => $projectId ?? null,
-                    //         'guard_name' => $guardData['guard_name'] ?? null,
-                    //         'division_id' => $guardData['division_id'] ?? null,
-                    //         'division_text' => $guardData['division_text'] ?? null,
-                    //         'district_id' => $guardData['district_id'] ?? null,
-                    //         'district_text' => $guardData['district_text'] ?? null,
-                    //         'upazila_id' => $guardData['upazila_id'] ?? null,
-                    //         'upazila_text' => $guardData['upazila_text'] ?? null,
-                    //         'address' => $guardData['address'] ?? null,
-                    //         'contact_no' => $guardData['contact_no'] ?? null,
-                    //         'status' => $guardData['status'] == 1 ? '1' : '0',
-                    //         'created_by' => isset(Auth::user()->id) ? Auth::user()->id : null,
-                    //         'updated_by' => isset(Auth::user()->id) ? Auth::user()->id : null,
-                    // ];
-
+                    
                     Guard::updateOrCreate(
                         ['api_parent_key' => $apiKey],
                         [
