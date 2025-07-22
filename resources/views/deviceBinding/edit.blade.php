@@ -27,13 +27,13 @@
                                     @lang('english.NAME')
                                     :<span class="text-danger">* </span></label>
                                 <div class="col-md-6">
-                                    {!! Form::select('guard_id', $guardList, $deviceBinding->guard_id, [
+                                    {!! Form::select('guard_id', $guardList, $deviceBinding->guard_api_parent_key, [
                                         'id' => 'guardId',
                                         'class' => 'form-control js-source-states',
                                         'autocomplete' => 'off',
                                         'disabled' => 'disabled',
                                     ]) !!}
-                                    {!! Form::hidden('guard_id', $deviceBinding->guard_id) !!}
+                                    {!! Form::hidden('guard_id', $deviceBinding->guard_api_parent_key) !!}
                                     <span class="text-danger">{{ $errors->first('guard_id') }}</span>
                                 </div>
                             </div>
@@ -138,15 +138,16 @@
                         window.location.href =
                             "{{ url('device-binding') }}";
                     }, 1000);
+                } else {
+                    // Inject HTML content into modal
+                    $('#viewOtpVerify').html(res.html);
+
+                    // Show the modal
+                    $('#deviceBindingModal').modal('show');
                 }
+
                 // Show success message
                 toastr.success(res.message, 'Success');
-
-                // Inject HTML content into modal
-                $('#viewOtpVerify').html(res.html);
-
-                // Show the modal
-                $('#deviceBindingModal').modal('show');
                 App.unblockUI();
             },
             error: function(jqXhr) {

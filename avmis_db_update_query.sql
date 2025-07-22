@@ -57,3 +57,17 @@ ALTER TABLE `guards`
 
 ALTER TABLE `guards`
 	ADD COLUMN `project_id` INT NULL DEFAULT NULL AFTER `guard_name`;
+
+ALTER TABLE `assign_device_to_guard`
+	CHANGE COLUMN `guard_id` `guard_api_parent_key` VARCHAR(255) NOT NULL DEFAULT '' AFTER `id`,
+	DROP INDEX `FK_assign_device_to_guard_guards`,
+	ADD INDEX `FK_assign_device_to_guard_guards` (`guard_api_parent_key`) USING BTREE,
+	ADD INDEX `guard_api_parent_key` (`guard_api_parent_key`),
+	DROP FOREIGN KEY `FK_assign_device_to_guard_guards`;
+	
+ALTER TABLE `guard_to_cmdr`
+	CHANGE COLUMN `guard_id` `guard_api_parent_key` VARCHAR(255) NOT NULL DEFAULT '' AFTER `id`,
+	DROP INDEX `FK_guard_to_cmdr_guards`,
+	ADD INDEX `guard_api_parent_key` (`guard_api_parent_key`),
+	DROP FOREIGN KEY `FK_guard_to_cmdr_guards`;
+

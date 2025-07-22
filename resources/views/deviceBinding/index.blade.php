@@ -95,7 +95,7 @@
                                     <tr>
                                         <td class="vcenter text-center">{{ ++$sl }}</td>
                                         <td class="vcenter text-center" width='20%'>
-                                            {{ $target->deviceGuard->guard_name }}</td>
+                                            {{ $target->deviceGuard?->guard_name }}</td>
                                         <td class="vcenter text-center" width='20%'>
                                             {{ $target->mobile_no }}</td>
                                         <td class="text-center vcenter">{{ $target->device_id }}</td>
@@ -123,7 +123,7 @@
                                                     @endif
                                                     @if (Helper::isPermissionExists('device-bind.assignCommander'))
                                                         <a href="#assignCommandarModal"
-                                                            data-guard-id="{{ $target->guard_id }}"
+                                                            data-guard-id="{{ $target->guard_api_parent_key }}"
                                                             class="btn btn-xs btn-warning tooltips assign-commandar"
                                                             title="Click here for assign Commander"
                                                             id="assignCommandarId">

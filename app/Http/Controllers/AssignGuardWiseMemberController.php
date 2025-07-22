@@ -48,7 +48,7 @@ class AssignGuardWiseMemberController extends Controller
             ->orderBy('id', 'asc')->get();
 
         $html = view('assignGuardWiseMember.getMember', compact('member', 'previousWardDataArr'))->render();
-        $prevMemberList = view('assignGuardWiseMember.getPrevMemberList', compact('previousDataArr'))->render();
-        return response()->json(['html' => $html, 'prevMemberList' => $prevMemberList,]);
+        // $prevMemberList = view('assignGuardWiseMember.getPrevMemberList', compact('previousDataArr'))->render();
+        return response()->json(['html' => $html]);
     }
 }

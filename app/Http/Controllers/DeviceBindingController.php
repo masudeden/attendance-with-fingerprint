@@ -25,7 +25,7 @@ class DeviceBindingController extends Controller
         $searchText = $request->fil_search;
         $guardId = $request->guard_id;
 
-        $guardList = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
+        $guardList = Guard::where('status', 1)->orderBy('id', 'desc')->pluck('guard_name', 'api_parent_key')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
 
         $targetArr = AssignDeviceToGuard::with('deviceGuard')->orderBy('id', 'asc')
             ->when($searchText, function ($query, $searchText) {
@@ -44,7 +44,8 @@ class DeviceBindingController extends Controller
     public function create(Request $request)
     {
         $qpArr = $request->all();
-        $guardList = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
+        $guardList = Guard::where('status', 1)->orderBy('id', 'desc')->pluck('guard_name', 'api_parent_key')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
+
         return view('deviceBinding.create')->with(compact('qpArr', 'guardList'));
     }
 
@@ -100,7 +101,7 @@ class DeviceBindingController extends Controller
         $deviceId = $request->device_id;
         $guardId = $request->guard_id;
 
-        $alreadySetDeviceId = AssignDeviceToGuard::where('guard_id', $guardId)
+        $alreadySetDeviceId = AssignDeviceToGuard::where('guard_api_parent_key', $guardId)
             ->whereNot('id', $request->id)
             ->exists();
 
@@ -173,7 +174,6 @@ class DeviceBindingController extends Controller
 
         $otpInfo = $request->session()->get('otp_info', []);
 
-
         $serverOtp = $otpInfo['otp'] ?? null;
         // Check if otp_created_at exists and is older than 5 minutes
         if (isset($savedOtp->created_at) && now()->diffInMinutes($savedOtp->created_at) > 5) {
@@ -185,30 +185,22 @@ class DeviceBindingController extends Controller
 
         if ($serverOtp == $otp) {
 
-            if ($id) {
-                AssignDeviceToGuard::where('id', $id)->update([
-                    'guard_id' => $otpInfo['guard_id'],
-                    'mobile_no' => $otpInfo['mobile_no'],
-                    'device_id' => $otpInfo['device_id'],
-                    'updated_at' => now(),
-                    'updated_by' => Auth::id(),
-                ]);
-            } else {
-                AssignDeviceToGuard::insert([
-                    'guard_id' => $otpInfo['guard_id'],
-                    'mobile_no' => $otpInfo['mobile_no'],
-                    'device_id' => $otpInfo['device_id'],
+            AssignDeviceToGuard::upsert(
+                [[
+                    'id'         => $id,
+                    'guard_api_parent_key'   => $otpInfo['guard_id'],
+                    'mobile_no'  => $otpInfo['mobile_no'],
+                    'device_id'  => $otpInfo['device_id'],
                     'created_at' => now(),
                     'created_by' => Auth::id(),
                     'updated_at' => now(),
                     'updated_by' => Auth::id(),
-                ]);
-            }
+                ]],
+                ['id'],
+                ['guard_api_parent_key', 'mobile_no', 'device_id', 'updated_at', 'updated_by']
+            );
 
-            return response()->json([
-                'status' => true,
-                'message' => 'Device binding was successful'
-            ], 200);
+            return response()->json(['status' => true, 'message' => 'Device binding was successful'], 200);
         } else {
             return Response::json(array('heading' => 'Error', 'message' => __('english.YOUR_OTP_IS_NOT_MATCHED')), 401);
         }
@@ -256,7 +248,8 @@ class DeviceBindingController extends Controller
             Session::flash('error', trans('english.INVALID_DATA_ID'));
             return redirect('device-binding');
         }
-        $guardList = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
+
+        $guardList = Guard::where('status', 1)->orderBy('id', 'desc')->pluck('guard_name', 'api_parent_key')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
 
         return view('deviceBinding.edit')->with(compact('qpArr', 'guardList', 'deviceBinding'));
     }
@@ -291,7 +284,7 @@ class DeviceBindingController extends Controller
 
     public function assignCommander(Request $request)
     {
-        $guardList = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
+        $guardList = Guard::where('status', 1)->orderBy('id', 'desc')->pluck('guard_name', 'api_parent_key')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
 
         $view = view('deviceBinding.assignCommander', [
             'requestData' => $request->all(),

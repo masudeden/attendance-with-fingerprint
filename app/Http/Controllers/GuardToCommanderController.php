@@ -53,7 +53,7 @@ class GuardToCommanderController extends Controller
         $searchText = $request->fil_search;
         $guardId = $request->guard_id;
 
-        $guardList = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
+        $guardList = Guard::where('status', 1)->orderBy('id', 'desc')->pluck('guard_name', 'api_parent_key')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
 
         $targetArr = GuardToCommander::with(['commandarGuard', 'member'])->orderBy('id', 'asc')
             ->when($searchText, function ($query, $searchText) {
@@ -72,7 +72,8 @@ class GuardToCommanderController extends Controller
     public function create(Request $request)
     {
         $qpArr = $request->all();
-        $guardList = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
+        $guardList = Guard::where('status', 1)->orderBy('id', 'desc')->pluck('guard_name', 'api_parent_key')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
+
         return view('guardToCommander.create')->with(compact('qpArr', 'guardList'));
     }
 
@@ -84,7 +85,7 @@ class GuardToCommanderController extends Controller
             return redirect('device-binding');
         }
 
-        $guardList = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
+        $guardList = Guard::where('status', 1)->orderBy('id', 'desc')->pluck('guard_name', 'api_parent_key')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
 
         return view('guardToCommander.edit')->with(compact('qpArr', 'guardList', 'guard_to_commander'));
     }
@@ -151,18 +152,18 @@ class GuardToCommanderController extends Controller
             ], 400);
         }
 
-        $member = Member::where('ansar_id', $ansarId)->orWhere('vdp_id', $ansarId)->first();
+        $member = Member::where('ansar_id', $ansarId)->orWhere('vdp_id', $ansarId)->orWhere('employee_id', $ansarId)->first();
 
         if (!$member) {
             return response()->json(['status' => false, 'heading' => 'Member not found!'], 400);
         }
 
-        $alreadyAssignedGuard = GuardToCommander::where('guard_id', $request->guard_id)
+        $alreadyAssignedGuard = GuardToCommander::where('guard_api_parent_key', $request->guard_id)
             ->where('id', '!=', $id)
             ->exists();
 
         if ($alreadyAssignedGuard) {
-            return response()->json(['status' => false, 'heading' => 'A member is already assigned to this guard!'], 400);
+            return response()->json(['status' => false, 'heading' => 'A Commader is already assigned to this guard!'], 400);
         }
 
         $alreadyAssigned = GuardToCommander::where('member_id', $member->id)
@@ -266,27 +267,25 @@ class GuardToCommanderController extends Controller
                         'mobile_no' => $mobileNo,
                     ]);
 
-                if ($id) {
-                    // Update existing record
-                    GuardToCommander::where('id', $id)->update([
-                        'guard_id'   => $request->guard_id,
-                        'member_id'  => $member->id,
-                        'mobile_no'  => $request->mobile_no,
-                        'updated_at' => now(),
-                        'updated_by' => Auth::id(),
-                    ]);
-                } else {
-                    // Insert new record
-                    GuardToCommander::insert([
-                        'guard_id'   => $request->guard_id,
-                        'member_id'  => $member->id,
-                        'mobile_no'  => $request->mobile_no,
-                        'created_at' => now(),
-                        'created_by' => Auth::id(),
-                        'updated_at' => now(),
-                        'updated_by' => Auth::id(),
-                    ]);
-                }
+                GuardToCommander::upsert([
+                    [
+                        'id'                   => $id,
+                        'guard_api_parent_key' => $request->guard_id,
+                        'member_id'            => $member->id,
+                        'mobile_no'            => $request->mobile_no,
+                        'created_at'           => now(),
+                        'created_by'           => Auth::id(),
+                        'updated_at'           => now(),
+                        'updated_by'           => Auth::id(),
+                    ]
+                ], ['id'], [
+                    'guard_api_parent_key',
+                    'member_id',
+                    'mobile_no',
+                    'updated_at',
+                    'updated_by',
+                ]);
+
 
                 return response()->json([
                     'status' => true,
@@ -312,7 +311,8 @@ class GuardToCommanderController extends Controller
         $member = Member::with('memberGuard')
             ->where('ansar_id', $request->ansar_id)
             ->orWhere('vdp_id', $request->ansar_id)
-            ->whereRelation('memberGuard', 'guard_id', $request->guard_id)
+            ->orWhere('employee_id', $request->ansar_id)
+            ->whereRelation('memberGuard', 'guard_api_parent_key', $request->guard_id)
             ->first();
 
         if (!$member) {
@@ -325,7 +325,7 @@ class GuardToCommanderController extends Controller
     public function getMemberList(Request $request)
     {
         $guardWiseMemberList = GuardWiseMember::with('member:id,ansar_id,vdp_id,name_bn')
-            ->where('guard_id', $request->guard_id)
+            ->where('guard_api_parent_key', $request->guard_id)
             ->get();
 
         $guardWiseMemberList = view('guardToCommander.guardWiseMemberList', compact('guardWiseMemberList'))->render();
