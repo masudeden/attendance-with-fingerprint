@@ -1,219 +1,265 @@
-<div class="modal-content user-details-modal-content" id="modal-content">
+@extends('layouts.default')
+@section('content')
+    <!-- BEGIN CONTENT BODY -->
+    <div class="page-content">
 
-    <span class="top-left">
-        <img class="" src="{{ asset('public/img/modal_layers/top_left.png') }}" alt="featured Image" />
-    </span>
-    <span class="top-right">
-        <img class="" src="{{ asset('public/img/modal_layers/top_right.png') }}" alt="featured Image" />
-    </span>
+        <!-- BEGIN PORTLET-->
+        @include('includes.flash')
+        <!-- END PORTLET-->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="portlet box green">
+                    <div class="portlet-title">
+                        <div class="caption">
+                            <i class="fa fa-user"></i>@lang('english.PROJECT') @lang('english.SETUP')
+                        </div>
+                    </div>
+                    <div class="portlet-body form">
+                        <!-- BEGIN FORM-->
+                        {{ Form::open(['role' => 'form', 'url' => '#', 'files' => true, 'class' => 'form-horizontal', 'id' => 'projectUsernameForm']) }}
 
-    <div class="modal-header clone-modal-header">
-        <div class="col-md-7 text-right">
-            <h4 class="modal-title">@lang('english.MEMBER')&nbsp;@lang('english.PROJECT') - @lang('english.USERNAME')&nbsp;@lang('english.SETUP')
-            </h4>
-            </h4>
-        </div>
-        <div class="col-md-5">
-            <button type="button" data-dismiss="modal" data-placement="left"
-                class="btn red pull-right tooltips border-radius-10"
-                title="@lang('english.CLOSE_THIS_POPUP')">@lang('english.CLOSE')</button>
-        </div>
-    </div>
-    <div class="modal-body user-info">
+                        {!! Form::hidden('filter', Helper::queryPageStr($qpArr)) !!}
+                        <div class="form-body">
 
-        {{-- <div class="row user-details-container"> --}}
+                            <input type="hidden" name="user_id" id="userId" value="{{ $data->id }}">
 
-        <form id="projectUsernameForm">
-            <input type="hidden" name="user_id" id="userId" value="{{ $data->id }}">
+                            <div class="row user-details-container">
+                                <div class="col-md-5 modal-label-title">
+                                    <p><span>@lang('english.FULL_NAME')</span>:
+                                        {{ !empty($data->name_en) ? $data->name_en : 'N/A' }}
+                                    </p>
+                                </div>
 
-            <div class="row user-details-container">
-                <div class="col-md-5 modal-label-title">
-                    <p><span>@lang('english.FULL_NAME')</span>:
-                        {{ !empty($data->name_en) ? $data->name_en : 'N/A' }}
-                    </p>
-                </div>
+                                <div class="col-md-5 modal-label-title">
+                                    <p><span>@lang('english.USERNAME')</span>:
+                                        {{ !empty($data->username) ? $data->username : 'N/A' }}
+                                    </p>
+                                </div>
+                            </div>
 
-                <div class="col-md-5 modal-label-title">
-                    <p><span>@lang('english.USERNAME')</span>:
-                        {{ !empty($data->username) ? $data->username : 'N/A' }}
-                    </p>
-                </div>
-            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-12">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>@lang('english.PROJECT')</th>
+                                                <th>@lang('english.SYNC_DATA')</th>
+                                                <th>@lang('english.STATUS')</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @php
+                                                $projectWiseUsername = !empty($data->project_wise_username)
+                                                    ? json_decode($data->project_wise_username, true)
+                                                    : [];
+                                                $assignedIds = $assignedProjects->pluck('id')->toArray(); // Project IDs
+                                                $isSingleAssigned = count($assignedIds) === 1; // Check if only one project assigned
+                                            @endphp
 
-            <div class="row mt-3">
-                <div class="col-md-12">
-                    <table class="table table-bordered">
-                        <thead>
-                            <tr>
-                                <th>@lang('english.PROJECT')</th>
-                                <th>@lang('english.ASSIGN')</th>
-                                <th>@lang('english.PROJECT') @lang('english.USERNAME')</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @php
-                                $projectWiseUsername = !empty($data->project_wise_username)
-                                    ? json_decode($data->project_wise_username, true)
-                                    : [];
-                                $assignedIds = $assignedProjects->pluck('id')->toArray(); // Project IDs
-                                $isSingleAssigned = count($assignedIds) === 1; // Check if only one project assigned
-                            @endphp
+                                            @foreach ($projectList as $projectInfo)
+                                                @php
+                                                    $isAssigned = in_array($projectInfo->id, $assignedIds);
 
-                            @foreach ($projectList as $projectId => $projectTitle)
-                                @php
-                                    $isAssigned = in_array($projectId, $assignedIds);
+                                                    // Default username: project_wise_username if exists, otherwise core username (only if one project is assigned)
+                                                    if ($isAssigned) {
+                                                        if ($isSingleAssigned) {
+                                                            $username =
+                                                                $projectWiseUsername[$projectInfo->id] ?? $data->username;
+                                                        } else {
+                                                            $username = $projectWiseUsername[$projectInfo->id] ?? '';
+                                                        }
+                                                    } else {
+                                                        $username = '';
+                                                    }
+                                                @endphp
+                                                <tr>
+                                                    <td>
+                                                        <input type="checkbox" name="projects[]" value="{{ $projectInfo->id }}"
+                                                            class="assign-project-checkbox"
+                                                            {{ $isAssigned ? 'checked' : '' }}>
+                                                        {{ $projectInfo->title }}
+                                                    </td>
+                                                    <td>
+                                                        <button class="btn btn-green btn-xs tooltips" type="button"
+                                                            title="Sync" data-placement="top" data-rel="tooltip"
+                                                            data-original-title="Sync"> Sync
+                                                            <i class='fa fa-plus'></i>
+                                                        </button>
+                                                    </td>
+                                                    @if (isset($assignedProjectsSyncStatus[$projectInfo->id]) && $assignedProjectsSyncStatus[$projectInfo->id] == '1')
+                                                        <td>
+                                                            <span class="label label-sm label-success">Synced</span>
+                                                            <a href="{{ $projectInfo->project_url }}" target="_blank">Role Setup <i class='fa fa-arrow-right'></i></a>
+                                                        </td>
+                                                    @else
+                                                        <td><span class="label label-sm label-danger">Not Synced</span></td>
+                                                    @endif
+                                                    {{-- <td>
+                                                        <input type="text" name="project_usernames[{{ $projectInfo->id }}]"
+                                                            value="{{ $username }}"
+                                                            class="form-control project-username-input"
+                                                            {{ $isAssigned ? '' : 'disabled' }}>
+                                                    </td> --}}
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
 
-                                    // Default username: project_wise_username if exists, otherwise core username (only if one project is assigned)
-                                    if ($isAssigned) {
-                                        if ($isSingleAssigned) {
-                                            $username = $projectWiseUsername[$projectId] ?? $data->username;
-                                        } else {
-                                            $username = $projectWiseUsername[$projectId] ?? '';
-                                        }
-                                    } else {
-                                        $username = '';
-                                    }
-                                @endphp
-                                <tr>
-                                    <td>{{ $projectTitle }}</td>
-                                    <td>
-                                        <input type="checkbox" name="projects[]" value="{{ $projectId }}"
-                                            class="assign-project-checkbox" {{ $isAssigned ? 'checked' : '' }}>
-                                    </td>
-                                    <td>
-                                        <input type="text" name="project_usernames[{{ $projectId }}]"
-                                            value="{{ $username }}" class="form-control project-username-input"
-                                            {{ $isAssigned ? '' : 'disabled' }}>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+                            </div>
 
-            @if (Helper::isPermissionExists('member.projectAndUsernameSetup'))
-                <div class="form-row mt-3">
-                    <div class="col-md-12 text-center">
-                        <button type="button" class="btn btn-circle green project-username-update">
-                            @lang('english.UPDATE') &nbsp;<i class="fa fa-check"></i>
-                        </button>
+                        </div>
+                        {{-- <div class="form-actions">
+                            <div class="row">
+                                <div class="col-md-offset-5 col-md-6 col-xs-offset-3 col-xs-9">
+                                    @if (Helper::isPermissionExists('member.projectAndUsernameSetup'))
+                                        <button type="button" class="btn btn-circle green" id="updateMember"><i
+                                                class='fa fa-check'></i>
+                                            {{ trans('english.UPDATE') }}</button>
+                                    @endif
+                                    <a href="{{ URL::to('member' . Helper::queryPageStr($qpArr)) }}">
+                                        <button type="button"
+                                            class="btn btn-circle grey-salsa btn-outline">{{ trans('english.CANCEL') }}</button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div> --}}
+                        {{ Form::close() }}
+                        <!-- END FORM-->
                     </div>
                 </div>
-            @endif
-        </form>
-
-        {{-- </div> --}}
-
+            </div>
+        </div>
     </div>
-    <div class="modal-footer">
-        <button type="button" data-dismiss="modal" data-placement="left"
-            class="btn red pull-right tooltips border-radius-10" title="@lang('english.CLOSE_THIS_POPUP')">@lang('english.CLOSE')</button>
-    </div>
+    <!-- END CONTENT BODY -->
 
-    <span class="bottom-left">
-        <img class="" src="{{ asset('public/img/modal_layers/bottom_left.png') }}" alt="featured Image" />
-    </span>
-    <span class="bottom-right">
-        <img class="" src="{{ asset('public/img/modal_layers/bottom_right.png') }}" alt="featured Image" />
-    </span>
-
-</div>
-
-<script src="{{ asset('public/js/custom.js') }}" type="text/javascript"></script>
-<script type="text/javascript">
-    $(function() {
-        $(".tooltips").tooltip();
+    <script type="text/javascript">
         var options = {
             closeButton: true,
             debug: false,
-            positionClass: "toast-top-right",
+            positionClass: "toast-bottom-right",
             onclick: null
         };
 
-        $(document).on('change', '.assign-project-checkbox', function() {
-            var $checkbox = $(this);
-            var $input = $checkbox.closest('tr').find('.project-username-input');
-            var coreUsername = "{{ $data->username }}";
+        function toggleProjectBlocks() {
+            var memberTypeId = $('#memberTypeId').val();
 
-            if ($checkbox.is(':checked')) {
-                $input.prop('disabled', false);
-                // Restore previously stored value or fallback to core username if empty
-                var savedUsername = $input.data('saved-username') || '';
-                if (savedUsername.trim() === '') {
-                    savedUsername = coreUsername;
-                }
-                $input.val(savedUsername);
+            // Toggle based on selected type
+            if (memberTypeId == '1') {
+                $('.publice-user').show();
+            } else if (memberTypeId == '2') {
+                $('.publice-user').hide();
             } else {
-                // Save the current username in data attribute before clearing
-                $input.data('saved-username', $input.val());
-                $input.val('');
-                $input.prop('disabled', true);
+                // If none match, hide both (optional)
+                $('.publice-user').hide();
             }
-        });
-    });
+        }
 
-    $(document).on("click", ".project-username-update", function() {
+        // Run on page load
+        $(document).ready(function() {
+            toggleProjectBlocks();
 
-        var formData = new FormData();
-
-        // Collect user ID
-        formData.append('user_id', $('#userId').val());
-
-        // Collect checked projects and usernames
-        $('.assign-project-checkbox').each(function() {
-            var projectId = $(this).val();
-            var username = $('input[name="project_usernames[' + projectId + ']"]').val();
-
-            if ($(this).is(':checked')) {
-                formData.append('projects[]', projectId);
-                formData.append('project_usernames[' + projectId + ']', username);
-            }
+            // Bind change event
+            $('#memberTypeId').on('change', toggleProjectBlocks);
         });
 
-        $.ajax({
-            url: "{{ URL::to('member/project-and-username-setup') }}",
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            beforeSend: function() {
-                $('.project-username-update').prop("disabled", true);
-                App.blockUI({
-                    boxed: true
-                });
-            },
-            success: function(res) {
-                $('.project-username-update').prop("disabled", false);
-                App.unblockUI();
+        $('#projectId').on('change', function() {
+            var selectedCount = $(this).val().length;
+            var memberTypeId = $('#memberTypeId').val();
 
-                toastr.success(res.message, 'Success', options);
-                location.reload(); // reload to refresh UI
-            },
-            error: function(jqXhr) {
-                $('.project-username-update').prop("disabled", false);
-                App.unblockUI();
+            if (memberTypeId == 1 && selectedCount > 1) {
+                toastr.error('You can select only one project for this member type', 'Error',
+                    options);
 
-                if (jqXhr.status === 422 || jqXhr.status === 400) {
-                    var errorsHtml = '';
-                    var errors = jqXhr.responseJSON.message;
-                    if (Array.isArray(errors)) {
-                        $.each(errors, function(key, value) {
-                            errorsHtml += '<li>' + value + '</li>';
-                        });
-                    } else {
-                        errorsHtml = '<li>' + errors + '</li>';
-                    }
-                    toastr.error('<ul>' + errorsHtml + '</ul>', 'Validation Error', options);
-                } else if (jqXhr.status === 401) {
-                    toastr.error(jqXhr.responseJSON.message || 'Unauthorized', 'Error', options);
+                // Automatically deselect all except the first
+                $('#projectId').val([selected[0]]).multiselect('refresh');
+            }
+        });
+
+        $(document).ready(function() {
+
+            var userAllSelected = false;
+            $('#projectId').multiselect({
+                // numberDisplayed: 0,
+                enableClickableOptGroups: true,
+                // enableCollapsibleOptGroups: true,
+
+                includeSelectAllOption: true,
+                buttonWidth: '100%',
+                maxHeight: 250,
+                nonSelectedText: "@lang('english.SELECT_PROJECT_OPT')",
+                enableFiltering: true,
+                enableCaseInsensitiveFiltering: true,
+                onSelectAll: function() {
+                    userAllSelected = true;
+                },
+                onChange: function() {
+                    userAllSelected = false;
+                }
+            });
+
+            function toggleAttendanceTypeDisplay() {
+                if ($('#availableForAttendance').is(':checked')) {
+                    $('#attendanceTypeDisplay').show();
                 } else {
-                    toastr.error('Something went wrong', 'Error', options);
+                    $('#attendanceTypeDisplay').hide();
                 }
             }
+
+            // Initial check on page load
+            toggleAttendanceTypeDisplay();
+
+            // Toggle on checkbox change
+            $('#availableForAttendance').change(function() {
+                toggleAttendanceTypeDisplay();
+            });
         });
-    });
-</script>
+
+
+        $(document).on("click", "#updateMember", function() {
+
+            // Gather form data
+            var formData = new FormData($('#memberUpdateForm')[0]);
+
+            $.ajax({
+                url: "{{ URL::to('member/updateMember') }}",
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
+                        'content')
+                },
+                type: "POST",
+                dataType: 'json',
+                cache: false,
+                contentType: false,
+                processData: false,
+                data: formData,
+                beforeSend: function() {
+                    $('#updateMember').prop("disabled", true);
+                },
+                success: function(res) {
+                    toastr.success(res.data, res.message, options);
+                    window.location.href = "{{ URL::to('member?type=sso') }}" + res.filter;
+                },
+                error: function(jqXhr, ajaxOptions, thrownError) {
+
+                    if (jqXhr.status == 400) {
+                        var errorsHtml = '';
+                        var errors = jqXhr.responseJSON.message;
+                        $.each(errors, function(key, value) {
+                            errorsHtml += '<li>' + value +
+                                '</li> ';
+                        });
+                        toastr.error(errorsHtml, jqXhr.responseJSON.heading,
+                            options);
+                    } else {
+                        toastr.error('Error', 'Something went wrong',
+                            options);
+                    }
+                    $('#updateMember').prop("disabled", false);
+                }
+            });
+
+
+        });
+    </script>
+@stop

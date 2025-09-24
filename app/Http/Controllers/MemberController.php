@@ -46,7 +46,7 @@ class MemberController extends Controller
         $qpArr = $request->all();
         $projectId = $request->project_id;
         $groupId = $request->member_group_id;
-        $typeId = $request->member_type_id;
+        $typeId = $request->type ?? "authenticate-member";
         $attendanceTypeId = $request->attendance_type_id;
         $availableForAttendance = $request->available_for_attendance;
         $status = $request->status;
@@ -75,7 +75,7 @@ class MemberController extends Controller
         $targetArr = $memberArr->paginate(Session::get('paginatorCount'));
 
         $data['projectList'] = Project::orderBy('order', 'asc')->pluck('title', 'id')->prepend(__('english.SELECT_PROJECT_OPT'), '')->toArray();
-        $data['groupList'] = MemberGroup::orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.SELECT_MEMBER_GROUP_OPT'), '')->toArray();
+        $data['groupList'] = MemberGroup::orderBy('order', 'asc')->whereIn('id', $request->type != "sso" ? [8] : [1, 2, 3, 4, 5, 6, 7])->pluck('name', 'id')->prepend(__('english.SELECT_MEMBER_GROUP_OPT'), '')->toArray();
         $data['attendanceTypeList'] = AttendanceType::orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.SELECT_ATTENDANCE_TYPE_OPT'), '')->toArray();
 
         $data['targetArr'] = $targetArr;
@@ -85,10 +85,17 @@ class MemberController extends Controller
         return view('member.index', $data);
     }
 
+    public function filter(Request $request)
+    {
+        $url = $request->filter . '&search_text=' . $request->search_text . '&project_id=' . $request->project_id
+            . '&member_group_id=' . $request->member_group_id . '&status=' . $request->status;
+        return Redirect::to('member' . $url);
+    }
+
     public function create(Request $request)
     {
         $data['projectList'] = Project::status('1')->orderBy('order', 'asc')->pluck('title', 'id')->toArray();
-        $data['groupList'] = MemberGroup::status('1')->orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.SELECT_MEMBER_GROUP_OPT'), '')->toArray();
+        $data['groupList'] = MemberGroup::status('1')->orderBy('order', 'asc')->whereNot('id', 8)->pluck('name', 'id')->prepend(__('english.SELECT_MEMBER_GROUP_OPT'), '')->toArray();
         $data['attendanceTypeList'] = AttendanceType::status('1')->orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.NOT_REQURIED'), '')->toArray();
         $data['guardList'] = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
 
@@ -112,7 +119,7 @@ class MemberController extends Controller
             'password' => 'required|min:8|confirmed|complex_password:,' . $request->password,
             // 'password' => 'required|min:8|confirmed',
             'password_confirmation' => 'required',
-            'mobile_no' => 'required',
+            'mobile_no' => 'required|regex:/^\d{11}$/',
             'vdp_id' => 'nullable',
             'ansar_id' => 'nullable|unique:members,ansar_id',
             'guard_id' => 'nullable',
@@ -232,7 +239,7 @@ class MemberController extends Controller
         $data['projectList'] = Project::orderBy('order', 'asc')->pluck('title', 'id')->toArray();
         $data['selectedProjects'] = $member->projects->pluck('id')->toArray(); // get selected project IDs
         $data['guardList'] = Guard::where('status', 1)->pluck('guard_name', 'id')->prepend(__('english.SELECT_GUARD_OPT'), '')->toArray();
-        $data['groupList'] = MemberGroup::orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.SELECT_MEMBER_GROUP_OPT'), '')->toArray();
+        $data['groupList'] = MemberGroup::orderBy('order', 'asc')->whereNot('id', 8)->pluck('name', 'id')->prepend(__('english.SELECT_MEMBER_GROUP_OPT'), '')->toArray();
         $data['attendanceTypeList'] = AttendanceType::status('1')->orderBy('order', 'asc')->pluck('name', 'id')->prepend(__('english.NOT_REQURIED'), '')->toArray();
 
         $data['status'] = ['1' => 'Active', '2' => 'Inactive'];
@@ -256,7 +263,7 @@ class MemberController extends Controller
         $rules = [
             'name_en' => 'required',
             'username' => 'required|min:2|max:45|unique:members,username,' . $member->id,
-            'phone_no' => 'nullable',
+            'mobile_no' => 'required|regex:/^\d{11}$/',
             'member_group_id' => 'required',
             'project_id' => 'required|array',
             'attendance_type_id' => 'nullable',
@@ -677,19 +684,21 @@ class MemberController extends Controller
         }
     }
 
-    public function projectAndUsernameSetupModal(Request $request)
+    public function projectAndUsernameSetupModal(Request $request, $id)
     {
-        $id = $request->user_id;
-
+        $qpArr = $request->all();
         $data = Member::find($id);
         $coreUsername = $data->username;
         $projectWiseUsername = $data->project_wise_username; //json field
         $assignedProjects = $data->projects;
 
-        $projectList = Project::status('1')->orderBy('order', 'asc')->pluck('title', 'id')->toArray();
+        $assignedProjectsSyncStatus = $data->projects->mapWithKeys(function ($project) {
+            return [$project->id => $project->pivot->sync];
+        });
 
-        $view = view('member.projectAndUsernameSetupModal', compact('data', 'assignedProjects', 'projectList'))->render();
-        return response()->json(['html' => $view, 'data' => $data]);
+        $projectList = Project::status('1')->orderBy('order', 'asc')->select('title', 'id', 'project_url')->get();
+
+        return view('member.projectAndUsernameSetupModal', compact('data', 'assignedProjects', 'projectList', 'qpArr', 'assignedProjectsSyncStatus'));
     }
 
     public function projectAndUsernameSetup(Request $request)

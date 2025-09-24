@@ -1718,4 +1718,13 @@ return array(
     'CHECKED_OUT' => 'Checked Out',
     'LAST_7_DAYS' => 'Last 7 Days',
     'NOT_REQURIED' => 'Not Requried',
+    'YOU_ARE_NOT_LOGGED_IN' => 'You are not logged in, please log in.',
+    'NOT_ASSIGNED_TO_ANY_PROJECT' => 'You have not been assigned to any project.',
+    'NOT_ASSIGNED_TO_THIS_PROJECT' => 'You have not been assigned to this project.',
+    'SSO_PROCESS_FAILED' => 'There was a problem completing the SSO process, please try again.',
+    'MEMBER_ID' => 'Member Id',
+    'ALUMNI' => 'Alumni',
+    'SSO' => 'SSO',
+    'AUTHENTICATE' => 'Authenticate',
+    'SYNC_DATA' => 'Sync Data',
 );

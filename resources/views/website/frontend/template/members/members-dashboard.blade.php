@@ -99,7 +99,7 @@
                             <span>@lang('english.AV_ALL_PROJECTS')</span>
                         </div>
 
-                        <div class="text-center av-all-projects">
+                        <div class="row text-center av-all-projects">
                             @if (!$projects->isEmpty())
                                 @php
                                     $colorStyles = [
@@ -114,43 +114,46 @@
                                         $style = $colorStyles[$index % count($colorStyles)];
                                     @endphp
 
-                                    <a href="{{ url('/projects/sso-launch/' . $project->slug) }}" target="_blank"
-                                        class="btn go-to-project text-center m-2"
-                                        style="background-color: {{ $style['bg'] }}; box-shadow: 0 4px 10px {{ $style['shadow'] }} !important;
-                                                border-radius: 16px !important;
-                                                padding: 10px;
-                                                text-align: center;
-                                                width: 115px;
-                                                height: 125px;
-                                                display: inline-block;
-                                                margin: 10px 5px 5px 5px !important;">
+                                    <div class="col-md-4">
+                                        <a href="{{ url('/projects/sso-launch/' . $project->slug) }}" target="_blank"
+                                            class="btn go-to-project text-center m-2"
+                                            style="background-color: {{ $style['bg'] }}; box-shadow: 0 4px 10px {{ $style['shadow'] }} !important;
+                                                    border-radius: 16px !important;
+                                                    padding: 10px;
+                                                    text-align: center;
+                                                    width: 135px;
+                                                    height: 125px;
+                                                    display: inline-block;
+                                                    margin: 10px 5px 5px 5px !important;">
 
-                                        @if (!empty($project->photo))
-                                            <img class="sso-project-image text-center" width="40" height="40"
-                                                style="margin-bottom: 5px;" src="{{ asset($project->photo) }}"
-                                                alt="{{ $project->title }}">
-                                        @else
-                                            <img class="sso-project-image text-center" width="40" height="40"
-                                                src="{{ URL::to('/') }}/public/img/no-image.png" alt="">
-                                        @endif
+                                            @if (!empty($project->photo))
+                                                <img class="sso-project-image text-center" width="50" height="50"
+                                                    style="margin-bottom: 5px;" src="{{ asset($project->photo) }}"
+                                                    alt="{{ $project->title }}">
+                                            @else
+                                                <img class="sso-project-image text-center" width="40" height="40"
+                                                    src="{{ URL::to('/') }}/public/img/no-image.png" alt="">
+                                            @endif
 
-                                        <p class="text-center sso-project-name"
-                                            style="color: #000; font-weight: bold; font-size:10px; margin:0px;">
-                                            {{ $project->title ?? '' }}
-                                            <i class="fa fa-caret-right sso-project-icon"></i>
-                                        </p>
-
-                                        @if (Helper::isMemberGroupPermissionExists('dashboard.member-attendance-counting.card'))
-                                            <p class="text-center sso-project-attendance-percent"
-                                                style="color: #000; font-weight: bold; font-size:18px; margin:3px;">
-                                                70%
+                                            <p class="text-center sso-project-name"
+                                                style="color: #000; font-weight: bold; font-size:12px; margin:0px;">
+                                                {{ $project->title ?? '' }}
+                                                <i class="fa fa-caret-right sso-project-icon"></i>
                                             </p>
-                                            <p class="text-center sso-project-attendance-percent"
-                                                style="color: #000; font-weight: bold; font-size:10px; margin:3px;">
-                                                @lang('english.ATTENDANCE')
-                                            </p>
-                                        @endif
-                                    </a>
+
+                                            @if (Helper::isMemberGroupPermissionExists('dashboard.member-attendance-counting.card'))
+                                                {{-- <p class="text-center sso-project-attendance-percent"
+                style="color: #000; font-weight: bold; font-size:18px; margin:3px;">
+                70%
+            </p>
+            <p class="text-center sso-project-attendance-percent"
+                style="color: #000; font-weight: bold; font-size:10px; margin:3px;">
+                @lang('english.ATTENDANCE')
+            </p> --}}
+                                            @endif
+                                        </a>
+
+                                    </div>
                                 @endforeach
                             @else
                                 <span class="text-bold margin-top-20">@lang('english.PROJECT_NOT_AVAILABLE')</span>

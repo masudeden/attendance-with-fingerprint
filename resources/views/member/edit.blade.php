@@ -24,8 +24,7 @@
                                 <div class="col-md-6">
 
                                     <div class="form-group">
-                                        <label
-                                            class="col-md-4 control-label">{{ trans('english.FULL_NAME') }}
+                                        <label class="col-md-4 control-label">{{ trans('english.FULL_NAME') }}
                                             :<span class="required"> *</span></label>
                                         <div class="col-md-8">
                                             {{ Form::text('name_en', old('name_en'), ['id' => 'nameEn', 'class' => 'form-control', 'placeholder' => 'Enter Full Name']) }}
@@ -34,7 +33,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="form-group">
+                                    {{-- <div class="form-group">
                                         <label
                                             class="col-md-4 control-label">{{ trans('english.ANSAR_ID') }}
                                             :</label>
@@ -54,11 +53,10 @@
                                             <span class="help-block text-danger">
                                                 {{ $errors->first('vdp_id') }}</span>
                                         </div>
-                                    </div>
+                                    </div> --}}
 
                                     <div class="form-group">
-                                        <label
-                                            class="col-md-4 control-label">{{ trans('english.USERNAME') }}
+                                        <label class="col-md-4 control-label">{{ trans('english.USERNAME') }}
                                             :<span class="required"> *</span></label>
                                         <div class="col-md-8">
                                             <div class="input-group">
@@ -73,25 +71,20 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label
-                                            class="col-md-4 control-label">{{ trans('english.STATUS') }}
+                                        <label class="col-md-4 control-label">{{ trans('english.STATUS') }}
                                             :<span class="required"> *</span></label>
                                         <div class="col-md-8">
                                             {{ Form::select('status', $status, old('status'), ['class' => 'form-control dopdownselect-hidden-search', 'id' => 'userStatus']) }}
-                                            <span
-                                                class="help-block text-danger">{{ $errors->first('status') }}</span>
+                                            <span class="help-block text-danger">{{ $errors->first('status') }}</span>
                                         </div>
                                     </div>
 
                                     <div class="form-group">
-                                        <label
-                                            class="col-md-4 control-label">{{ trans('english.PHOTO') }}
+                                        <label class="col-md-4 control-label">{{ trans('english.PHOTO') }}
                                             :</label>
                                         <div class="col-md-8">
-                                            <div class="fileinput fileinput-new"
-                                                data-provides="fileinput">
-                                                <div class="fileinput-preview thumbnail"
-                                                    data-trigger="fileinput"
+                                            <div class="fileinput fileinput-new" data-provides="fileinput">
+                                                <div class="fileinput-preview thumbnail" data-trigger="fileinput"
                                                     style="width: 100px; height: 80px;">
                                                     @if (!empty($member->photo))
                                                         <img width="100px" height="80px"
@@ -118,21 +111,18 @@
                                                         class="help-block text-danger">{{ $errors->first('photo') }}</span>
                                                     @if (!empty($member->photo))
                                                         <!-- Remove Button -->
-                                                        <a href="javascript:;" class="btn red"
-                                                            data-dismiss="fileinput">
+                                                        <a href="javascript:;" class="btn red" data-dismiss="fileinput">
                                                             {{ trans('english.REMOVE') }}
                                                         </a>
                                                     @else
-                                                        <a href="javascript:;"
-                                                            class="btn red fileinput-exists"
+                                                        <a href="javascript:;" class="btn red fileinput-exists"
                                                             data-dismiss="fileinput">
                                                             {{ trans('english.REMOVE') }} </a>
                                                     @endif
                                                 </div>
                                             </div>
                                             <div class="clearfix margin-top-10">
-                                                <span
-                                                    class="label label-danger">{{ trans('english.NOTE') }}</span>
+                                                <span class="label label-danger">{{ trans('english.NOTE') }}</span>
                                                 {{ trans('english.IMAGE_DESCRIPTION') }}
                                             </div>
                                         </div>
@@ -142,8 +132,7 @@
 
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label
-                                            class="col-md-3 control-label">{{ trans('english.MOBILE_NO') }}
+                                        <label class="col-md-3 control-label">{{ trans('english.MOBILE_NO') }}
                                             : <span class="required"> *</span></label>
                                         <div class="col-md-8">
                                             <div class="input-icon">
@@ -155,22 +144,19 @@
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="control-label col-md-3"
-                                            for="memberGroupId">@lang('english.GROUP') :<span
+                                        <label class="control-label col-md-3" for="memberGroupId">@lang('english.GROUP') :<span
                                                 class="text-danger"> *</span></label>
                                         <div class="col-md-8">
                                             {!! Form::select('member_group_id', $groupList, null, [
                                                 'class' => 'form-control dopdownselect',
                                                 'id' => 'memberGroupId',
                                             ]) !!}
-                                            <span
-                                                class="text-danger">{{ $errors->first('member_group_id') }}</span>
+                                            <span class="text-danger">{{ $errors->first('member_group_id') }}</span>
                                         </div>
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label col-md-3"
-                                            for="projectId">@lang('english.PROJECT') :<span
+                                        <label class="control-label col-md-3" for="projectId">@lang('english.PROJECT') :<span
                                                 class="text-danger">* </span></label>
                                         <div class="col-md-8">
                                             <span class="multiselect-native-select">
@@ -180,11 +166,10 @@
                                                     'multiple',
                                                 ]) !!}
                                             </span>
-                                            <span
-                                                class="text-danger">{{ $errors->first('project_id') }}</span>
+                                            <span class="text-danger">{{ $errors->first('project_id') }}</span>
                                         </div>
                                     </div>
-                                    <div class="form-group">
+                                    {{-- <div class="form-group">
                                         <label class="control-label col-md-3"
                                             for="guardId">@lang('english.GUARD_LIST') :</label>
                                         <div class="col-md-8">
@@ -195,28 +180,28 @@
                                             <span
                                                 class="text-danger">{{ $errors->first('guard_id') }}</span>
                                         </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="control-label col-md-3"
-                                            for="attendanceTypeId',">@lang('english.ATTENDANCE_TYPE')
-                                            :<span class="text-danger"> *</span></label>
-                                        <div class="col-md-8">
-                                            {!! Form::select('attendance_type_id', $attendanceTypeList, null, [
-                                                'class' => 'form-control dopdownselect',
-                                                'id' => 'attendanceTypeId',
-                                            ]) !!}
-                                            <span
-                                                class="text-danger">{{ $errors->first('attendance_type_id') }}</span>
+                                    </div> --}}
+                                    @if (request('type') != 'sso')
+                                        <div class="form-group">
+                                            <label class="control-label col-md-3" for="attendanceTypeId',">@lang('english.ATTENDANCE_TYPE')
+                                                :<span class="text-danger"> *</span></label>
+                                            <div class="col-md-8">
+                                                {!! Form::select('attendance_type_id', $attendanceTypeList, null, [
+                                                    'class' => 'form-control dopdownselect',
+                                                    'id' => 'attendanceTypeId',
+                                                ]) !!}
+                                                <span class="text-danger">{{ $errors->first('attendance_type_id') }}</span>
+                                            </div>
                                         </div>
-                                    </div>
+                                    @endif
                                 </div>
                             </div>
                         </div>
                         <div class="form-actions">
                             <div class="row">
                                 <div class="col-md-offset-5 col-md-6 col-xs-offset-3 col-xs-9">
-                                    <button type="button" class="btn btn-circle green"
-                                        id="updateMember"><i class='fa fa-check'></i>
+                                    <button type="button" class="btn btn-circle green" id="updateMember"><i
+                                            class='fa fa-check'></i>
                                         {{ trans('english.UPDATE') }}</button>
                                     <a href="{{ URL::to('member' . Helper::queryPageStr($qpArr)) }}">
                                         <button type="button"

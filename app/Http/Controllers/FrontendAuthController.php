@@ -68,11 +68,14 @@ class FrontendAuthController extends Controller
             return Response::json(array('success' => false, 'heading' => 'Validation Error', 'message' => $validator->errors()), 400);
         }
         // Check if the user exists and the password is correct
-        $credentials = $request->only('username', 'password');
+        $credentials = [
+            'username' => $request->get('username'),
+            'password' => $request->get('password'),
+        ];
 
         if (Auth::guard('members')->validate($credentials)) {
             // User exists and password is correct
-            $user = Member::where('username', $request->username)->where('status', '1')->first();
+            $user = Member::where('username', $request->username)->where('status', '1')->whereIn('member_group_id', [1,2,3,4,5,6,7])->first();
 
             if (empty($user)) {
                 return response()->json(array('heading' => 'Error', 'message' => __('english.MEMBER_NOT_FOUND_OR_INACTIVE')), 401);

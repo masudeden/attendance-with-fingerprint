@@ -38,18 +38,44 @@
                 <p><span>@lang('english.MEMBER_GROUP')</span>:
                     {{ isset($data->memberGroup) ? $data->memberGroup->name : 'N/A' }}
                 </p>
+                <p><span>@lang('english.USERNAME')</span>:
+                    {{ !empty($data->username) ? $data->username : 'N/A' }}</p>
 
                 <p><span>@lang('english.MOBILE_NO')</span>:
                     {{ !empty($data->mobile_no) ? $data->mobile_no : 'N/A' }}</p>
                 <p><span>@lang('english.OTP') @lang('english.MOBILE_NO')</span>:
                     {{ !empty($data->mobile_no) ? $data->mobile_no : 'N/A' }}</p>
-
+                @if ($data->member_group_id == 8)
+                    <p><span>@lang('english.NID')</span>:
+                        {{ !empty($data->nid_no) ? $data->nid_no : 'N/A' }}</p>
+                    <p>
+                        @php
+                            $id = 'N/A';
+                            $title = 'Member ID';
+                            if ($data->vdp_id) {
+                                $title = 'VDP ID';
+                                $id = $data->vdp_id;
+                            } elseif ($data->ansar_id) {
+                                $title = 'Ansar ID';
+                                $id = $data->ansar_id;
+                            } elseif ($data->employee_id) {
+                                $title = 'Employee ID';
+                                $id = $data->employee_id;
+                            }
+                        @endphp
+                        <span>{{ $title }}</span>: {{ $id }}
+                    </p>
+                @endif
 
             </div>
 
             <div class="col-md-5 modal-label-title">
-                <p><span>@lang('english.USERNAME')</span>:
-                    {{ !empty($data->username) ? $data->username : 'N/A' }}</p>
+                @if ($data->member_group_id == 8)
+                    <p><span>@lang('english.FATHER_NAME')</span>:
+                        {{ !empty($data->father_name) ? $data->father_name : 'N/A' }}</p>
+                    <p><span>@lang('english.MOTHER_NAME')</span>:
+                        {{ !empty($data->mother_name) ? $data->mother_name : 'N/A' }}</p>
+                @endif
 
                 <p><span>@lang('english.ATTENDANCE_TYPE')</span>:
                     {{ isset($data->attendanceType) ? $data->attendanceType->name : 'Not Required' }}
@@ -67,8 +93,10 @@
                 <p><span>@lang('english.STATUS')</span>:
                     @if ($data->status == '1')
                         <span class="label label-success">@lang('english.ACTIVE')</span>
-                    @else
+                    @elseif ($data->status == '2')
                         <span class="label label-warning">@lang('english.INACTIVE')</span>
+                    @elseif ($data->status == '3')
+                        <span class="label label-warning">@lang('english.ALUMNI')</span>
                     @endif
                 </p>
 

@@ -18,7 +18,7 @@ class UserPermissionCheck
             // Ensure the permission list is decoded and processed correctly
             $permissions = json_decode($permissionList, true); // Assuming it's stored as a JSON string in the database
             $routeName = $request->route()->getName();
-
+// dd($routeName);
             // Check if the route name exists in the permissions
             $permissionExists = false;
 

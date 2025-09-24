@@ -353,7 +353,7 @@
         ]
     },
     {
-        "root": "Project Management",
+        "root": "Member Management",
         "children": [
             {
                 "text": "Project",
@@ -422,7 +422,7 @@
                 "text": "Member",
                 "actions": [
                     {
-                        "value": "member.index",
+                        "value": "member.index,member.filter,member.show",
                         "name": "Member List"
                     },
                     {

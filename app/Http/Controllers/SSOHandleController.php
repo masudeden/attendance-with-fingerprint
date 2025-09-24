@@ -20,28 +20,28 @@ class SSOHandleController extends Controller
         // Validate the user is logged in
         $member = Auth::guard('members')->user();
         if (empty($member)) {
-            Session::flash('error', __('bangla.আপনি লগইন করেননি, অনুগ্রহ করে লগইন করুন'));
+            Session::flash('error', __('english.YOU_ARE_NOT_LOGGED_IN'));
             return redirect()->route('members.sign-in');
         }
 
         // Validate the member has assigned projects
         $assignedProjects = MemberToProject::where('member_id', $member->id)->pluck('project_id')->toArray();
         if (empty($assignedProjects)) {
-            Session::flash('error', __('bangla.আপনাকে কোন প্রজেক্টে অ্যাসাইন করা হয়নি'));
+            Session::flash('error', __('english.NOT_ASSIGNED_TO_ANY_PROJECT'));
             return redirect()->route('members.dashboard');
         }
 
         // Validate the project exists and is active
         $project = Project::where('slug', $slug)->where('status', '1')->first();
         if (empty($project)) {
-            Session::flash('error', __('bangla.প্রজেক্টটি পাওয়া যায়নি'));
+            Session::flash('error', __('english.PROJECT_NOT_AVAILABLE'));
             return redirect()->route('members.dashboard');
         }
 
         $projectId = $project->id;
         // Validate the member is assigned to the project
         if (!in_array($projectId, $assignedProjects)) {
-            Session::flash('error', __('bangla.আপনাকে এই প্রজেক্টে অ্যাসাইন করা হয়নি'));
+            Session::flash('error', __('english.NOT_ASSIGNED_TO_THIS_PROJECT'));
             return redirect()->route('members.dashboard');
         }
 
@@ -99,8 +99,8 @@ class SSOHandleController extends Controller
 
             return redirect()->away($redirectUrl);
         } catch (\Exception $e) {
-            Log::error('SSO টোকেন জেনারেট করতে সমস্যা: ' . $e->getMessage());
-            Session::flash('error', __('bangla.এসএসও প্রক্রিয়া সম্পন্ন করতে সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন'));
+            Log::error('SSO token generation error: ' . $e->getMessage());
+            Session::flash('error', __('english.SSO_PROCESS_FAILED'));
             return redirect()->route('members.dashboard');
         }
     }
@@ -110,7 +110,7 @@ class SSOHandleController extends Controller
         $member = Auth::guard('members')->user();
 
         if (!$member) {
-            Session::flash('error', __('bangla.আপনি লগইন করেননি, অনুগ্রহ করে লগইন করুন'));
+            Session::flash('error', __('bangla.YOU_ARE_NOT_LOGGED_IN'));
             return redirect()->route('members.sign-in');
         }
 

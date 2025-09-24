@@ -39,7 +39,7 @@
                                     <tr>
                                         <td>
                                             <div class="dashboard-profile-highlight">
-                                                {{ 'Name: ' . $userInfo->name }} <br>
+                                                {{ 'Name: ' . $userInfo->name_en }} <br>
                                                 {{ 'Username: ' . $userInfo->username }}
                                              </div>
                                         </td>

@@ -258,7 +258,18 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
 
     Route::resource('memberGroup', MemberGroupController::class);
 
-    Route::resource('member', MemberController::class);
+    // Member Routes
+    Route::get('member', [MemberController::class, 'index'])->name('member.index');           // List all members
+    Route::get('member/create', [MemberController::class, 'create'])->name('member.create');   // Show create form
+    // Custom filter route
+    Route::get('member/filter', [MemberController::class, 'filter'])->name('member.filter');
+    Route::post('member', [MemberController::class, 'store'])->name('member.store');           // Store new member
+    Route::get('member/{member}', [MemberController::class, 'show'])->name('member.show');    // Show single member
+    Route::get('member/{member}/edit', [MemberController::class, 'edit'])->name('member.edit'); // Show edit form
+    Route::put('member/{member}', [MemberController::class, 'update'])->name('member.update'); // Update member
+    Route::delete('member/{member}', [MemberController::class, 'destroy'])->name('member.destroy'); // Delete member
+
+
     Route::post('member/updateMember', [MemberController::class, 'updateMember'])->name('member.updateMember');
     Route::get('member/activate/{id}/{param?}', [MemberController::class, 'active'])->name('member.statusChange');
     Route::get('member/cp/{id}/{param?}', [MemberController::class, 'change_pass'])->name('member.change_pass');
@@ -270,8 +281,8 @@ Route::group(['middleware' => ['auth', 'userPermissionCheck']], function () {
     Route::post('member/otp-send', [MemberController::class, 'otpSend'])->name('member.otpSend');
     Route::post('member/otp-resend', [MemberController::class, 'otpReSend'])->name('member.otpReSend');
     Route::post('member/otp-verify-and-setup-mobile', [MemberController::class, 'otpVerifyAndSetupMobile'])->name('member.otpVerifyAndSetupMobile');
-    
-    Route::post('member/project-and-username-setup-modal', [MemberController::class, 'projectAndUsernameSetupModal'])->name('member.projectAndUsernameSetupModal');
+
+    Route::get('member/{member}/project-and-username-setup-modal', [MemberController::class, 'projectAndUsernameSetupModal'])->name('member.projectAndUsernameSetupModal');
     Route::post('member/project-and-username-setup', [MemberController::class, 'projectAndUsernameSetup'])->name('member.projectAndUsernameSetup');
 
 

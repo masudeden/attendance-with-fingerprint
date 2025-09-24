@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\AssignDeviceToGuard;
 use App\Models\Attendance;
 use App\Models\Guard;
 use App\Models\GuardWiseMember;
@@ -95,7 +96,7 @@ class MembersApiController extends Controller
     public function home(Request $request)
     {
         $memberId = $request->user()->id;
-        $member = Member::where('id', $memberId)->select('id', 'photo', 'ansar_id', 'vdp_id', 'name_en', 'name_bn',  'username', 'mobile_no')->first();
+        $member = Member::with('memberGuard')->where('id', $memberId)->first();
 
         if (empty($member)) {
             return response()->json([
@@ -105,6 +106,7 @@ class MembersApiController extends Controller
         }
 
         $guardName = $member->memberGuard?->guards?->guard_name ?? 'N/A';
+        $guardId = $member->memberGuard?->guards?->api_parent_key ?? null;
         $division = $member->memberGuard?->guards?->division?->name ?? '';
         $district = $member->memberGuard?->guards?->district?->name ?? '';
         $upazila  = $member->memberGuard?->guards?->upazila?->name ?? '';
@@ -129,9 +131,8 @@ class MembersApiController extends Controller
                 'user_id' => $member['username'],
                 'mobile_no' => $member['mobile_no'],
                 'address' => $address,
-                'guard_id' => $member->memberGuard?->guard_id ?? '',
+                'guard_id' => $guardId,
                 'guard_name' => $guardName,
-                'device_id' => '',
                 'image' => $member['photo'],
                 // 'attendance_date' => $attendance->attendance_date ?? null,
                 // 'in_time' => $inTime ?? null,
@@ -145,14 +146,14 @@ class MembersApiController extends Controller
     public function verifyAnsar(Request $request)
     {
         $deviceId = $request->device_id;
-        $guard = Guard::with('assignedDevice')->find($request->guard_id);
+        $guard = AssignDeviceToGuard::where('guard_api_parent_key', $request->guard_id)->first();
 
         if (!$guard) {
             return response()->json(['status' => false, 'message' => 'Guard not found.'], 404);
         }
 
         try {
-            $assignedDeviceId = $guard->assignedDevice?->device_id;
+            $assignedDeviceId = $guard?->device_id;
 
             if ($assignedDeviceId == $deviceId) {
 
@@ -162,6 +163,7 @@ class MembersApiController extends Controller
                     return response()->json([
                         'status' => false,
                         'message' => 'Member not found',
+                        'req' => $request->all(),
                     ], 404);
                 }
 
@@ -199,7 +201,7 @@ class MembersApiController extends Controller
         } catch (Exception $e) {
             return response()->json([
                 'status' => false,
-                'message' => __('english.SOMETHING_WENT_WRONG')
+                'message' => __('english.SOMETHING_WENT_WRONG').$e->getMessage()
             ], 500);
         }
     }

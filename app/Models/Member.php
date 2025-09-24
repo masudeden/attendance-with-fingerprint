@@ -54,7 +54,7 @@ class Member extends Authenticatable
     }
     public function scopeSearchTypeWise($query, $typeId)
     {
-        return $query->where('member_type_id', $typeId);
+        return $query->whereIn('member_group_id', $typeId != "sso" ? [8] : [1, 2, 3, 4, 5, 6, 7]);
     }
     public function scopeSearchAttendanceTypeWise($query, $attendanceTypeId)
     {
@@ -91,7 +91,8 @@ class Member extends Authenticatable
 
     public function projects()
     {
-        return $this->belongsToMany(Project::class, 'member_to_projects');
+        return $this->belongsToMany(Project::class, 'member_to_projects')
+            ->withPivot(['sync']);
     }
 
     public function commander()

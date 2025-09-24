@@ -35,7 +35,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="form-group">
+                                    {{-- <div class="form-group">
                                         <label
                                             class="col-md-4 control-label">{{ trans('english.ANSAR_ID') }}
                                             :</label>
@@ -55,7 +55,7 @@
                                             <span class="help-block text-danger">
                                                 {{ $errors->first('vdp_id') }}</span>
                                         </div>
-                                    </div>
+                                    </div> --}}
 
                                     <div class="form-group">
                                         <label
@@ -178,7 +178,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="form-group">
+                                    {{-- <div class="form-group">
                                         <label class="control-label col-md-3"
                                             for="guardId">@lang('english.GUARD_LIST') :</label>
                                         <div class="col-md-8">
@@ -189,8 +189,9 @@
                                             <span
                                                 class="text-danger">{{ $errors->first('guard_id') }}</span>
                                         </div>
-                                    </div>
+                                    </div> --}}
 
+                                    @if (request('type') != 'sso')
                                     <div class="form-group">
                                         <label class="control-label col-md-3"
                                             for="attendanceTypeId',">@lang('english.ATTENDANCE_TYPE')
@@ -204,6 +205,7 @@
                                                 class="text-danger">{{ $errors->first('attendance_type_id') }}</span>
                                         </div>
                                     </div>
+                                    @endif
 
                                     <div class="form-group">
                                         <label class="control-label col-md-3"> Photo: </label>
@@ -375,7 +377,7 @@
                 },
                 success: function(res) {
                     toastr.success(res.data, res.message, options);
-                    window.location.href = "{{ URL::to('member') }}";
+                    window.location.href = "{{ URL::to('member?type=sso') }}";
                 },
                 error: function(jqXhr, ajaxOptions, thrownError) {
 

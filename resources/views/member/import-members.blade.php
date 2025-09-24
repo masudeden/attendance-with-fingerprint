@@ -85,9 +85,12 @@
                                     Member</button>
                                 <button class="import-btn" data-project="avmis_user">Start Import from AVMIS User</button>
                                 <br>
-                                <button class="import-btn" data-project="emis_guard">Start Import from EMIS Guard</button>
-                                <button class="import-btn" data-project="emis_ansar">Start Import from EMIS Ansar</button>
-                                <button class="import-btn" data-project="emis_user">Start Import from EMIS User</button>
+                                {{-- <button class="import-btn" data-project="emis_guard">Start Import from EMIS Guard</button>
+                                <button class="import-btn" data-project="emis_ansar">Start Import from EMIS Ansar</button> --}}
+                                {{-- <button class="import-btn" data-project="emis_user">Start Import from EMIS User</button> --}}
+                                <br>
+                                {{-- <button class="import-btn" data-project="apmis_civil_employee">Start Import from APMIS Civil Employee</button>
+                                <button class="import-btn" data-project="apmis_battalion_employee">Start Import from APMIS Battalion Employee</button> --}}
 
                                 <div id="import-title" style="font-weight:bold; margin-top:10px; display:none;"></div>
 
@@ -130,7 +133,7 @@
                 let imported = 0;
                 let lastPage = null;
 
-                let startTime = Date.now(); // 🔁 Start time
+                let startTime = Date.now();
                 let timerInterval;
 
                 var importUrl = @json(URL::to('/import-member'));
@@ -150,6 +153,8 @@
                     emis_ansar: 'EMIS Ansar',
                     emis_user: 'EMIS User',
                     emis_guard: 'EMIS Guard',
+                    apmis_civil_employee: 'APMIS Civil Employee',
+                    apmis_battalion_employee: 'APMIS Battalion Employee',
                     // Add more mappings as needed
                 };
 

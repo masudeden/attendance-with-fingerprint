@@ -10,9 +10,8 @@ $action = Route::currentRouteAction();
 
     <div class="page-sidebar navbar-collapse collapse">
 
-        <ul id="addsidebarFullMenu" class="page-sidebar-menu  page-header-fixed"
-            data-keep-expanded="false" data-auto-scroll="true" data-slide-speed="200"
-            style="padding-top: 0px">
+        <ul id="addsidebarFullMenu" class="page-sidebar-menu  page-header-fixed" data-keep-expanded="false"
+            data-auto-scroll="true" data-slide-speed="200" style="padding-top: 0px">
             <!-- BEGIN SIDEBAR TOGGLER BUTTON -->
             <li class="sidebar-toggler-wrapper hide">
                 <div class="sidebar-toggler">
@@ -45,10 +44,7 @@ $action = Route::currentRouteAction();
 
                 $configurePermissions = ['division.index', 'district.index', 'upazila.index'];
 
-                $administrativeAllPermissions = array_merge(
-                    $userMPermissions,
-                    $configurePermissions,
-                );
+                $administrativeAllPermissions = array_merge($userMPermissions, $configurePermissions);
 
                 $hasAdministrativeAllPermission = false;
                 foreach ($administrativeAllPermissions as $permission) {
@@ -91,11 +87,9 @@ $action = Route::currentRouteAction();
                                 <ul class="sub-menu" style="margin-top:5px;">
                                     @if (Helper::isPermissionExists('userGroupType.index'))
                                         <li class="nav-item <?php echo $routeName == 'userGroupType' ? 'start active open' : ''; ?>">
-                                            <a href="{{ URL::to('userGroupType') }}"
-                                                class="nav-link ">
+                                            <a href="{{ URL::to('userGroupType') }}" class="nav-link ">
                                                 <i class="fas fa-sitemap"></i>
-                                                <span
-                                                    class="title">{{ trans('english.USER_GROUP_TYPE') }}</span>
+                                                <span class="title">{{ trans('english.USER_GROUP_TYPE') }}</span>
                                             </a>
                                         </li>
                                     @endif
@@ -103,8 +97,7 @@ $action = Route::currentRouteAction();
                                         <li class="nav-item <?php echo $routeName == 'userGroup' ? 'start active open' : ''; ?>">
                                             <a href="{{ URL::to('userGroup') }}" class="nav-link ">
                                                 <i class="fas fa-users"></i>
-                                                <span
-                                                    class="title">{{ trans('english.USER_GROUP') }}</span>
+                                                <span class="title">{{ trans('english.USER_GROUP') }}</span>
                                             </a>
                                         </li>
                                     @endif
@@ -112,38 +105,31 @@ $action = Route::currentRouteAction();
                                         <li class="nav-item <?php echo $routeName == 'rank' ? 'start active open' : ''; ?>">
                                             <a href="{{ URL::to('rank') }}" class="nav-link ">
                                                 <i class="far fa-star"></i>
-                                                <span
-                                                    class="title">{{ trans('english.RANK') }}</span>
+                                                <span class="title">{{ trans('english.RANK') }}</span>
                                             </a>
                                         </li>
                                     @endif
                                     @if (Helper::isPermissionExists('designation.index'))
                                         <li class="nav-item <?php echo $routeName == 'designation' ? 'start active open' : ''; ?>">
-                                            <a href="{{ URL::to('designation') }}"
-                                                class="nav-link ">
+                                            <a href="{{ URL::to('designation') }}" class="nav-link ">
                                                 <i class="fa fa-id-badge"></i>
-                                                <span
-                                                    class="title">{{ trans('english.DESIGNATION') }}</span>
+                                                <span class="title">{{ trans('english.DESIGNATION') }}</span>
                                             </a>
                                         </li>
                                     @endif
                                     @if (Helper::isPermissionExists('appointment.index'))
                                         <li class="nav-item <?php echo $routeName == 'appointment' ? 'start active open' : ''; ?>">
-                                            <a href="{{ URL::to('appointment') }}"
-                                                class="nav-link ">
+                                            <a href="{{ URL::to('appointment') }}" class="nav-link ">
                                                 <i class="fas fa-award"></i>
-                                                <span
-                                                    class="title">{{ trans('english.APPOINTMENT') }}</span>
+                                                <span class="title">{{ trans('english.APPOINTMENT') }}</span>
                                             </a>
                                         </li>
                                     @endif
                                     @if (Helper::isPermissionExists('directorate.index'))
                                         <li class="nav-item <?php echo $routeName == 'directorate' ? 'start active open' : ''; ?>">
-                                            <a href="{{ URL::to('directorate') }}"
-                                                class="nav-link ">
+                                            <a href="{{ URL::to('directorate') }}" class="nav-link ">
                                                 <i class="fas fa-atom"></i>
-                                                <span
-                                                    class="title">{{ trans('english.DIRECTORATE') }}</span>
+                                                <span class="title">{{ trans('english.DIRECTORATE') }}</span>
                                             </a>
                                         </li>
                                     @endif
@@ -151,8 +137,7 @@ $action = Route::currentRouteAction();
                                         <li class="nav-item <?php echo $routeName == 'grade' ? 'start active open' : ''; ?>">
                                             <a href="{{ URL::to('grade') }}" class="nav-link ">
                                                 <i class="fas fa-ruler-vertical"></i>
-                                                <span
-                                                    class="title">{{ trans('english.GRADE') }}</span>
+                                                <span class="title">{{ trans('english.GRADE') }}</span>
                                             </a>
                                         </li>
                                     @endif
@@ -160,15 +145,13 @@ $action = Route::currentRouteAction();
                                         <li class="nav-item <?php echo $routeName == 'users' ? 'start active open' : ''; ?>">
                                             <a href="{{ URL::to('users') }}" class="nav-link ">
                                                 <i class="fas fa-user-circle"></i>
-                                                <span
-                                                    class="title">{{ trans('english.USER') }}</span>
+                                                <span class="title">{{ trans('english.USER') }}</span>
                                             </a>
                                         </li>
                                     @endif
                                     @if (Helper::isPermissionExists('user-permission.index'))
                                         <li class="nav-item <?php echo $routeName == 'user-permission' ? 'start active open' : ''; ?>">
-                                            <a href="{{ URL::to('user-permission') }}"
-                                                class="nav-link ">
+                                            <a href="{{ URL::to('user-permission') }}" class="nav-link ">
                                                 <i class="fas fa-user-lock"></i>
                                                 <span class="title">@lang('english.USER')
                                                     @lang('english.ROLE_PERMISSION')</span>
@@ -280,29 +263,45 @@ $action = Route::currentRouteAction();
                             <li class="nav-item <?php echo $routeName == 'memberGroup' ? 'start active open' : ''; ?>">
                                 <a href="{{ URL::to('memberGroup') }}" class="nav-link ">
                                     <i class="fas fa-users"></i>
-                                    <span
-                                        class="title">{{ trans('english.MEMBER_GROUP') }}</span>
+                                    <span class="title">{{ trans('english.MEMBER_GROUP') }}</span>
                                 </a>
                             </li>
                         @endif
                         @if (Helper::isPermissionExists('member-group-permission.index'))
                             <li class="nav-item <?php echo $routeName == 'member-group-permission' ? 'start active open' : ''; ?>">
-                                <a href="{{ URL::to('member-group-permission') }}"
-                                    class="nav-link ">
+                                <a href="{{ URL::to('member-group-permission') }}" class="nav-link ">
                                     <i class="fas fa-user-lock"></i>
                                     <span class="title">{{ trans('english.MEMBER_GROUP') }}
                                         {{ trans('english.PERMISSION') }}</span>
                                 </a>
                             </li>
                         @endif
-                        @if (Helper::isPermissionExists('member.index'))
-                            <li class="nav-item <?php echo $routeName == 'member' || $routeName == 'import-member-ui' ? 'start active open' : ''; ?>">
-                                <a href="{{ URL::to('member') }}" class="nav-link ">
-                                    <i class="fas fa-user"></i>
-                                    <span class="title">{{ trans('english.MEMBER') }}</span>
-                                </a>
-                            </li>
-                        @endif
+
+
+                        <li class="nav-item <?php echo in_array($routeName, ['member', 'import-member-ui']) ? 'start active open' : ''; ?>">
+                            <a href="javascript:;" class="nav-link nav-toggle">
+                                <i class="fas fa-users"></i>
+                                <span class="title">@lang('english.MEMBER')</span>
+
+                                <span class="arrow open"></span>
+                            </a>
+                            <ul class="sub-menu" style="margin-top:5px;">
+                                @if (Helper::isPermissionExists('member.index'))
+                                    <li class="nav-item <?php echo $routeName == 'member' && request('type') == "sso" ? 'start active open' : ''; ?>">
+                                        <a href="{{ URL::to('member?type=sso') }}" class="nav-link ">
+                                            <i class="fas fa-user-check"></i>
+                                            <span class="title">@lang('english.SSO') @lang('english.MEMBER')</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item <?php echo ($routeName == 'member' || $routeName == 'import-member-ui') && request('type') != "sso" ? 'start active open' : ''; ?>">
+                                        <a href="{{ URL::to('member?type=authenticate') }}" class="nav-link ">
+                                            <i class="fas fa-user-check"></i>
+                                            <span class="title">@lang('english.AUTHENTICATE') @lang('english.MEMBER')</span>
+                                        </a>
+                                    </li>
+                                @endif
+                            </ul>
+                        </li>
 
                     </ul>
                 </li>
@@ -349,8 +348,7 @@ $action = Route::currentRouteAction();
                             <li class="nav-item <?php echo $routeName == 'device-binding' ? 'start active open' : ''; ?>">
                                 <a href="{{ URL::to('device-binding') }}" class="nav-link ">
                                     <i class="fas fa-sitemap"></i>
-                                    <span
-                                        class="title">{{ trans('english.DEVICE_BINDING') }}</span>
+                                    <span class="title">{{ trans('english.DEVICE_BINDING') }}</span>
                                 </a>
                             </li>
                         @endif
@@ -359,8 +357,7 @@ $action = Route::currentRouteAction();
                             <li class="nav-item <?php echo $routeName == 'guard-to-commander' ? 'start active open' : ''; ?>">
                                 <a href="{{ URL::to('guard-to-commander') }}" class="nav-link ">
                                     <i class="fas fa-user-tag"></i>
-                                    <span
-                                        class="title">{{ trans('english.ASSIGN_COMMANDAR') }}</span>
+                                    <span class="title">{{ trans('english.ASSIGN_COMMANDAR') }}</span>
                                 </a>
                             </li>
                         @endif
@@ -380,8 +377,7 @@ $action = Route::currentRouteAction();
                             <li class="nav-item <?php echo $routeName == 'guard-wise-member' ? 'start active open' : ''; ?>">
                                 <a href="{{ URL::to('guard-wise-member') }}" class="nav-link ">
                                     <i class="fas fa-user-tag"></i>
-                                    <span
-                                        class="title">{{ trans('english.GUARD_WISE_MEMBER') }}</span>
+                                    <span class="title">{{ trans('english.GUARD_WISE_MEMBER') }}</span>
                                 </a>
                             </li>
                         @endif
@@ -403,17 +399,6 @@ $action = Route::currentRouteAction();
                     </ul>
                 </li>
             @endif
-
-
-            {{-- @if (Helper::isPermissionExists('mass-upload-member.index'))
-                <li class="nav-item <?php echo $routeName == 'mass-upload-member' ? 'start active open' : ''; ?>">
-                    <a href="{{ URL::to('mass-upload-member') }}" class="nav-link ">
-                        <i class="fas fa-user-plus"></i>
-                        <span class="title">@lang('english.MEMBER_MASS_UPLOAD')</span>
-                    </a>
-                </li>
-            @endif --}}
-
 
             @php
                 $menuPermissions = ['menu.index', 'contentCategory.index', 'content.index'];
@@ -478,8 +463,7 @@ $action = Route::currentRouteAction();
                                     @endif
                                     @if (Helper::isPermissionExists('contentCategory.index'))
                                         <li class="nav-item <?php echo $routeName == 'contentCategory' ? 'start active open' : ''; ?>">
-                                            <a href="{{ URL::to('contentCategory') }}"
-                                                class="nav-link ">
+                                            <a href="{{ URL::to('contentCategory') }}" class="nav-link ">
                                                 <i class="fas fa-sitemap"></i>
                                                 <span class="title">@lang('english.CONTENT_CATEGORY')</span>
                                             </a>
@@ -563,10 +547,7 @@ $action = Route::currentRouteAction();
                     'date-wise-traffic-report.index',
                 ];
 
-                $reportAllPermissions = array_merge(
-                    $logReportPermissions,
-                    $trafficAnalysisReportPermissions,
-                );
+                $reportAllPermissions = array_merge($logReportPermissions, $trafficAnalysisReportPermissions);
 
                 $hasReportAllPermission = false;
                 foreach ($reportAllPermissions as $permission) {
@@ -609,8 +590,7 @@ $action = Route::currentRouteAction();
 
                                     @if (Helper::isPermissionExists('login-logout-report.index'))
                                         <li class="nav-item <?php echo $routeName == 'login-logout-report' ? 'start active open' : ''; ?>">
-                                            <a href="{{ URL::to('login-logout-report') }}"
-                                                class="nav-link ">
+                                            <a href="{{ URL::to('login-logout-report') }}" class="nav-link ">
                                                 <i class="fas fa-sign-in-alt"></i>
                                                 <span class="title">@lang('english.LOGIN_LOGOUT')</span>
                                             </a>
@@ -625,8 +605,7 @@ $action = Route::currentRouteAction();
                                                     <a href="{{ URL::to('log-report') . '/' . $typeId }}"
                                                         class="nav-link ">
                                                         <i class="fas fa-layer-group"></i>
-                                                        <span
-                                                            class="title">{{ $type ?? '' }}</span>
+                                                        <span class="title">{{ $type ?? '' }}</span>
                                                     </a>
                                                 </li>
                                             @endforeach
@@ -658,10 +637,8 @@ $action = Route::currentRouteAction();
                                 </a>
                                 <ul class="sub-menu">
                                     @if (Helper::isPermissionExists('traffic-dashboard.index'))
-                                        <li <?php $current = in_array($routeName, ['traffic-dashboard']) ? 'start active open' : ''; ?>
-                                            class="nav-item  {{ $current }}">
-                                            <a href="{{ url('/traffic-dashboard') }}"
-                                                class="nav-link ">
+                                        <li <?php $current = in_array($routeName, ['traffic-dashboard']) ? 'start active open' : ''; ?> class="nav-item  {{ $current }}">
+                                            <a href="{{ url('/traffic-dashboard') }}" class="nav-link ">
                                                 <i class="fas fa-chart-pie"></i>
                                                 <span class="title">@lang('english.TRAFFIC_DASHBOARD')</span>
                                             </a>
@@ -669,10 +646,8 @@ $action = Route::currentRouteAction();
                                     @endif
 
                                     @if (Helper::isPermissionExists('page-wise-traffic-report.index'))
-                                        <li
-                                            <?php $current = in_array($routeName, ['page-wise-traffic-report']) ? 'start active open' : ''; ?>class="nav-item {{ $current }} nav-item  ">
-                                            <a href="{{ url('/page-wise-traffic-report') }}"
-                                                class="nav-link ">
+                                        <li <?php $current = in_array($routeName, ['page-wise-traffic-report']) ? 'start active open' : ''; ?>class="nav-item {{ $current }} nav-item  ">
+                                            <a href="{{ url('/page-wise-traffic-report') }}" class="nav-link ">
                                                 <i class="fa fa-file"></i>
                                                 <span class="title"> @lang('english.PAGE_WISE_TRAFFIC')</span>
                                             </a>
@@ -680,10 +655,8 @@ $action = Route::currentRouteAction();
                                     @endif
 
                                     @if (Helper::isPermissionExists('date-wise-traffic-report.index'))
-                                        <li
-                                            <?php $current = in_array($routeName, ['date-wise-traffic-report']) ? 'start active open' : ''; ?>class="nav-item {{ $current }} nav-item  ">
-                                            <a href="{{ url('/date-wise-traffic-report') }}"
-                                                class="nav-link ">
+                                        <li <?php $current = in_array($routeName, ['date-wise-traffic-report']) ? 'start active open' : ''; ?>class="nav-item {{ $current }} nav-item  ">
+                                            <a href="{{ url('/date-wise-traffic-report') }}" class="nav-link ">
                                                 <i class="fa fa-calendar"></i>
                                                 <span class="title"> @lang('english.DATE_WISE_TRAFFIC')</span>
                                             </a>

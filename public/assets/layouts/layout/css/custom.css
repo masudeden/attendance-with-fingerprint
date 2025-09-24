@@ -5982,7 +5982,7 @@ button#commanderAssign {
 
 .others-cart-div .title {
     border-radius: 10px 10px 0 0 !important;
-    background: #40C568;
+    background: #4F5FDC;
     padding: 12px;
     color: #fff;
     text-align: center;
@@ -6022,8 +6022,8 @@ button#commanderAssign {
     color: #fff !important;
     background: transparent !important;
     text-align: left !important;
-    font-size: 12px !important;
-    font-weight: 400;
+    font-size: 15px !important;
+    font-weight: 500;
     margin: 10px auto;
     /* padding: 5px; */
 }
@@ -6031,10 +6031,12 @@ button#commanderAssign {
 .av-all-projects,
 .others-cart {
     height: 300px;
+    margin: 0px;
     background: #fff;
     border-radius: 0px 0px 6px 6px !important;
     box-shadow: 0 3px 5px #c3c3c3 !important;
     margin-bottom: 50px;
+    justify-content: center;
 }
 
 #attendanceStatisticsPieChart .title {
