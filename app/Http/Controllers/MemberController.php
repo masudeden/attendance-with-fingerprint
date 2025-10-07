@@ -21,11 +21,13 @@ use Session;
 use App\Services\OtpService;
 use File;
 use Hash;
+use App\Http\Requests\CheckMobileRequest;
+use App\Services\FingerprintService;
 
 class MemberController extends Controller
 {
 
-    public function __construct()
+    public function __construct(private FingerprintService $svc)
     {
 
         Validator::extend('complexPassword', function ($attribute, $value, $parameters) {
@@ -84,6 +86,45 @@ class MemberController extends Controller
         // load the view and pass the user index
         return view('member.index', $data);
     }
+
+    public function checkMobile(CheckMobileRequest $req)
+{
+    $mobile = preg_replace('/^\+?88/', '', $req->input('mobile_no'));
+
+    // Step 1: Already enrolled?
+    $enrolled = \DB::table('member_finger_prints')
+        ->where('mobile_no', $mobile)
+        ->exists();
+
+    if ($enrolled) {
+        return response()->json([
+            'status'  => false,
+            'message' => 'Your number has already been registered for attendance',
+        ], 409); // 409 Conflict
+    }
+
+    // Step 2: Check in members table
+    $member = \DB::table('members')
+        ->select(['name_bn'])
+        ->where('mobile_no', $mobile)
+        ->first();
+
+    if ($member) {
+        return response()->json([
+            'status' => true,
+            'data'   => [
+                'name' => $member->name_bn,
+            ],
+            'message' => 'Member record found. Enrollment is pending.',
+        ], 200);
+    }
+
+    return response()->json([
+        'status' => false,
+        'message' => 'No record of your mobile number was found in our system.',
+    ], 404);
+}
+
 
     public function filter(Request $request)
     {

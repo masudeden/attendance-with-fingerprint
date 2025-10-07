@@ -4,6 +4,10 @@ use App\Http\Controllers\Api\MembersApiController;
 use App\Http\Controllers\Api\MemberSyncController;
 use App\Http\Controllers\SSOHandleController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MemberController;
+use App\Http\Controllers\FingerprintController;
+use App\Http\Controllers\ReportController;
+
 
 Route::middleware(['api.verifySSO'])->group(function () {
 
@@ -37,4 +41,12 @@ Route::middleware(['api.verify'])->group(function () {
         // Logout
         Route::post('logout', [MembersApiController::class, 'logout'])->name('members.logout');
     });
+});
+
+Route::middleware(['throttle:60,1'])->group(function () {
+    Route::post('/member/check-mobile', [MemberController::class, 'checkMobile']);
+    Route::post('/member/fingerprint/enroll', [FingerprintController::class, 'enroll']);
+    Route::post('/member/fingerprint/verify', [FingerprintController::class, 'verify']);
+    Route::post('/member/attendance', [FingerprintController::class, 'attendance']);
+    Route::get('/member/attendance/report', [ReportController::class, 'attendanceReport']);
 });
